@@ -7,6 +7,9 @@ Version: 1.0
 
 /* 01. Theme settings and base styles */
 :root {
+    --prc-nav-height: 80px;
+    --prc-toolbar-height: 0px;
+
     /* Type scale. Sizes respect the browser's default font size. */
     --prc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     --prc-type-hero: clamp(2rem, 1.45rem + 2.3vw, 3.25rem);
@@ -59,8 +62,12 @@ body {
 }
 
 /* 02. Navigation */
+body.admin-bar {
+    --prc-toolbar-height: 32px;
+}
+
 body.admin-bar .navbar {
-    top: 32px;
+    top: var(--prc-toolbar-height);
 }
 
 .navbar {
@@ -69,7 +76,7 @@ body.admin-bar .navbar {
     align-items: center;
     position: sticky;
     top: 0;
-    height: 80px;
+    height: var(--prc-nav-height);
     padding: 0 var(--prc-edge);
     background: var(--prc-paper);
     z-index: 10;
@@ -136,8 +143,9 @@ body.admin-bar .navbar {
     justify-content: center;
     align-items: center;
     position: relative;
-    min-height: clamp(500px, 70vh, 800px);
-    padding: 80px 5%;
+    min-height: calc(100vh - var(--prc-nav-height) - var(--prc-toolbar-height));
+    min-height: calc(100dvh - var(--prc-nav-height) - var(--prc-toolbar-height));
+    padding: clamp(38px, 10vh, 80px) 5%;
     box-sizing: border-box;
     overflow: hidden;
     isolation: isolate;
@@ -940,19 +948,23 @@ body.admin-bar .navbar {
 
 /* WordPress toolbar */
 @media (max-width: 782px) {
-    body.admin-bar .navbar {
-        top: 46px;
+    body.admin-bar {
+        --prc-toolbar-height: 46px;
     }
 }
 
 /* Mobile layout */
 @media (max-width: 768px) {
+    :root {
+        --prc-nav-height: 60px;
+    }
+
     .navbar {
         flex-direction: column;
         justify-content: flex-start;
         box-sizing: border-box;
         height: auto;
-        min-height: 60px;
+        min-height: var(--prc-nav-height);
     }
 
     .logo {
@@ -1004,8 +1016,7 @@ body.admin-bar .navbar {
     }
 
     .hero {
-        min-height: 60vh;
-        padding: 80px 24px;
+        padding: clamp(38px, 10vh, 80px) 24px;
     }
 
     .hero-content h1 {
