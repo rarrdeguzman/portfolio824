@@ -86,7 +86,7 @@ body.admin-bar .navbar {
 
 /* Inset divider keeps the sticky bar height unchanged. */
 .navbar.prc-past-hero {
-    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+    box-shadow: inset 0 -1px 0 rgba(0, 69, 60, .20);
 }
 
 .nav-left,
@@ -470,7 +470,7 @@ body.admin-bar .navbar {
     --prc-ink: #fff;
     --build-overlay: linear-gradient(90deg, rgba(3, 22, 12, .16), rgba(3, 22, 12, .60) 34% 66%, rgba(3, 22, 12, .16));
     background-color: #193129;
-    --build-photo: url("./assets/images/pinsa-basil-closeup.jpg");
+    --build-photo: url("./pinsa-basil-closeup.jpg");
     background-image: var(--build-overlay), var(--build-photo);
     background-position: center;
     background-size: cover;
