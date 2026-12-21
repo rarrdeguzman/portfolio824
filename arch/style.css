@@ -181,12 +181,24 @@ body.admin-bar .navbar {
     margin: 0 0 12px;
 }
 
+.hero-content h1 span {
+    display: inline-block;
+    max-width: 100%;
+}
+
+@media (min-width: 769px) {
+    .hero-content p span {
+        display: block;
+    }
+}
+
 .hero-content p {
     font-size: var(--prc-type-lead);
     line-height: 1.35;
     text-wrap: balance;
     color: #fff;
-    margin: 0;
+    max-width: 56ch;
+    margin: 0 auto;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
@@ -201,6 +213,8 @@ body.admin-bar .navbar {
 
 .pinsa-intro h2,
 .pinsa-services h2,
+.pinsa-formats-heading h2,
+.prc-food-heading h2,
 .pinsa-proof-content h2 {
     margin: 0;
     font-size: var(--prc-type-title);
@@ -212,6 +226,8 @@ body.admin-bar .navbar {
 
 .pinsa-intro p,
 .pinsa-services p,
+.pinsa-formats-heading p,
+.prc-food-heading p,
 .pinsa-proof-content ul {
     margin: 0;
     color: var(--prc-copy);
@@ -300,7 +316,9 @@ body.admin-bar .navbar {
     text-align: center;
 }
 
-.pinsa-services .pinsa-services-lead {
+.pinsa-services .pinsa-services-lead,
+.pinsa-formats-heading p,
+.prc-food-heading p {
     margin-top: 10px;
     font-size: var(--prc-type-lead);
     font-weight: 400;
@@ -422,6 +440,13 @@ body.admin-bar .navbar {
     color: var(--prc-ink);
 }
 
+.pinsa-formats-heading,
+.prc-food-heading {
+    max-width: 1000px;
+    margin: 0 auto clamp(36px, 4.5vw, 64px);
+    text-align: center;
+}
+
 .prc-food-inner {
     max-width: 1000px;
     margin-inline: auto;
@@ -475,7 +500,7 @@ body.admin-bar .navbar {
     margin-inline: 0.2em;
 }
 
-.prc-food-copy h2 {
+.prc-food-copy h3 {
     margin: clamp(12px, 1vw, 16px) 0 10px;
     font-size: var(--prc-type-feature);
     font-weight: 600;
@@ -484,7 +509,7 @@ body.admin-bar .navbar {
     text-wrap: balance;
 }
 
-.prc-food-copy h2+p {
+.prc-food-copy h3+p {
     max-width: 34ch;
     margin: 0;
     color: var(--prc-copy);
@@ -610,7 +635,7 @@ body.admin-bar .navbar {
     min-width: 0;
 }
 
-.pinsa-formats-group h2 {
+.pinsa-formats-group h3 {
     margin: 0 0 7px;
     font-size: var(--prc-type-card);
     font-weight: 600;
@@ -658,7 +683,7 @@ body.admin-bar .navbar {
 }
 
 .pinsa-contact-copy {
-    grid-column: 2;
+    grid-column: 1;
 }
 
 .pinsa-contact-copy h2 {
@@ -683,7 +708,7 @@ body.admin-bar .navbar {
 }
 
 .pinsa-contact-form {
-    grid-area: 1 / 1;
+    grid-area: 1 / 2;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(16px, 1.4vw, 20px);
@@ -1008,6 +1033,39 @@ body.admin-bar .navbar {
         width: 100%;
     }
 
+    /* Product features on smaller screens */
+    .pinsa-proof-inner {
+        gap: 24px;
+    }
+
+    .pinsa-proof-image {
+        aspect-ratio: 3 / 2;
+    }
+
+    .pinsa-proof-content {
+        text-align: center;
+    }
+
+    .pinsa-proof-content ul {
+        box-sizing: border-box;
+        width: fit-content;
+        max-width: 100%;
+        margin: 20px auto 0;
+        text-align: left;
+    }
+
+    .pinsa-proof-content li {
+        text-wrap: balance;
+    }
+
+    .pinsa-proof-content li+li {
+        margin-top: 10px;
+    }
+
+    .pinsa-proof-button {
+        margin-top: 24px;
+    }
+
     .pinsa-formats {
         padding-inline: 24px;
     }
@@ -1054,6 +1112,8 @@ body.admin-bar .navbar {
         padding-inline: 24px;
     }
 
+    .pinsa-formats-heading,
+    .prc-food-heading,
     .prc-food-inner {
         max-width: var(--prc-mobile-width);
     }
@@ -1071,11 +1131,11 @@ body.admin-bar .navbar {
         padding-top: 0;
     }
 
-    .prc-food-copy h2 {
+    .prc-food-copy h3 {
         margin: 12px 0;
     }
 
-    .prc-food-copy h2+p {
+    .prc-food-copy h3+p {
         max-width: none;
     }
 }
