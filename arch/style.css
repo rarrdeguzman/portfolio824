@@ -84,6 +84,11 @@ body.admin-bar .navbar {
     z-index: 10;
 }
 
+/* Inset divider keeps the sticky bar height unchanged. */
+.navbar.prc-past-hero {
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
 .nav-left,
 .nav-right {
     display: flex;
@@ -460,9 +465,70 @@ body.admin-bar .navbar {
 /* 08. Build a pinsa */
 .pinsa-build {
     padding: clamp(32px, 3.5vw, 52px) max(24px, 5%);
-    background: var(--prc-tint);
+    --prc-heading: #fff;
+    --prc-copy: #fff;
+    --prc-ink: #fff;
+    --build-overlay: linear-gradient(90deg, rgba(3, 22, 12, .16), rgba(3, 22, 12, .60) 34% 66%, rgba(3, 22, 12, .16));
+    background-color: #193129;
+    --build-photo: url("./assets/images/pinsa-basil-closeup.jpg");
+    background-image: var(--build-overlay), var(--build-photo);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     color: var(--prc-ink);
     text-align: center;
+}
+
+@media (max-width: 800px) {
+    .pinsa-build {
+        --build-overlay: linear-gradient(90deg, rgba(3, 22, 12, .55), rgba(3, 22, 12, .55));
+    }
+}
+
+/* Move only the photo. Keep the overlay and content aligned. */
+@keyframes prc-basil-scroll {
+    from {
+        transform: translateY(calc(-1 * var(--basil-shift)));
+    }
+
+    to {
+        transform: translateY(var(--basil-shift));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (view-timeline-name: --prc-build) {
+        .pinsa-build {
+            --basil-shift: clamp(36px, 7vw, 100px);
+            position: relative;
+            isolation: isolate;
+            overflow: clip;
+            view-timeline-name: --prc-build;
+            background-image: none;
+        }
+
+        .pinsa-build::before,
+        .pinsa-build::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .pinsa-build::before {
+            z-index: -2;
+            inset-block: calc(-1 * var(--basil-shift) - 1px);
+            background: var(--build-photo) center / cover no-repeat;
+            animation: prc-basil-scroll linear both;
+            animation-duration: auto;
+            animation-timeline: --prc-build;
+        }
+
+        .pinsa-build::after {
+            z-index: -1;
+            background: var(--build-overlay);
+        }
+    }
 }
 
 .pinsa-build h2 {
@@ -484,10 +550,12 @@ body.admin-bar .navbar {
 }
 
 .pinsa-build-button {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .24), 0 6px 16px rgba(0, 0, 0, .32);
     margin-top: clamp(20px, 2vw, 28px);
 }
 
 .pinsa-build-button:hover {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .28), 0 8px 20px rgba(0, 0, 0, .38);
     background: var(--prc-button-hover);
 }
 
