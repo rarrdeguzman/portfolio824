@@ -23,19 +23,21 @@ Version: 1.0
     --prc-type-small: 0.875rem;
 
     /* Colours and layout */
-    --prc-button: #536e60;
-    --prc-button-hover: #40574b;
-    --prc-button-text: #faf9f6;
+    --prc-green: #32A958;
+    --prc-heading: #00453C;
+    --prc-button: #238444;
+    --prc-button-hover: #1A7138;
+    --prc-button-text: #FFFFFF;
     --prc-lime: #c8ef78;
     --prc-content-width: 1200px;
     --prc-mobile-width: 420px;
-    --prc-ink: #102f33;
-    --prc-copy: #405554;
-    --prc-accent: #b52b27;
+    --prc-ink: #20211F;
+    --prc-copy: #51524F;
+    --prc-accent: #1A7138;
     /* Alternating section backgrounds */
     --prc-paper: #fcfbf9;
     --prc-tint: #f0efeb;
-    --prc-placeholder: #cdd7d5;
+    --prc-placeholder: #DEDEDA;
     --prc-edge: max(5%, (100% - 1440px) / 2);
     --prc-space: clamp(48px, 5.5vw, 96px);
     --prc-gap: clamp(24px, 2.5vw, 44px);
@@ -145,7 +147,8 @@ body.admin-bar .navbar {
     position: relative;
     min-height: calc(100vh - var(--prc-nav-height) - var(--prc-toolbar-height));
     min-height: calc(100dvh - var(--prc-nav-height) - var(--prc-toolbar-height));
-    padding: clamp(38px, 10vh, 80px) 5%;
+    --scroll-offset: max(clamp(12px, 5vh, 40px), env(safe-area-inset-bottom, 0px));
+    padding: clamp(38px, 10vh, 80px) 5% calc(var(--scroll-offset) + 64px);
     box-sizing: border-box;
     overflow: hidden;
     isolation: isolate;
@@ -210,6 +213,52 @@ body.admin-bar .navbar {
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
+.hero-scroll {
+    position: absolute;
+    z-index: 2;
+    bottom: var(--scroll-offset);
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.hero-scroll:hover,
+.hero-scroll:focus-visible {
+    background: #fff;
+    color: #00453C;
+}
+
+.hero-scroll:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-scroll svg {
+        animation: prc-scroll-hint 1.8s ease-in-out 2;
+    }
+
+    @keyframes prc-scroll-hint {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(3px);
+        }
+    }
+}
+
 /* 04. Shared section and card styles */
 .pinsa-intro,
 .pinsa-services,
@@ -224,6 +273,7 @@ body.admin-bar .navbar {
 .pinsa-formats-heading h2,
 .prc-food-heading h2,
 .pinsa-proof-content h2 {
+    color: var(--prc-heading);
     margin: 0;
     font-size: var(--prc-type-title);
     font-weight: 600;
@@ -265,6 +315,7 @@ body.admin-bar .navbar {
 
 .pinsa-features h3,
 .pinsa-service-list h3 {
+    color: var(--prc-heading);
     margin: 16px 0 6px;
     font-size: var(--prc-type-card);
     font-weight: 600;
@@ -370,6 +421,10 @@ body.admin-bar .navbar {
     margin-top: 4px;
 }
 
+.pinsa-proof-content li::marker {
+    color: var(--prc-green);
+}
+
 /* Shared call-to-action buttons */
 .pinsa-proof-button,
 .pinsa-build-button,
@@ -412,7 +467,7 @@ body.admin-bar .navbar {
 
 .pinsa-build h2 {
     margin: 0;
-    color: inherit;
+    color: var(--prc-heading);
     font-size: var(--prc-type-title);
     font-weight: 600;
     line-height: 1.15;
@@ -496,6 +551,7 @@ body.admin-bar .navbar {
 }
 
 .prc-food-copy .prc-food-label {
+    color: var(--prc-accent);
     margin: 0;
     font-size: .75rem;
     font-weight: 600;
@@ -509,6 +565,7 @@ body.admin-bar .navbar {
 }
 
 .prc-food-copy h3 {
+    color: var(--prc-heading);
     margin: clamp(12px, 1vw, 16px) 0 10px;
     font-size: var(--prc-type-feature);
     font-weight: 600;
@@ -547,6 +604,7 @@ body.admin-bar .navbar {
 }
 
 .pinsa-private h2 {
+    color: var(--prc-heading);
     margin: 0;
     font-size: var(--prc-type-title);
     font-weight: 600;
@@ -581,7 +639,7 @@ body.admin-bar .navbar {
     content: counter(prc-option, decimal-leading-zero);
     grid-column: 1;
     grid-row: 1 / 3;
-    color: var(--prc-copy);
+    color: var(--prc-accent);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
@@ -594,6 +652,7 @@ body.admin-bar .navbar {
 }
 
 .pinsa-private-list h3 {
+    color: var(--prc-heading);
     margin: 0;
     letter-spacing: -0.02em;
 }
@@ -644,6 +703,7 @@ body.admin-bar .navbar {
 }
 
 .pinsa-formats-group h3 {
+    color: var(--prc-heading);
     margin: 0 0 7px;
     font-size: var(--prc-type-card);
     font-weight: 600;
@@ -695,6 +755,7 @@ body.admin-bar .navbar {
 }
 
 .pinsa-contact-copy h2 {
+    color: var(--prc-heading);
     margin: 0;
     font-size: var(--prc-type-title);
     font-weight: 600;
@@ -741,7 +802,7 @@ body.admin-bar .navbar {
     min-width: 0;
     min-height: 50px;
     padding: 10px 12px;
-    border: 1px solid #899b98;
+    border: 1px solid #858581;
     border-radius: 0;
     background: var(--prc-paper);
     color: inherit;
@@ -769,8 +830,8 @@ body.admin-bar .navbar {
 
 .pinsa-contact-form input:not([type="hidden"]):focus,
 .pinsa-contact-form textarea:focus {
-    border-color: var(--prc-button);
-    outline: 2px solid var(--prc-button);
+    border-color: var(--prc-accent);
+    outline: 2px solid var(--prc-accent);
     outline-offset: -2px;
 }
 
@@ -788,10 +849,10 @@ body.admin-bar .navbar {
 /* 13. Footer */
 .pinsa-footer {
     --footer-bg: var(--prc-paper);
-    --footer-heading: #292825;
-    --footer-copy: #504e4b;
-    --footer-link: var(--prc-button-hover);
-    --footer-ring: #85817b;
+    --footer-heading: var(--prc-ink);
+    --footer-copy: var(--prc-copy);
+    --footer-link: var(--prc-accent);
+    --footer-ring: #858581;
     --footer-line: #dcdad4;
 
     padding-inline: var(--prc-edge);
@@ -815,7 +876,7 @@ body.admin-bar .navbar {
 }
 
 .pinsa-footer h2 {
-    color: var(--footer-heading);
+    color: var(--prc-heading);
     font-size: 1.0625rem;
     line-height: 1.3;
     margin: 0 0 18px;
@@ -1016,7 +1077,7 @@ body.admin-bar .navbar {
     }
 
     .hero {
-        padding: clamp(38px, 10vh, 80px) 24px;
+        padding-inline: 24px;
     }
 
     .hero-content h1 {
