@@ -232,8 +232,7 @@ body.admin-bar .navbar {
 
 .hero-scroll:hover,
 .hero-scroll:focus-visible {
-    background: #fff;
-    color: #00453C;
+    background: rgba(255, 255, 255, 0.12);
 }
 
 .hero-scroll:focus-visible {
@@ -242,6 +241,10 @@ body.admin-bar .navbar {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .hero-scroll {
+        transition: background-color 180ms ease;
+    }
+
     .hero-scroll svg {
         animation: prc-scroll-hint 1.8s ease-in-out 2;
     }
@@ -304,6 +307,7 @@ body.admin-bar .navbar {
 }
 
 .pinsa-features {
+    max-width: 960px;
     margin-top: clamp(48px, 5.5vw, 80px);
 }
 
@@ -419,10 +423,6 @@ body.admin-bar .navbar {
 
 .pinsa-proof-content li+li {
     margin-top: 4px;
-}
-
-.pinsa-proof-content li::marker {
-    color: var(--prc-green);
 }
 
 /* Shared call-to-action buttons */
