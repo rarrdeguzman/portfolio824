@@ -39,17 +39,24 @@
 <main id="content">
 
     <section id="home" class="hero">
-    <video class="hero-video" muted loop playsinline preload="metadata" aria-hidden="true" src="./hero.mp4"></video>
+    <video class="hero-video" muted loop playsinline preload="metadata" aria-hidden="true"
+        src="./hero.mp4"></video>
 
     <div class="hero-content">
         <h1>Your brand. <span>Our pinsa expertise.</span></h1>
         <p>From frozen crusts to fully customized products, <span>we help bring your ideas to market</span></p>
     </div>
 
+    <a class="hero-scroll" href="#pinsa" aria-label="Scroll down to the pinsa overview">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v16m-7-7 7 7 7-7" />
+        </svg>
+    </a>
+
     <script>
         (() => {
-            const video = document.currentScript.closest('.hero').querySelector('video.hero-video');
-            if (!video) return;
+            const video = document.currentScript.closest('.hero').querySelector('.hero-video');
             const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
             function updatePlayback() {
@@ -60,7 +67,7 @@
 
                 video.muted = true;
                 video.play().catch(() => {
-                    // Keep the static hero if autoplay is blocked.
+                    // Keep the dark background if autoplay is blocked.
                 });
             }
 
@@ -271,7 +278,7 @@
             <a href="#home">
                 <img src="./Pinsa-Logo.png" width="96" height="96" alt="Pinsa Romana Canada home" loading="lazy">
             </a>
-            <p>Roman-style pinsa for restaurants, retailers and private labels.</p>
+            <p>Roman-style pinsa for restaurants, retailers and private labels</p>
         </div>
 
         <div>
