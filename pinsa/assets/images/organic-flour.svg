@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img">
+<title>Organic flour</title>
+<style>
+  g { stroke: #536e60; }
+  path:last-child { stroke: #b57824; }
+</style>
+<g fill="none" stroke="#102F32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M43 34 35 16Q34 12 39 12H89Q94 12 92 17L85 34M53 22l4 12m17-12-4 12"/>
+<rect x="39" y="34" width="50" height="8" rx="4"/>
+<path d="M44 42C29 55 21 76 25 98L21 109Q19 116 27 115L41 113Q64 118 87 113L101 115Q109 116 107 109L103 98C107 76 99 55 84 42M45 43l-7 14m46-14 6 12"/>
+<path d="M64 103V67Q52 60 64 49Q76 60 64 67ZM64 81Q48 80 48 65Q63 67 64 81ZM64 81Q80 80 80 65Q65 67 64 81ZM64 97Q48 96 48 81Q63 83 64 97ZM64 97Q80 96 80 81Q65 83 64 97Z"/>
+</g></svg>

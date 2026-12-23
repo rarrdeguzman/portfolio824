@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img">
+<title>Slow fermentation</title>
+<style>
+  g { stroke: #536e60; }
+  path:nth-of-type(2), circle, path:nth-of-type(3) { stroke: #b57824; }
+</style>
+<g fill="none" stroke="#102F32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 50A30 30 0 1 1 88 50M64 19v3m20 17h-3m-37 0h3M64 29v11l10 5"/>
+<path d="M15 76C20 61 32 56 45 57C57 50 75 50 86 59Q107 59 113 76"/>
+<circle cx="43" cy="68" r="2"/><circle cx="73" cy="64" r="3"/><path d="M91 69h1"/>
+<rect x="9" y="76" width="110" height="9" rx="4.5"/>
+<path d="M15 85Q21 107 44 114H84Q107 107 113 85M30 93q4 6 12 10"/>
+</g></svg>

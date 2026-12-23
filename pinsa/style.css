@@ -1,0 +1,1916 @@
+/*
+Theme Name: Pinsa Romana Canada
+Author: Romeo De Guzman
+Description: Custom WordPress theme.
+Version: 1.2
+*/
+
+/* 01. Theme settings and base styles */
+@font-face {
+    font-family: "Yantramanav";
+    src: url("./assets/fonts/Yantramanav-400.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Yantramanav";
+    src: url("./assets/fonts/Yantramanav-500.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Yantramanav";
+    src: url("./assets/fonts/Yantramanav-700.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Colonnade Stamp";
+    src: url("./assets/fonts/ColonnadeStamp-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --prc-display: "Colonnade Stamp", "Arial Narrow", sans-serif;
+    --prc-nav-height: 80px;
+    --prc-toolbar-height: 0px;
+
+    /* Type scale. Sizes respect the browser's default font size. */
+    --prc-font: "Yantramanav", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --prc-type-banner: clamp(2.375rem, 4.2vw, 4rem);
+    --prc-title-leading: 1.1;
+    --prc-card-tracking: -.02em;
+    --prc-type-caption: .8125rem;
+    --prc-type-title: clamp(2rem, 1.5rem + 1.6vw, 3.25rem);
+    --prc-type-feature: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+    --prc-type-card: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+    --prc-type-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --prc-type-body: clamp(1rem, 0.975rem + 0.125vw, 1.0625rem);
+    --prc-type-action: 1rem;
+    --prc-panel-radius: clamp(10px, 1vw, 14px);
+    --prc-field-radius: 6px;
+    --prc-button-radius: 999px;
+    --prc-type-small: 0.875rem;
+
+    /* Brand palette. Use bronze for text and wheat for decoration. */
+    --prc-botanical: #00453C;
+    --prc-botanical-hover: #126152;
+    --prc-sage: #536E60;
+    --prc-wheat: #DFA536;
+    --prc-bronze: #B57824;
+    --prc-bronze-ink: #855317;
+    --prc-linen: #F8F2E6;
+    --prc-paper: #FCFBF9;
+    --prc-ink: #20211F;
+    --prc-copy: #51524F;
+    --prc-rule: #DCD6CA;
+    --prc-border: #817A6F;
+    --prc-placeholder: #E7E3DB;
+
+    /* Colour roles shared by templates and components. */
+    --prc-heading: var(--prc-botanical);
+    --prc-accent: var(--prc-botanical);
+    --prc-button: var(--prc-botanical);
+    --prc-button-hover: var(--prc-botanical-hover);
+    --prc-button-text: var(--prc-paper);
+    --prc-focus: var(--prc-bronze-ink);
+    --prc-green: var(--prc-botanical);
+    --prc-tint: var(--prc-linen);
+    --prc-mist: var(--prc-paper);
+    --prc-lime: var(--prc-wheat);
+    --prc-video-control: rgb(32 33 31 / 82%);
+    --prc-video-border: rgb(252 251 249 / 72%);
+
+    /* Shared measurements */
+    --prc-action-padding: .8125rem 1.5rem;
+    --prc-action-gap: .875rem;
+    --prc-motion: 180ms ease;
+    --prc-tracking: .055em;
+    --prc-leading: 1.4;
+    --prc-divider-width: 40px;
+    --prc-divider-height: 3px;
+    --prc-divider-space: 16px;
+    --prc-content-width: 1200px;
+    --prc-mobile-width: 420px;
+    --prc-edge: max(5%, (100% - 1440px) / 2);
+    --prc-space: clamp(48px, 5.5vw, 96px);
+    --prc-gap: clamp(24px, 2.5vw, 44px);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 144px;
+}
+
+body {
+    margin: 0;
+    background: var(--prc-paper);
+    color: var(--prc-ink);
+    font-family: var(--prc-font);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.navbar :focus-visible,
+.pinsa-proof-button:focus-visible {
+    outline: 3px solid var(--prc-focus);
+    outline-offset: 4px;
+}
+
+/* 02. Navigation */
+body.admin-bar {
+    --prc-toolbar-height: 32px;
+}
+
+body.admin-bar .navbar {
+    top: var(--prc-toolbar-height);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    height: var(--prc-nav-height);
+    padding: 0 var(--prc-edge);
+    background: var(--prc-paper);
+    z-index: 10;
+}
+
+/* Inset divider keeps the sticky bar height unchanged. */
+.navbar.prc-past-hero {
+    box-shadow: inset 0 -1px 0 rgba(32, 33, 31, 0.12);
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-right {
+    margin-left: auto;
+}
+
+.logo {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 11;
+}
+
+.logo img {
+    display: block;
+    width: 100px;
+    height: auto;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--prc-ink);
+    font-size: var(--prc-type-small);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: var(--prc-accent);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 2px;
+    background: var(--prc-ink);
+}
+
+/* 03. Masthead hero */
+#home.prc-split {
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 50fr);
+    align-items: stretch;
+    justify-content: stretch;
+    min-height: max(500px, calc(100vh - var(--prc-nav-height) - var(--prc-toolbar-height)));
+    min-height: max(500px, calc(100dvh - var(--prc-nav-height) - var(--prc-toolbar-height)));
+    padding: clamp(30px, 6vh, 86px) 4% clamp(30px, 6vh, 86px) 0;
+    background: var(--prc-linen);
+    color: var(--prc-heading);
+    text-align: left;
+}
+
+.prc-split .split-copy {
+    box-sizing: border-box;
+    align-self: center;
+    padding: 24px 2vw 24px 5vw;
+}
+
+.prc-split .split-origin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 2vw;
+    font: 700 clamp(.75rem, .87vw, 1rem)/1.35 var(--prc-font);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--prc-heading);
+}
+
+.prc-split .split-origin::before {
+    content: "";
+    background: var(--prc-wheat);
+    width: clamp(26px, 2.6vw, 50px);
+    height: 3px;
+}
+
+.prc-split h1 {
+    margin: 0;
+    color: var(--prc-heading);
+    font: 400 min(7.8vw, 13vh)/1.04 var(--prc-display);
+    letter-spacing: .028em;
+    text-transform: uppercase;
+}
+
+.prc-split h1 span {
+    display: block
+}
+
+.prc-split .split-description {
+    margin: 2vw 0 2.4vw;
+    max-width: 43ch;
+    font: 400 clamp(16px, 1.51vw, 26px)/1.35 var(--prc-font);
+    color: var(--prc-copy);
+    text-wrap: balance;
+}
+
+.prc-split .split-links {
+    display: flex;
+    align-items: center;
+    gap: 10px 2vw;
+    flex-wrap: wrap;
+}
+
+.prc-split .split-links a {
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font: 700 var(--prc-type-action)/1.25 var(--prc-font);
+    color: var(--prc-heading);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.prc-split .split-links .split-primary {
+    text-decoration: none;
+}
+
+#home.prc-split .split-links .split-primary:hover {
+    background: var(--prc-button-hover)
+}
+
+.prc-split .split-links a:hover {
+    text-decoration-thickness: 2px
+}
+
+.prc-split .split-arrow {
+    width: 1.2em;
+    height: 1.2em
+}
+
+.prc-split .split-film {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    background: var(--prc-botanical);
+    min-height: clamp(360px, calc(100vh - 200px), 500px);
+    overflow: hidden;
+    box-shadow: 0 18px 36px -14px rgba(32, 33, 31, .32), 0 4px 12px rgba(32, 33, 31, .09);
+    width: 100%;
+    align-self: stretch;
+}
+
+.prc-split .split-film video {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% center;
+}
+
+.prc-split .hold {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    border: 1px solid var(--prc-video-border);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    color: var(--prc-paper);
+    background: var(--prc-video-control);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.prc-split .hold[hidden] {
+    display: none
+}
+
+.prc-split .hold::after {
+    content: "";
+    width: 10px;
+    height: 14px;
+    border-inline: 3px solid;
+    box-sizing: border-box
+}
+
+.prc-split .hold[data-paused]::after {
+    width: 0;
+    height: 0;
+    border: 8px solid transparent;
+    border-left: 12px solid;
+    border-right: 0;
+    margin-left: 3px
+}
+
+.prc-split .hold:hover {
+    background: var(--prc-heading)
+}
+
+.prc-split :is(a, button):focus-visible {
+    outline: 3px solid var(--prc-bronze-ink);
+    outline-offset: 4px
+}
+
+.prc-split .hold:focus-visible {
+    outline-color: var(--prc-paper)
+}
+
+@media(max-width:960px) {
+    #home.prc-split {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(215px, 1fr);
+        padding: 0 6vw max(24px, 4dvh);
+    }
+
+    .prc-split .split-film {
+        min-height: 0
+    }
+
+    .prc-split .split-copy {
+        padding: clamp(54px, 7vw, 72px) 0 32px
+    }
+
+    .prc-split .split-origin {
+        margin-bottom: 20px;
+        letter-spacing: .1em;
+        font-size: clamp(.75rem, 2.55vw, .875rem);
+        gap: 8px
+    }
+
+    .prc-split h1 {
+        font-size: clamp(46px, 15vw, 84px)
+    }
+
+    .prc-split .split-description {
+        margin: 20px 0 24px;
+        font-size: clamp(17px, 3vw, 20px);
+        max-width: 42ch;
+        text-wrap: pretty
+    }
+
+    .prc-split .split-links {
+        gap: 10px 18px
+    }
+
+    .prc-split .split-links a {
+        gap: 7px
+    }
+
+
+    .prc-split .hold {
+        bottom: 12px;
+        right: 12px
+    }
+}
+
+@media(max-width:365px) {
+    .prc-split .split-links {
+        gap: 10px
+    }
+
+    .prc-split .split-arrow {
+        display: none
+    }
+
+    .prc-split .split-links a {
+        font-size: var(--prc-type-action)
+    }
+}
+
+@media(min-width:961px) and (max-height:580px) {
+    .prc-split h1 {
+        font-size: min(7.8vw, 72px)
+    }
+}
+
+/* Desktop masthead */
+@media(min-width:961px) {
+    #home.prc-split {
+        display: grid;
+        padding: clamp(48px, 6vh, 90px) 5vw clamp(26px, 5vh, 70px);
+        align-items: center;
+        gap: clamp(16px, 3vh, 46px) 3vw
+    }
+
+    .prc-split .split-copy {
+        display: contents
+    }
+
+    .prc-split .split-origin,
+    .prc-split .split-description {
+        margin: 0
+    }
+
+    .prc-split .split-origin {
+        justify-content: center
+    }
+
+    .prc-split .split-origin::after {
+        content: "";
+        height: 3px;
+        width: clamp(26px, 2.6vw, 50px);
+        background: var(--prc-wheat)
+    }
+
+    .prc-split .split-film {
+        min-height: 240px;
+    }
+
+    .prc-split .split-links {
+        justify-content: center
+    }
+
+    .prc-split .split-description {
+        font-size: clamp(17px, 1.4vw, 26px)
+    }
+
+    .prc-split h1 {
+        margin: 0
+    }
+
+    #home.prc-split {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas: "k k" "t t" "f f" "d l";
+        row-gap: clamp(16px, 2.5vh, 42px)
+    }
+
+    .prc-split .split-origin {
+        grid-area: k
+    }
+
+    .prc-split h1 {
+        grid-area: t;
+        text-align: center;
+        font-size: 8.65vw;
+        line-height: 1
+    }
+
+    .prc-split h1 span {
+        display: inline
+    }
+
+    .prc-split .split-film {
+        grid-area: f
+    }
+
+    .prc-split .split-film video {
+        object-position: center 59%
+    }
+
+    .prc-split .split-description {
+        grid-area: d
+    }
+
+    .prc-split .split-links {
+        grid-area: l;
+        justify-content: flex-end
+    }
+}
+
+
+/* 04. Shared section and card styles */
+.pinsa-intro,
+.pinsa-services,
+.pinsa-proof {
+    background: var(--prc-paper);
+    color: var(--prc-ink);
+    padding: var(--prc-space) 5%;
+}
+
+.pinsa-intro h2,
+.pinsa-services h2,
+.pinsa-formats-heading h2,
+.prc-food-heading h2,
+.pinsa-proof-content h2 {
+    color: var(--prc-heading);
+    margin: 0;
+    font-family: var(--prc-display);
+    font-size: var(--prc-type-title);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: var(--prc-title-leading);
+    letter-spacing: var(--prc-tracking);
+    text-wrap: balance;
+}
+
+.pinsa-intro p,
+.pinsa-services p,
+.pinsa-formats-heading p,
+.prc-food-heading p,
+.pinsa-proof-content ul {
+    margin: 0;
+    color: var(--prc-copy);
+    line-height: var(--prc-leading);
+}
+
+.pinsa-features,
+.pinsa-service-list {
+    display: flex;
+    gap: var(--prc-gap);
+    margin: clamp(32px, 3.5vw, 56px) auto 0;
+    padding: 0;
+    list-style: none;
+    max-width: var(--prc-content-width);
+    text-align: center;
+}
+
+.pinsa-features {
+    max-width: 960px;
+    margin-top: clamp(48px, 5.5vw, 80px);
+}
+
+.pinsa-features li,
+.pinsa-service-list li {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.pinsa-features h3,
+.pinsa-service-list h3 {
+    color: var(--prc-sage);
+    margin: 16px 0 6px;
+    font-size: var(--prc-type-card);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: var(--prc-card-tracking);
+}
+
+.pinsa-features p,
+.pinsa-service-list p {
+    max-width: 14em;
+    margin-inline: auto;
+    text-wrap: balance;
+    font-size: var(--prc-type-body);
+}
+
+/* Inset panels share a radius. Full-width banners keep straight edges. */
+.prc-split .split-film,
+#solutions.pinsa-services .prc-menu img,
+.pinsa-service-image,
+.pinsa-proof-image,
+.prc-food-image,
+.pinsa-formats-image,
+.pinsa-contact-form {
+    border-radius: var(--prc-panel-radius);
+}
+
+.pinsa-service-image,
+.pinsa-proof-image {
+    background: var(--prc-placeholder);
+    overflow: hidden;
+}
+
+.pinsa-service-image img,
+.pinsa-proof-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pinsa-service-list {
+    width: 100%;
+}
+
+/* 05. Overview */
+.pinsa-intro {
+    background: var(--prc-linen);
+    padding-inline: var(--prc-edge);
+    text-align: center;
+}
+
+.pinsa-intro .pinsa-intro-lead {
+    margin: 14px auto 0;
+    max-width: 60ch;
+    font-size: var(--prc-type-lead);
+    text-wrap: balance;
+}
+
+.pinsa-feature-image {
+    display: block;
+    width: clamp(64px, 6vw, 88px);
+    height: auto;
+    margin-inline: auto;
+}
+
+/* 06. Solutions */
+.pinsa-services {
+    background: var(--prc-paper);
+    text-align: center;
+}
+
+.pinsa-services .pinsa-services-lead,
+.pinsa-formats-heading p,
+.prc-food-heading p {
+    margin-top: 10px;
+    font-size: var(--prc-type-lead);
+    font-weight: 400;
+    text-wrap: balance;
+}
+
+.pinsa-service-image {
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+}
+
+/* 07. Benefits */
+.pinsa-proof-inner {
+    width: 100%;
+    max-width: var(--prc-content-width);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(28px, 5vw, 80px);
+}
+
+.pinsa-proof-image {
+    flex: 0 0 48%;
+    aspect-ratio: 5 / 6;
+}
+
+.pinsa-proof-content {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.pinsa-proof-content ul {
+    margin-top: clamp(16px, 1.6vw, 24px);
+    padding-left: 1.1em;
+    list-style: disc outside;
+    font-size: var(--prc-type-body);
+}
+
+.pinsa-proof-content li+li {
+    margin-top: 4px;
+}
+
+/* Common button dimensions and states. The light CTA sits on a dark banner. */
+#proof.prc-panorama .pinsa-proof-button,
+#build.prc-stack .prc-stack-link,
+#home.prc-split .split-links .split-primary,
+.pinsa-proof-button,
+.pinsa-build-button,
+.prc-food-button,
+.pinsa-private-button,
+.pinsa-contact-form button {
+    gap: var(--prc-action-gap);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 46px;
+    padding: var(--prc-action-padding);
+    border-radius: var(--prc-button-radius);
+    background: var(--prc-button);
+    color: var(--prc-button-text);
+    font: 700 var(--prc-type-action)/1.25 var(--prc-font);
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.pinsa-proof-button {
+    margin-top: clamp(28px, 3vw, 48px);
+    transition: background-color var(--prc-motion);
+}
+
+.pinsa-proof-button:hover {
+    background: var(--prc-button-hover);
+}
+
+/* 08. Build a pinsa */
+.pinsa-build {
+    padding: clamp(32px, 3.5vw, 52px) max(24px, 5%);
+    --prc-heading: var(--prc-paper);
+    --prc-copy: var(--prc-paper);
+    --prc-ink: var(--prc-paper);
+    --build-overlay: linear-gradient(90deg, rgba(0, 69, 60, .16), rgba(0, 69, 60, .60) 34% 66%, rgba(0, 69, 60, .16));
+    background-color: var(--prc-botanical);
+    --build-photo: url("./assets/images/pinsa-basil-closeup.jpg");
+    background-image: var(--build-overlay), var(--build-photo);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: var(--prc-ink);
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    .pinsa-build {
+        --build-overlay: linear-gradient(90deg, rgba(0, 69, 60, .55), rgba(0, 69, 60, .55));
+    }
+}
+
+/* Move only the photo. Keep the overlay and content aligned. */
+@keyframes prc-basil-scroll {
+    from {
+        transform: translateY(calc(-1 * var(--basil-shift)));
+    }
+
+    to {
+        transform: translateY(var(--basil-shift));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (view-timeline-name: --prc-build) {
+        .pinsa-build {
+            --basil-shift: clamp(36px, 7vw, 100px);
+            position: relative;
+            isolation: isolate;
+            overflow: clip;
+            view-timeline-name: --prc-build;
+            background-image: none;
+        }
+
+        .pinsa-build::before,
+        .pinsa-build::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .pinsa-build::before {
+            z-index: -2;
+            inset-block: calc(-1 * var(--basil-shift) - 1px);
+            background: var(--build-photo) center / cover no-repeat;
+            animation: prc-basil-scroll linear both;
+            animation-duration: auto;
+            animation-timeline: --prc-build;
+        }
+
+        .pinsa-build::after {
+            z-index: -1;
+            background: var(--build-overlay);
+        }
+    }
+}
+
+.pinsa-build h2 {
+    margin: 0;
+    color: var(--prc-heading);
+    font-family: var(--prc-display);
+    font-size: var(--prc-type-title);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: var(--prc-title-leading);
+    letter-spacing: var(--prc-tracking);
+}
+
+.pinsa-build p {
+    margin: clamp(6px, .5vw, 8px) auto 0;
+    color: var(--prc-copy);
+    font-size: var(--prc-type-lead);
+    font-weight: 400;
+    line-height: var(--prc-leading);
+    text-wrap: balance;
+}
+
+.pinsa-build-button {
+    box-shadow: 0 2px 4px rgba(32, 33, 31, .24), 0 6px 16px rgba(32, 33, 31, .32);
+    margin-top: clamp(14px, 1.3vw, 18px);
+}
+
+.pinsa-build-button:hover {
+    box-shadow: 0 2px 5px rgba(32, 33, 31, .28), 0 8px 20px rgba(32, 33, 31, .38);
+    background: var(--prc-button-hover);
+}
+
+.pinsa-build-button:focus-visible {
+    outline: 3px solid var(--prc-paper);
+    outline-offset: 4px;
+}
+
+/* 09. Foodservice */
+.prc-food {
+    padding: var(--prc-space) 5%;
+    background: var(--prc-linen);
+    color: var(--prc-ink);
+}
+
+.pinsa-formats-heading,
+.prc-food-heading {
+    max-width: 1000px;
+    margin: 0 auto clamp(36px, 4.5vw, 64px);
+    text-align: center;
+}
+
+.prc-food-inner {
+    max-width: 1000px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.prc-food-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4.5vw, 68px);
+    align-items: start;
+    text-align: left;
+}
+
+.prc-food-row+.prc-food-row {
+    margin-top: clamp(64px, 7vw, 108px);
+}
+
+.prc-food-row:nth-child(even) .prc-food-image {
+    grid-area: 1 / 2;
+}
+
+.prc-food-image {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--prc-placeholder);
+    overflow: hidden;
+}
+
+.prc-food-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prc-food-copy {
+    padding-top: clamp(10px, 1.4vw, 20px);
+}
+
+.prc-food-copy .prc-food-label {
+    color: var(--prc-bronze-ink);
+    margin: 0;
+    font-size: var(--prc-type-caption);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+    line-height: var(--prc-leading);
+}
+
+.prc-food-label span {
+    color: var(--prc-bronze);
+    margin-inline: 0.2em;
+}
+
+.prc-food-copy h3 {
+    color: var(--prc-heading);
+    margin: clamp(12px, 1vw, 16px) 0 10px;
+    font-size: var(--prc-type-feature);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: var(--prc-card-tracking);
+    text-wrap: balance;
+}
+
+.prc-food-copy h3+p {
+    max-width: 34ch;
+    margin: 0;
+    color: var(--prc-copy);
+    font-size: var(--prc-type-body);
+    line-height: var(--prc-leading);
+}
+
+.prc-food-button {
+    margin-top: clamp(28px, 3vw, 48px);
+}
+
+.prc-food-button:hover {
+    background: var(--prc-button-hover);
+}
+
+.prc-food-button:focus-visible {
+    outline: 3px solid var(--prc-focus);
+    outline-offset: 4px;
+}
+
+/* 10. Private label */
+.pinsa-private {
+    padding: var(--prc-space) max(24px, 5%);
+    background: var(--prc-paper);
+    color: var(--prc-ink);
+    text-align: center;
+}
+
+.pinsa-private h2 {
+    color: var(--prc-heading);
+    margin: 0;
+    font-family: var(--prc-display);
+    font-size: var(--prc-type-title);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: var(--prc-title-leading);
+    letter-spacing: var(--prc-tracking);
+    text-wrap: balance;
+}
+
+.pinsa-stalk {
+    --arm: clamp(52px, 5vw, 76px);
+    --gap: calc(var(--arm) + 16px);
+    position: relative;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 54px 0 30px;
+    color: var(--prc-wheat);
+}
+
+.pinsa-stem {
+    position: absolute;
+    inset: 48px auto 0 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: currentColor;
+    transform-origin: top;
+}
+
+.pinsa-crown {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin-left: -16px;
+}
+
+.pinsa-private-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 3.5vw, 56px) calc(2 * var(--gap));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.pinsa-private-list li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    align-self: center;
+}
+
+.pinsa-branch {
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--gap));
+    width: var(--arm);
+    height: auto;
+    margin-top: calc(-0.2 * var(--arm));
+    transform-origin: left center;
+    overflow: visible;
+}
+
+@media (min-width: 800px) {
+    .pinsa-private-list li:nth-child(odd) {
+        text-align: right;
+    }
+
+    .pinsa-private-list li:nth-child(odd) .pinsa-branch {
+        left: calc(100% + var(--gap));
+        transform: scaleX(-1);
+    }
+}
+
+@media (max-width: 799.98px) {
+    .pinsa-stalk {
+        --arm: 36px;
+        --gap: 46px;
+        max-width: 460px;
+        padding: 44px 0 4px 12px;
+    }
+
+    .pinsa-crown {
+        left: 12px;
+        width: 24px;
+        height: 39px;
+        margin-left: -12px;
+    }
+
+    .pinsa-stem {
+        left: 12px;
+        top: 36px;
+    }
+
+    .pinsa-private-list {
+        grid-template-columns: minmax(0, 1fr);
+        padding-left: var(--gap);
+        row-gap: 26px;
+    }
+}
+
+.pinsa-private-list h3 {
+    font-size: var(--prc-type-card);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--prc-heading);
+    margin: 0 0 5px;
+    letter-spacing: var(--prc-card-tracking);
+}
+
+.pinsa-private-list p {
+    text-wrap: balance;
+    margin: 0;
+    color: var(--prc-copy);
+    font-size: var(--prc-type-body);
+    line-height: var(--prc-leading);
+}
+
+.pinsa-private-button {
+    margin-top: clamp(28px, 3vw, 48px);
+}
+
+.pinsa-private-button:hover {
+    background: var(--prc-button-hover);
+}
+
+.pinsa-private-button:focus-visible {
+    outline: 3px solid var(--prc-focus);
+    outline-offset: 4px;
+}
+
+/* 11. Product formats */
+.pinsa-formats {
+    padding: var(--prc-space) 5%;
+    background: var(--prc-linen);
+    color: var(--prc-ink);
+    text-align: left;
+}
+
+.pinsa-formats-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+    max-width: var(--prc-content-width);
+    margin-inline: auto;
+}
+
+.pinsa-formats-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(24px, 2.6vw, 40px);
+    min-width: 0;
+}
+
+.pinsa-formats-group h3 {
+    color: var(--prc-sage);
+    margin: 0 0 7px;
+    font-size: var(--prc-type-card);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: var(--prc-card-tracking);
+}
+
+.pinsa-formats-group p {
+    margin: 0;
+    max-width: 30ch;
+    color: var(--prc-copy);
+    font-size: var(--prc-type-body);
+    line-height: var(--prc-leading);
+}
+
+.pinsa-formats-image {
+    width: 100%;
+    aspect-ratio: 18 / 25;
+    background: var(--prc-placeholder);
+    overflow: hidden;
+}
+
+.pinsa-formats-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 12. Contact form */
+.pinsa-contact {
+    background: var(--prc-linen);
+    color: var(--prc-ink);
+    padding: var(--prc-space) 5%;
+}
+
+.pinsa-contact-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(32px, 5.5vw, 72px);
+    max-width: var(--prc-content-width);
+    margin-inline: auto;
+    text-align: left;
+}
+
+.pinsa-contact-copy {
+    grid-column: 1;
+}
+
+.pinsa-contact-copy h2 {
+    color: var(--prc-heading);
+    margin: 0;
+    font-family: var(--prc-display);
+    font-size: var(--prc-type-title);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: var(--prc-title-leading);
+    letter-spacing: var(--prc-tracking);
+}
+
+.pinsa-contact-copy p {
+    margin: 12px 0 0;
+    font-size: var(--prc-type-lead);
+    color: var(--prc-copy);
+    line-height: var(--prc-leading);
+    max-width: 48ch;
+    text-wrap: pretty;
+}
+
+.pinsa-contact-copy p+p {
+    margin-top: 1em;
+}
+
+.pinsa-contact-form {
+    grid-area: 1 / 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 1.4vw, 20px);
+    margin: 0;
+    padding: clamp(20px, 2.5vw, 32px);
+    padding-bottom: 20px;
+    background: var(--prc-paper);
+    box-shadow: 0 8px 30px rgb(81 57 27 / 6%);
+}
+
+.pinsa-contact-form label {
+    display: grid;
+    gap: 6px;
+    font-size: var(--prc-type-small);
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.pinsa-contact-form input:not([type="hidden"]),
+.pinsa-contact-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 10px 12px;
+    border: 1px solid #938F89;
+    border-radius: var(--prc-field-radius);
+    background: #FFFEFD;
+    color: inherit;
+    font: 400 1rem/1.4 var(--prc-font);
+}
+
+.pinsa-contact-form textarea {
+    resize: none;
+    height: 150px;
+    max-height: 150px;
+    padding-block: 7px;
+    overflow-y: auto;
+}
+
+.pinsa-contact-form button {
+    justify-self: end;
+    margin-top: 4px;
+    border: 0;
+    cursor: pointer;
+}
+
+.pinsa-contact-form button:hover {
+    background: var(--prc-button-hover);
+}
+
+.pinsa-contact-form input:not([type="hidden"]):focus,
+.pinsa-contact-form textarea:focus {
+    border-color: var(--prc-bronze-ink);
+    outline: 2px solid var(--prc-bronze-ink);
+    outline-offset: -2px;
+}
+
+.pinsa-contact-form button:focus-visible {
+    outline: 3px solid var(--prc-focus);
+    outline-offset: 3px;
+}
+
+.pinsa-contact-status {
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* 13. Footer */
+.pinsa-footer {
+    --footer-bg: var(--prc-paper);
+    --footer-heading: var(--prc-sage);
+    --footer-copy: var(--prc-copy);
+    --footer-link: var(--prc-accent);
+    --footer-ring: var(--prc-bronze);
+    --footer-line: var(--prc-rule);
+
+    padding-inline: var(--prc-edge);
+    background: var(--footer-bg);
+    color: var(--footer-copy);
+    font-size: var(--prc-type-small);
+    line-height: 1.7;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.prc-footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1.1fr 1fr auto;
+    gap: clamp(24px, 4vw, 72px);
+    padding-block: clamp(40px, 4vw, 68px);
+}
+
+.prc-footer-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pinsa-footer h2 {
+    color: var(--prc-heading);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    font-weight: 700;
+    letter-spacing: var(--prc-card-tracking);
+}
+
+.pinsa-footer p,
+.pinsa-footer address {
+    margin: 0;
+    font-style: normal;
+}
+
+.pinsa-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pinsa-footer a:hover,
+.pinsa-footer a:focus-visible {
+    color: var(--footer-link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.pinsa-footer a:focus-visible {
+    outline: 2px solid var(--footer-link);
+    outline-offset: 4px;
+}
+
+.prc-footer-brand a {
+    display: block;
+    width: fit-content;
+    border-radius: 50%;
+}
+
+.prc-footer-brand img {
+    display: block;
+    width: clamp(80px, 7vw, 100px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.prc-footer-brand p {
+    max-width: 29ch;
+    margin-top: 16px;
+    line-height: 1.5;
+}
+
+.prc-footer-social {
+    display: flex;
+    gap: 10px;
+    color: var(--footer-heading);
+}
+
+.prc-footer-social>* {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    box-sizing: border-box;
+    border: 1px solid var(--footer-ring);
+    border-radius: 50%;
+}
+
+.prc-footer-social> :is(:hover, :focus-visible) {
+    border-color: var(--footer-link);
+    color: var(--footer-link);
+}
+
+.prc-footer-bottom {
+    border-top: 1px solid var(--footer-line);
+    display: flex;
+    align-items: center;
+    gap: 4px clamp(18px, 3vw, 48px);
+    flex-wrap: wrap;
+    padding-block: 16px;
+    font-size: var(--prc-type-caption);
+}
+
+.prc-footer-bottom small {
+    font-size: inherit;
+}
+
+.prc-footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.pinsa-footer .prc-footer-top {
+    margin-left: auto;
+    color: var(--footer-link);
+    gap: 10px;
+    font-weight: 700;
+}
+
+.prc-footer-top span {
+    font-size: 22px;
+}
+
+.prc-footer-note {
+    display: block;
+    padding-bottom: 16px;
+    color: var(--footer-copy);
+    font-size: var(--prc-type-caption);
+}
+
+/* 14. Responsive layout */
+/* Keep the six links clear of the centred logo above the mobile breakpoint. */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .navbar .nav-left,
+    .navbar .nav-right {
+        gap: clamp(12px, 8vw - 50px, 32px);
+    }
+
+    .navbar li a {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 960px) {
+    .prc-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
+}
+
+/* WordPress toolbar */
+@media (max-width: 782px) {
+    body.admin-bar {
+        --prc-toolbar-height: 46px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    :root {
+        --prc-nav-height: 60px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        justify-content: flex-start;
+        box-sizing: border-box;
+        height: auto;
+        min-height: var(--prc-nav-height);
+    }
+
+    .logo {
+        top: 8px;
+    }
+
+    .logo img {
+        width: 85px;
+    }
+
+    .hamburger {
+        display: flex;
+        position: absolute;
+        right: 5%;
+        top: 8px;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 44px;
+    }
+
+    .navbar.active {
+        padding-block: 100px 16px;
+        max-height: calc(100dvh - 46px);
+        overflow-y: auto;
+    }
+
+    .nav-left,
+    .nav-right {
+        display: none;
+        flex-direction: column;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    .navbar.active .nav-left,
+    .navbar.active .nav-right {
+        display: flex;
+    }
+
+    .navbar li a {
+        font-size: 1rem;
+        display: block;
+        padding: 12px 24px;
+        line-height: var(--prc-leading);
+    }
+
+    .pinsa-intro,
+    .pinsa-services,
+    .pinsa-proof {
+        padding-inline: max(24px, (100% - var(--prc-mobile-width)) / 2);
+    }
+
+    .pinsa-features,
+    .pinsa-service-list,
+    .pinsa-proof-inner {
+        flex-direction: column;
+        gap: 36px;
+    }
+
+    .pinsa-features li,
+    .pinsa-service-list li,
+    .pinsa-proof-image,
+    .pinsa-proof-content {
+        flex: none;
+        width: 100%;
+    }
+
+    /* Product features on smaller screens */
+    .pinsa-proof-inner {
+        gap: 24px;
+    }
+
+    .pinsa-proof-image {
+        aspect-ratio: 3 / 2;
+    }
+
+    .pinsa-proof-content {
+        text-align: center;
+    }
+
+    .pinsa-proof-content ul {
+        box-sizing: border-box;
+        width: fit-content;
+        max-width: 100%;
+        margin: 20px auto 0;
+        text-align: left;
+    }
+
+    .pinsa-proof-content li {
+        text-wrap: balance;
+    }
+
+    .pinsa-proof-content li+li {
+        margin-top: 10px;
+    }
+
+    .pinsa-proof-button {
+        margin-top: 24px;
+    }
+
+    .pinsa-formats {
+        padding-inline: 24px;
+    }
+
+    .pinsa-formats-inner {
+        grid-template-columns: 1fr;
+        max-width: var(--prc-mobile-width);
+        gap: 32px;
+    }
+
+    .pinsa-formats-image {
+        grid-row: 1;
+    }
+
+    .pinsa-formats-group {
+        gap: 32px;
+    }
+
+    .pinsa-formats-group p {
+        max-width: none;
+    }
+
+    .pinsa-contact {
+        padding-inline: 24px;
+    }
+
+    .pinsa-contact-inner {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: var(--prc-mobile-width);
+        gap: 24px;
+    }
+
+    .pinsa-contact-copy,
+    .pinsa-contact-form {
+        grid-area: auto;
+    }
+
+    .pinsa-contact-copy p {
+        max-width: none;
+        margin-top: 12px;
+    }
+
+    .prc-food {
+        padding-inline: 24px;
+    }
+
+    .pinsa-formats-heading,
+    .prc-food-heading,
+    .prc-food-inner {
+        max-width: var(--prc-mobile-width);
+    }
+
+    .prc-food-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .prc-food-row:nth-child(even) .prc-food-image {
+        grid-area: auto;
+    }
+
+    .prc-food-copy {
+        padding-top: 0;
+    }
+
+    .prc-food-copy h3 {
+        margin: 12px 0;
+    }
+
+    .prc-food-copy h3+p {
+        max-width: none;
+    }
+}
+
+@media (max-width: 600px) {
+    body.admin-bar .navbar {
+        top: 0;
+    }
+
+    .pinsa-footer {
+        padding-inline: 24px;
+    }
+
+    .prc-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .pinsa-footer h2 {
+        margin-bottom: 10px;
+    }
+
+    .prc-footer-bottom small {
+        width: 100%;
+    }
+
+    .pinsa-footer .prc-footer-top {
+        margin-left: 0;
+    }
+}
+
+/* 15. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .navbar a,
+    .pinsa-proof-button {
+        transition: none;
+    }
+}
+
+/* Main heading accents. The hero and About use their own ornaments.
+   Include template IDs to override the embedded banner styles. */
+:is(.pinsa-intro h2, .pinsa-services h2, .prc-food-heading h2,
+    .pinsa-formats-heading h2, .pinsa-private h2, .pinsa-contact-copy h2,
+    #proof.prc-panorama #pinsa-proof-title, #build.prc-stack #pinsa-build-title)::after {
+    content: "";
+    display: block;
+    position: static;
+    width: var(--prc-divider-width);
+    height: var(--prc-divider-height);
+    margin: var(--prc-divider-space) var(--prc-rule-side, 0) 0;
+    border-radius: 2px;
+    background: var(--prc-wheat);
+}
+
+:is(.pinsa-intro, .prc-food-heading, .pinsa-formats-heading, .pinsa-private) h2 {
+    --prc-rule-side: auto;
+}
+
+@media (max-width: 720px) {
+    #build.prc-stack #pinsa-build-title {
+        --prc-rule-side: auto;
+    }
+}
+
+/* Keep the same space on either side of the rule. */
+.pinsa-intro .pinsa-intro-lead,
+#solutions.pinsa-services .prc-menu h2+p,
+.pinsa-services .pinsa-services-lead,
+.prc-food-heading h2+p,
+.pinsa-formats-heading h2+p,
+.pinsa-private .pinsa-stalk,
+.pinsa-contact-copy h2+p,
+#build.prc-stack .prc-stack-inner h2+p {
+    margin-top: var(--prc-divider-space);
+}
+
+.navbar li a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-decoration-color: var(--prc-bronze);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .32em;
+}
+
+/* 16. Recent templates include their own style blocks after the theme CSS.
+   Scope these rules to their section IDs so the palette stays in style.css. */
+#solutions.pinsa-services .prc-menu li,
+#solutions.pinsa-services .prc-menu ul {
+    border-color: var(--prc-border);
+}
+
+#solutions.pinsa-services .prc-menu svg {
+    color: var(--prc-bronze-ink);
+}
+
+#solutions.pinsa-services .prc-menu a:is(:hover, :focus-visible) svg {
+    color: var(--prc-accent);
+}
+
+#solutions.pinsa-services .prc-menu a:focus-visible {
+    outline: 3px solid var(--prc-focus);
+}
+
+/* Restore the shared scale after component-specific font shorthands. */
+#solutions.pinsa-services .prc-menu h2 {
+    font-size: var(--prc-type-title);
+    line-height: var(--prc-title-leading);
+    letter-spacing: var(--prc-tracking);
+}
+
+#solutions.pinsa-services .prc-menu a {
+    line-height: var(--prc-leading);
+}
+
+#solutions.pinsa-services .prc-menu strong {
+    letter-spacing: var(--prc-tracking);
+    line-height: var(--prc-title-leading);
+}
+
+#proof.prc-panorama #pinsa-proof-title,
+#build.prc-stack #pinsa-build-title {
+    font-size: var(--prc-type-banner);
+    line-height: var(--prc-title-leading);
+    letter-spacing: var(--prc-tracking);
+}
+
+#proof.prc-panorama .prc-panorama-list,
+#build.prc-stack .prc-stack-inner p {
+    font-size: var(--prc-type-lead);
+    line-height: var(--prc-leading);
+}
+
+@media (max-width: 560px) {
+
+    /* Allow the forced three-line photo heading to fit small phones. */
+    #proof.prc-panorama #pinsa-proof-title {
+        font-size: clamp(1.625rem, 8.5vw, var(--prc-type-banner));
+    }
+}
+
+#proof.prc-panorama #pinsa-proof-title {
+    color: var(--prc-paper);
+}
+
+#proof.prc-panorama .prc-panorama-banner {
+    background-color: var(--prc-ink);
+}
+
+section#build.prc-stack {
+    color: var(--prc-linen);
+    background: radial-gradient(ellipse at 28% 60%, rgb(252 251 249 / 7%), transparent 54%),
+        var(--prc-botanical);
+}
+
+#build.prc-stack .prc-guide {
+    background-image: radial-gradient(circle, var(--prc-wheat) 1px, transparent 1.5px);
+}
+
+#proof.prc-panorama .pinsa-proof-button:hover {
+    background: var(--prc-button-hover);
+}
+
+#build.prc-stack .prc-stack-link,
+.pinsa-build .pinsa-build-button {
+    color: var(--prc-botanical);
+    background: var(--prc-linen);
+}
+
+#build.prc-stack .prc-stack-link:hover,
+.pinsa-build .pinsa-build-button:hover {
+    background: var(--prc-wheat);
+}
+
+#proof.prc-panorama .pinsa-proof-button:focus-visible,
+.pinsa-contact-form button:focus-visible {
+    outline: 3px solid var(--prc-focus);
+    outline-offset: 4px;
+}
+
+#build.prc-stack .prc-stack-link:focus-visible {
+    outline-color: var(--prc-wheat);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .split-links .split-primary,
+    .prc-stack-link,
+    .pinsa-build-button,
+    .prc-food-button,
+    .pinsa-private-button,
+    .pinsa-contact-form button {
+        transition: background-color var(--prc-motion), color var(--prc-motion);
+    }
+}
+
+
+/* Match the photo panel to the ingredient banner in the side-by-side layout.
+   Keep the mobile photo compact when the ingredients stack above the copy. */
+#proof.prc-panorama .prc-panorama-banner {
+    min-height: 265px;
+    padding-block: clamp(24px, 2.8vw, 48px);
+}
+
+@media (min-width: 721px) {
+    :root {
+        --prc-banner-height: clamp(300px, 23.4vw, 346px);
+        --prc-build-pad: clamp(18px, 1.5vw, 26px);
+    }
+
+    #proof.prc-panorama .prc-panorama-banner,
+    section#build.prc-stack {
+        box-sizing: border-box;
+        min-height: var(--prc-banner-height);
+    }
+
+    section#build.prc-stack {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        padding-block: var(--prc-build-pad);
+    }
+
+    #build.prc-stack .prc-stack-inner {
+        width: 100%;
+    }
+
+    #build.prc-stack .prc-stack-art {
+        width: min(100%, (var(--prc-banner-height) - 2 * var(--prc-build-pad)) * 1.26);
+    }
+}
+
+/* 17. Company introduction between the hero and Solutions */
+.prc-about {
+    background: var(--prc-paper);
+    color: var(--prc-copy);
+    padding: clamp(40px, 4.5vw, 72px) max(24px, 5%) 0;
+    text-align: center;
+    font-family: var(--prc-font);
+}
+
+.prc-about .prc-about-label {
+    margin: 0 0 14px;
+    color: var(--prc-bronze-ink);
+    font-size: var(--prc-type-caption);
+    font-weight: 700;
+    line-height: var(--prc-leading);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.prc-about h2 {
+    margin: 0;
+    color: var(--prc-heading);
+    font: 400 var(--prc-type-title)/var(--prc-title-leading) var(--prc-display);
+    text-transform: uppercase;
+    letter-spacing: var(--prc-tracking);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.prc-about .prc-about-copy {
+    max-width: 66ch;
+    margin: 18px auto 0;
+    font-size: var(--prc-type-lead);
+    font-weight: 400;
+    line-height: var(--prc-leading);
+    text-wrap: balance;
+}
+
+.prc-about-divider {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.5vw, 22px);
+    max-width: 640px;
+    margin: clamp(28px, 3vw, 48px) auto 0;
+    color: var(--prc-wheat);
+}
+
+.prc-about-divider::before,
+.prc-about-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--prc-rule);
+}
+
+.prc-about-divider svg {
+    display: block;
+    width: clamp(44px, 4vw, 64px);
+    height: auto;
+}
+
+.prc-about+.pinsa-services {
+    padding-top: clamp(28px, 3vw, 48px);
+}
