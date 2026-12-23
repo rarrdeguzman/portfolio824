@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinsa Romana Canada</title>
+    <link rel="stylesheet" href="./assets/css/reset.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<!-- customNav -->
+<nav class="navbar" aria-label="Main navigation">
+    <ul class="nav-left" id="prc-nav-left">
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#pinsa">Our Dough</a></li>
+        <li><a href="#proof">Product Features</a></li>
+    </ul>
+
+    <a href="#home" class="logo">
+        <img
+            src="./assets/images/Pinsa-Logo.png"
+            alt="Pinsa Romana Canada home">
+    </a>
+
+    <ul class="nav-right" id="prc-nav-right">
+        <li><a href="#food-service">Foodservice</a></li>
+        <li><a href="#private-label">Private Label</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button type="button" class="hamburger" aria-label="Toggle navigation"
+        aria-controls="prc-nav-left prc-nav-right" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</nav>
+
+<main id="content">
+<!-- hero -->
+<section id="home" class="hero prc-split" aria-labelledby="split-title">
+    <div class="split-copy">
+        <p class="split-origin">Roman tradition · Canadian made</p>
+        <h1 id="split-title"><span>Your brand.</span> <span>Our pinsa.</span></h1>
+        <p class="split-description">From par-baked crusts to fully topped pinsas, made for your menu or retail line</p>
+        <div class="split-links">
+            <a class="split-primary" href="#contact">Request a Sample
+                <svg class="split-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+            </a>
+            <a href="#solutions">Explore Solutions</a>
+        </div>
+    </div>
+    <figure class="split-film">
+        <video muted playsinline loop preload="none" aria-hidden="true"
+            poster="./assets/images/hero.jpg"
+            src="./assets/images/hero.mp4">
+        </video>
+        <button class="hold" type="button" hidden aria-label="Play background video" data-paused>
+        </button>
+    </figure>
+    <script>
+        (() => {
+            const hero = document.currentScript.closest('#home');
+            const video = hero.querySelector('video');
+            const control = hero.querySelector('.hold');
+            const motion = matchMedia('(prefers-reduced-motion: reduce)');
+            let enabled = !motion.matches;
+            let visible = true;
+
+            function label() {
+                control.toggleAttribute('data-paused', video.paused);
+                control.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
+            }
+
+            function update() {
+                if (enabled && visible && !document.hidden) video.play().catch(label);
+                else video.pause();
+            }
+            control.addEventListener('click', () => {
+                enabled = video.paused;
+                update();
+            });
+            video.addEventListener('play', label);
+            video.addEventListener('pause', label);
+            video.addEventListener('error', () => {
+                control.hidden = true;
+            });
+            motion.addEventListener('change', () => {
+                enabled = !motion.matches;
+                update();
+            });
+            document.addEventListener('visibilitychange', update);
+            control.hidden = false;
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(([entry]) => {
+                    visible = entry.isIntersecting;
+                    update();
+                }).observe(hero);
+            } else update();
+        })();
+    </script>
+</section>
+
+<!-- about -->
+<section id="about" class="prc-about" aria-labelledby="prc-about-title">
+    <p class="prc-about-label">Who we are</p>
+    <h2 id="prc-about-title">Roman roots. Canadian craftsmanship.</h2>
+    <p class="prc-about-copy">Pinsa Romana Canada is an Ottawa-based producer of Roman-style pinsa, partnering with restaurants, retailers and private-label brands to bring authentic Italian-inspired products to the Canadian market</p>
+
+    <div class="prc-about-divider" aria-hidden="true">
+        <svg viewBox="0 0 80 48" width="80" height="48" fill="currentColor" focusable="false">
+            <path d="M3 45 Q17 24 61 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M20 28 Q18 19 31 12 Q30 23 20 28
+                     M31 21 Q30 12 44 6 Q41 17 31 21
+                     M44 15 Q45 6 58 3 Q54 12 44 15
+                     M57 10 Q64 1 78 2 Q70 11 57 10
+                     M23 30 Q32 23 43 27 Q32 34 23 30
+                     M35 23 Q44 16 55 21 Q44 27 35 23
+                     M48 17 Q57 10 67 15 Q57 21 48 17"/>
+        </svg>
+    </div>
+</section>
+
+<!-- solutions -->
+<style>
+#solutions .prc-menu {
+    max-width: var(--prc-content-width, 1200px);
+    margin: auto;
+    text-align: left;
+    position: relative;
+}
+#solutions .prc-menu h2 {
+    line-height: 1.06;
+    letter-spacing: .055em;
+}
+#solutions .prc-menu h2::after {
+    position: static;
+    display: block;
+    margin: 18px 0;
+}
+#solutions .prc-menu p {
+    font-size: var(--prc-type-lead, 1.125rem);
+    max-width: 44ch;
+}
+#solutions .prc-menu ul {
+    list-style: none;
+    margin: clamp(28px, 3.3vw, 52px) 0 0;
+    padding: 0;
+    border-top: 1px solid #aaa795;
+}
+#solutions .prc-menu li {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #aaa795;
+}
+#solutions .prc-menu a {
+    display: grid;
+    grid-template-columns: clamp(58px, 16vw, 105px) 1fr auto;
+    align-items: center;
+    gap: clamp(10px, 2vw, 22px);
+    padding: 16px 0;
+    color: var(--prc-copy, #51524f);
+    font-size: var(--prc-type-body, 1rem);
+    line-height: 1.3;
+    text-decoration: none;
+}
+#solutions .prc-menu strong {
+    display: block;
+    font: 400 clamp(1.3rem, 2vw, 1.85rem)/1.12 var(--prc-display, sans-serif);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--prc-heading, #00453c);
+    margin-bottom: 5px;
+}
+#solutions .prc-menu img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    pointer-events: none;
+}
+#solutions .prc-menu li:first-child img { object-position: 55% 50%; }
+#solutions .prc-menu svg {
+    width: clamp(19px, 2vw, 30px);
+    color: #a96911;
+    margin-right: 4px;
+}
+#solutions .prc-menu a:focus-visible {
+    outline: 2px solid #00453c;
+    outline-offset: 3px;
+}
+#solutions .prc-menu a:is(:hover,:focus-visible) svg { color: #00453c; }
+
+/* Keep all three thumbnails on small screens and touch-only devices. */
+@media (min-width: 850px) and (hover: hover) {
+    #solutions .prc-menu {
+        box-sizing: border-box;
+        padding: clamp(20px, 3vw, 50px) 0;
+    }
+    #solutions .prc-menu > * { width: 47%; }
+    #solutions .prc-menu h2 { font-size: clamp(2.5rem,4.4vw,3.875rem); }
+    #solutions .prc-menu a {
+        grid-template-columns: 1fr auto;
+        padding-block: clamp(18px, 1.55vw, 26px);
+    }
+    #solutions .prc-menu img {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 46%;
+        height: 100%;
+        opacity: 0;
+    }
+    #solutions .prc-menu li:first-child img { opacity: 1; }
+    #solutions .prc-menu ul:not(:hover) a:focus-visible img { opacity: 1; }
+    #solutions .prc-menu a:hover img { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+        #solutions .prc-menu img { transition: opacity .32s ease; }
+    }
+}
+</style>
+
+<section id="solutions" class="pinsa-services" aria-labelledby="pinsa-services-title">
+    <div class="prc-menu">
+        <h2 id="pinsa-services-title">Solutions for<br> your business</h2>
+        <p>From restaurant kitchens to retail shelves, discover the right pinsa for your market</p>
+        <ul>
+            <li>
+                <a href="#food-service">
+                    <img src="./assets/images/prc-food-service.webp"
+                     width="1800" height="1200" alt="" loading="lazy" decoding="async">
+                    <span><strong>Food service</strong>Skip dough prep with frozen, par-baked crusts</span>
+                    <svg aria-hidden="true" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M1 12h25M16 2l10 10-10 10"/>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="#private-label">
+                    <img src="./assets/images/prc-private-label.webp"
+                     width="833" height="1250" alt="" loading="lazy" decoding="async">
+                    <span><strong>Private label</strong>Sell Roman pinsa under your own brand</span>
+                    <svg aria-hidden="true" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M1 12h25M16 2l10 10-10 10"/>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="#contact">
+                    <img src="./assets/images/prc-custom-products.webp"
+                     width="1800" height="1246" alt="" loading="lazy" decoding="async">
+                    <span><strong>Custom products</strong>Match your oven, volume and target price</span>
+                    <svg aria-hidden="true" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M1 12h25M16 2l10 10-10 10"/>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- intro -->
+<section id="pinsa" class="pinsa-intro" aria-labelledby="pinsa-title">
+    <h2 id="pinsa-title">It starts with the dough</h2>
+    <p class="pinsa-intro-lead">Organic flour, slow fermentation and carefully crafted shapes create the foundation for your signature pinsa</p>
+
+    <ul class="pinsa-features">
+        <li>
+            <svg class="pinsa-feature-image" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#536e60" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M43 34 35 16Q34 12 39 12H89Q94 12 92 17L85 34" />
+                    <path d="M53 22l4 12" />
+                    <path d="M74 22l-4 12" />
+                    <rect x="39" y="34" width="50" height="8" rx="4" />
+                    <path d="M44 42C29 55 21 76 25 98L21 109Q19 116 27 115L41 113Q64 118 87 113L101 115Q109 116 107 109L103 98C107 76 99 55 84 42" />
+                    <path d="M45 43l-7 14" />
+                    <path d="M84 43l6 12" />
+                    <path d="M64 103V67Q52 60 64 49Q76 60 64 67Z" stroke="#b57824" />
+                    <path d="M64 81Q48 80 48 65Q63 67 64 81Z" stroke="#b57824" />
+                    <path d="M64 81Q80 80 80 65Q65 67 64 81Z" stroke="#b57824" />
+                    <path d="M64 97Q48 96 48 81Q63 83 64 97Z" stroke="#b57824" />
+                    <path d="M64 97Q80 96 80 81Q65 83 64 97Z" stroke="#b57824" />
+                </g>
+            </svg>
+            <h3>Organic flour</h3>
+            <p>Our signature blend starts with organic pinsa flour</p>
+        </li>
+        <li>
+            <svg class="pinsa-feature-image" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#536e60" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M40 50A30 30 0 1 1 88 50" />
+                    <path d="M64 19v3" />
+                    <path d="M84 39h-3" />
+                    <path d="M44 39h3" />
+                    <path d="M64 29v11l10 5" />
+                    <path d="M15 76C20 61 32 56 45 57C57 50 75 50 86 59Q107 59 113 76" stroke="#b57824" />
+                    <circle cx="43" cy="68" r="2" stroke="#b57824" />
+                    <circle cx="73" cy="64" r="3" stroke="#b57824" />
+                    <path d="M91 69h1" stroke="#b57824" />
+                    <rect x="9" y="76" width="110" height="9" rx="4.5" />
+                    <path d="M15 85Q21 107 44 114H84Q107 107 113 85" />
+                    <path d="M30 93q4 6 12 10" />
+                </g>
+            </svg>
+            <h3>Slow fermentation</h3>
+            <p>A long rise gives the dough time to develop flavour</p>
+        </li>
+        <li>
+            <svg class="pinsa-feature-image" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#536e60" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+                    <ellipse cx="27" cy="64" rx="21" ry="40" />
+                    <ellipse cx="27" cy="64" rx="14" ry="32" stroke="#b57824" />
+                    <path d="M72 24 48 104" />
+                    <circle cx="96" cy="64" r="27" />
+                    <circle cx="96" cy="64" r="20" stroke="#b57824" />
+                    <circle cx="25" cy="48" r="4" />
+                    <circle cx="30" cy="79" r="4" />
+                    <circle cx="88" cy="58" r="4" />
+                    <circle cx="99" cy="74" r="4" />
+                    <path d="M22 68Q20 59 32 58Q32 68 22 68Z" />
+                    <path d="M98 62Q97 53 106 53Q108 62 98 62Z" />
+                </g>
+            </svg>
+            <h3>Oval or round</h3>
+            <p>Pick a shape to fit your oven or retail pack</p>
+        </li>
+    </ul>
+</section>
+
+<!-- productFeatures -->
+<style>
+#proof.prc-panorama {
+    padding: 0;
+    text-align: left;
+    background: var(--prc-paper, #fcfbf9);
+    --proof-edge: max(6%, (100% - 1200px) / 2);
+}
+#proof .prc-panorama-banner {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    box-sizing: border-box;
+    min-height: clamp(350px, 33vw, 590px);
+    padding: clamp(35px, 4.2vw, 78px) var(--proof-edge);
+    background: #312017;
+}
+#proof .prc-panorama-banner img,
+#proof .prc-panorama-banner::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 63%;
+    z-index: -2;
+}
+#proof .prc-panorama-banner::before {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(20,12,6,.89), rgba(20,12,6,.68) 34%, transparent 73%);
+}
+#proof #pinsa-proof-title {
+    margin: 0;
+    color: #fffdf7;
+    font: 400 clamp(2.375rem, 4.2vw, 4rem)/1.08 var(--prc-display, sans-serif);
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+#proof #pinsa-proof-title::after,
+#proof .prc-panorama-list li:not(:last-child)::before {
+    content: "";
+    display: block;
+    background: var(--prc-wheat, #dfa536);
+    width: 2.5rem;
+    height: 3px;
+    border-radius: 3px;
+}
+#proof #pinsa-proof-title::after { margin-top: 20px; }
+#proof .prc-panorama-list {
+    margin: 0;
+    padding: clamp(40px, 4vw, 68px) var(--proof-edge);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(32px, 3.4vw, 56px) 6%;
+    list-style: none;
+    color: var(--prc-copy, #51524f);
+    font: 400 clamp(1.125rem, 1.5vw, 1.375rem)/1.25 var(--prc-font, sans-serif);
+    text-wrap: balance;
+}
+#proof .prc-panorama-list li { margin: 0; padding: 0; }
+#proof .prc-panorama-list li:not(:last-child)::before {
+    width: 2rem;
+    margin-bottom: 12px;
+}
+#proof .prc-panorama-list li:last-child { align-self: end; }
+#proof .pinsa-proof-button {
+    margin: 0;
+    padding: 14px 26px;
+    gap: 16px;
+    font-size: 1rem;
+    background: #00453c;
+    color: #fffdf7;
+}
+#proof .pinsa-proof-button:hover { background: #126152; }
+#proof .pinsa-proof-button:focus-visible { outline: 3px solid #855317; outline-offset: 4px; }
+#proof .pinsa-proof-button svg { width: 20px; flex: none; }
+@media (min-width: 561px) {
+    #proof .prc-panorama-list li:not(:last-child) { max-width: 26ch; }
+}
+@media (min-width: 851px) {
+    #proof .prc-panorama-banner { min-height: clamp(315px, 29.7vw, 531px); }
+}
+@media (max-width: 850px) {
+    #proof .prc-panorama-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #proof .prc-panorama-banner::before {
+        background: linear-gradient(20deg, rgba(17,10,5,.96), rgba(17,10,5,.63) 44%, transparent 80%);
+    }
+}
+@media (max-width: 560px) {
+    #proof .prc-panorama-banner { min-height: 375px; }
+    #proof #pinsa-proof-title { font-size: clamp(1.625rem, 8.5vw, 2.375rem); }
+    #proof .prc-panorama-list { grid-template-columns: 1fr; gap: 22px; padding-block: 34px 42px; }
+    #proof .prc-panorama-list li:not(:last-child) {
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 14px;
+        text-wrap: pretty;
+    }
+    #proof .prc-panorama-list li:not(:last-child)::before { width: 22px; margin: .53em 0 0; }
+    #proof .prc-panorama-list li:last-child { margin-top: 8px; justify-self: center; }
+}
+</style>
+
+<section id="proof" class="pinsa-proof prc-panorama" aria-labelledby="pinsa-proof-title">
+    <div class="prc-panorama-banner">
+        <img src="./assets/images/prc-oven-crust.webp"
+             width="1800" height="1211" alt="" loading="lazy" decoding="async">
+        <h2 id="pinsa-proof-title">Designed for<br>consistency and<br>convenience</h2>
+    </div>
+    <ul class="prc-panorama-list">
+        <li>Uniform crusts for consistent results</li>
+        <li>Par-baked bases to reduce preparation time</li>
+        <li>Frozen portions to help minimize waste</li>
+        <li>Custom specifications for your operation</li>
+        <li>Flexible packaging for foodservice and retail</li>
+        <li>
+            <a class="pinsa-proof-button" href="#contact">
+                Request a Sample
+                <svg aria-hidden="true" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12h25M16 2l10 10-10 10"/>
+                </svg>
+            </a>
+        </li>
+    </ul>
+</section>
+
+<!-- services -->
+<section id="food-service" class="prc-food" aria-labelledby="prc-food-title">
+    <header class="prc-food-heading">
+        <h2 id="prc-food-title">Exceptional pinsa, made easy</h2>
+        <p>Bring authentic Roman-style pinsa to your menu without preparing dough from scratch</p>
+    </header>
+
+    <div class="prc-food-inner">
+        <div class="prc-food-row">
+            <div class="prc-food-image" aria-hidden="true">
+                <img src="./assets/images/prc-signature-board.webp"
+                     width="1800" height="1200" alt="" loading="lazy" decoding="async"
+                     style="object-position: 50% 50%;">
+            </div>
+            <div class="prc-food-copy">
+                <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 01</p>
+                <h3>Your signature pinsa</h3>
+                <p>We par-bake and freeze our organic pinsa crusts. Add your own toppings and bake to a crisp, airy finish</p>
+            </div>
+        </div>
+
+        <div class="prc-food-row">
+            <div class="prc-food-image" aria-hidden="true">
+                <img src="./assets/images/prc-less-prep.webp"
+                     width="1730" height="1250" alt="" loading="lazy" decoding="async"
+                     style="object-position: 50% 50%;">
+            </div>
+            <div class="prc-food-copy">
+                <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 02</p>
+                <h3>Less prep, less waste</h3>
+                <p>Take out only what you need. Your team skips the mixing, proofing and shaping that scratch dough requires</p>
+            </div>
+        </div>
+
+        <div class="prc-food-row">
+            <div class="prc-food-image" aria-hidden="true">
+                <img src="./assets/images/prc-consistent-portions.webp"
+                     width="1667" height="1250" alt="" loading="lazy" decoding="async"
+                     style="object-position: 50% 50%;">
+            </div>
+            <div class="prc-food-copy">
+                <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 03</p>
+                <h3>Consistent results</h3>
+                <p>A uniform crust makes it easier to train new staff and serve the same pinsa across shifts and locations</p>
+            </div>
+        </div>
+
+        <a class="prc-food-button" href="#contact">Request Foodservice Info</a>
+    </div>
+</section>
+
+<!-- privateLabel -->
+<section id="private-label" class="pinsa-private" aria-labelledby="pinsa-private-title">
+    <h2 id="pinsa-private-title">Pinsa under your own brand</h2>
+
+    <div class="pinsa-stalk">
+        <span class="pinsa-stem" aria-hidden="true"></span>
+        <svg class="pinsa-crown" width="32" height="52" viewBox="0 0 32 52" fill="currentColor" aria-hidden="true" focusable="false">
+            <defs>
+                <g id="prc-wheat-arm" fill="currentColor">
+                    <path d="M0 40 Q0 15 24 15 Q43 15 59 8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M34 14 Q33 6 24 3 Q26 12 34 14 M46 12 Q44 3 35 1 Q37 9 46 12
+                             M57 8 Q54 1 46 0 Q49 7 57 8 M56 9 Q61 1 72 2 Q67 9 56 9
+                             M35 15 Q43 14 49 21 Q40 22 35 15 M46 12 Q54 10 61 16 Q53 19 46 12"/>
+                </g>
+            </defs>
+            <path d="M16 0 Q24 10 16 19 Q8 10 16 0 M15 31 Q4 29 2 12 Q14 18 15 31
+                     M17 31 Q28 29 30 12 Q18 18 17 31 M15 46 Q3 43 0 27 Q13 33 15 46
+                     M17 46 Q29 43 32 27 Q19 33 17 46"/>
+            <path d="M16 45V52" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <ul class="pinsa-private-list" role="list">
+            <li>
+                <svg class="pinsa-branch" width="72" height="40" viewBox="0 0 72 40" aria-hidden="true" focusable="false">
+                    <use href="#prc-wheat-arm"/>
+                </svg>
+                <h3>Par-baked crusts</h3>
+                <p>Give shoppers a base for their own toppings</p>
+            </li>
+            <li>
+                <svg class="pinsa-branch" width="72" height="40" viewBox="0 0 72 40" aria-hidden="true" focusable="false">
+                    <use href="#prc-wheat-arm"/>
+                </svg>
+                <h3>Retail multipacks</h3>
+                <p>Bundle several bases in a branded retail pack</p>
+            </li>
+            <li>
+                <svg class="pinsa-branch" width="72" height="40" viewBox="0 0 72 40" aria-hidden="true" focusable="false">
+                    <use href="#prc-wheat-arm"/>
+                </svg>
+                <h3>Fully topped pinsas</h3>
+                <p>Pair your choice of sauce, cheese and toppings</p>
+            </li>
+            <li>
+                <svg class="pinsa-branch" width="72" height="40" viewBox="0 0 72 40" aria-hidden="true" focusable="false">
+                    <use href="#prc-wheat-arm"/>
+                </svg>
+                <h3>Custom specifications</h3>
+                <p>Choose the shape, weight and flavour profile</p>
+            </li>
+            <li>
+                <svg class="pinsa-branch" width="72" height="40" viewBox="0 0 72 40" aria-hidden="true" focusable="false">
+                    <use href="#prc-wheat-arm"/>
+                </svg>
+                <h3>Production planning</h3>
+                <p>Plan case counts, volumes and delivery dates</p>
+            </li>
+            <li>
+                <svg class="pinsa-branch" width="72" height="40" viewBox="0 0 72 40" aria-hidden="true" focusable="false">
+                    <use href="#prc-wheat-arm"/>
+                </svg>
+                <h3>Samples and launch</h3>
+                <p>Test the recipe and pack before your first order</p>
+            </li>
+        </ul>
+    </div>
+
+    <a class="pinsa-private-button" href="#contact">Discuss Private Label</a>
+</section>
+
+<!-- productFormats -->
+<section id="product-formats" class="pinsa-formats" aria-labelledby="pinsa-formats-title">
+    <header class="pinsa-formats-heading">
+        <h2 id="pinsa-formats-title">Explore the possibilities</h2>
+        <p>Discover different sizes, shapes and topping combinations for your menu</p>
+    </header>
+
+    <div class="pinsa-formats-inner">
+        <div class="pinsa-formats-group">
+            <div>
+                <h3>Single serving</h3>
+                <p>A small round base for one, for a lunch menu</p>
+            </div>
+            <div>
+                <h3>Sharing size</h3>
+                <p>Slice a large oval into strips for a table to share</p>
+            </div>
+        </div>
+
+        <div class="pinsa-formats-image" aria-hidden="true">
+            <img src="./assets/images/prc-margherita.webp"
+                 width="834" height="1250" alt="" loading="lazy" decoding="async"
+                 style="object-position: 50% 50%;">
+        </div>
+
+        <div class="pinsa-formats-group">
+            <div>
+                <h3>Margherita</h3>
+                <p>Top a round with tomato, mozzarella and basil</p>
+            </div>
+            <div>
+                <h3>Garden vegetable</h3>
+                <p>Try a large oval with pesto and roasted peppers</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- build -->
+<style>
+    #build.prc-stack {
+        background: radial-gradient(ellipse at 28% 60%, #07564a, transparent 54%), #003e35;
+        color: #fff6e5;
+        padding: clamp(28px, 3vw, 54px) 6%;
+        text-align: left;
+        font-family: var(--prc-font, sans-serif);
+    }
+
+    #build .prc-stack-inner {
+        max-width: 1160px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 46% 48%;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    #build .prc-stack-art {
+        position: relative;
+        width: min(100%, 490px);
+        aspect-ratio: 1.26;
+        justify-self: center;
+    }
+
+    #build .prc-stack-art::after {
+        content: "";
+        position: absolute;
+        inset: 93% 6% -4%;
+        background: radial-gradient(ellipse, #001813ad, transparent 70%);
+    }
+
+    #build .prc-layer {
+        position: absolute;
+        left: 50%;
+        aspect-ratio: 1;
+        transform: translateX(-50%);
+        background: var(--ingredients) center/contain no-repeat;
+        pointer-events: none;
+    }
+
+    #build .prc-crust {
+        width: 96%;
+        bottom: -2%;
+        clip-path: inset(71% 0 0);
+        z-index: 1;
+    }
+
+    #build .prc-cheese {
+        width: 69%;
+        bottom: 8%;
+        clip-path: inset(51% 0 29%);
+        z-index: 2;
+        --drop: 22%;
+    }
+
+    #build .prc-tomato {
+        width: 69%;
+        bottom: 6%;
+        clip-path: inset(28.5% 0 49%);
+        z-index: 3;
+        --drop: 40%;
+    }
+
+    #build .prc-basil {
+        width: 62%;
+        top: 0;
+        clip-path: inset(0 0 71.5%);
+        z-index: 4;
+        --drop: 68%;
+    }
+
+    #build .prc-guide {
+        position: absolute;
+        left: 4%;
+        width: 10%;
+        height: 3px;
+        background: radial-gradient(circle, #e5ac48 1px, transparent 1.5px) center/8px 3px;
+    }
+
+    #build .prc-guide::after {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: inherit;
+        transform: translateX(820%);
+    }
+
+    #build #pinsa-build-title {
+        margin: 0;
+        color: inherit;
+        font: 400 clamp(2.6rem, 5.3vw, 4.65rem)/1.08 var(--prc-display, sans-serif);
+        text-transform: uppercase;
+        letter-spacing: .055em;
+    }
+
+    #build .prc-stack-inner p {
+        margin: 14px 0 0;
+        color: inherit;
+        max-width: 36ch;
+        text-wrap: balance;
+        font-size: clamp(1.125rem, 1.6vw, 1.45rem);
+        line-height: 1.32;
+    }
+
+    #build .prc-stack-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        text-decoration: none;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #003e35;
+        background: #fff3df;
+        border-radius: 100px;
+        padding: 15px 28px;
+        margin-top: clamp(22px, 2.4vw, 36px);
+    }
+
+    #build .prc-stack-link:hover {
+        background: #f2c571;
+    }
+
+    #build .prc-stack-link:focus-visible {
+        outline: 3px solid #f2c571;
+        outline-offset: 5px;
+    }
+
+    @media (min-width: 851px) {
+        #build.prc-stack {
+            padding-block: clamp(23px, 2.3vw, 42px);
+        }
+
+        #build .prc-stack-art {
+            width: min(93%, 455px);
+        }
+    }
+
+    @media (max-width: 720px) {
+        #build .prc-stack-inner {
+            grid-template-columns: 1fr;
+            gap: 26px;
+            text-align: center;
+        }
+
+        #build .prc-stack-art {
+            width: min(95%, 345px);
+        }
+
+        #build .prc-stack-inner p {
+            margin-inline: auto;
+        }
+
+        #build.prc-stack {
+            padding-block: 30px 40px;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        #build .prc-assemble .prc-layer:not(.prc-crust) {
+            animation: prc-stack-drop 1.75s ease-in-out both;
+        }
+
+        #build .prc-assemble .prc-tomato {
+            animation-delay: .08s;
+        }
+
+        #build .prc-assemble .prc-basil {
+            animation-delay: .16s;
+        }
+
+        @keyframes prc-stack-drop {
+
+            0%,
+            100% {
+                transform: translateX(-50%);
+            }
+
+            42%,
+            56% {
+                transform: translate(-50%, var(--drop));
+            }
+        }
+    }
+</style>
+
+<section id="build" class="prc-stack" aria-labelledby="pinsa-build-title">
+    <div class="prc-stack-inner">
+        <div class="prc-stack-art" aria-hidden="true"
+            style="--ingredients: url('./assets/images/prc-ingredients.webp')">
+            <span class="prc-layer prc-crust"></span>
+            <span class="prc-layer prc-cheese"></span>
+            <span class="prc-layer prc-tomato"></span>
+            <span class="prc-layer prc-basil"></span>
+            <span class="prc-guide" style="top: 13%"></span>
+            <span class="prc-guide" style="top: 40%"></span>
+            <span class="prc-guide" style="top: 62%"></span>
+        </div>
+        <div>
+            <h2 id="pinsa-build-title">Build a Pinsa</h2>
+            <p>Choose a shape, portion size and toppings for your pinsa</p>
+            <a class="prc-stack-link" href="#contact">Start Building
+                <svg width="21" height="18" aria-hidden="true" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12h25M16 2l10 10-10 10" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+<script>
+    (() => {
+        const art = document.querySelector('#build .prc-stack-art');
+        if (!art || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio < 0.45) return;
+            observer.disconnect();
+            art.classList.add('prc-assemble');
+        }, {
+            threshold: 0.45
+        });
+        const image = new Image();
+        image.onload = () => observer.observe(art);
+        image.src = art.style.getPropertyValue('--ingredients').trim().replace(/^url\(["']?|["']?\)$/g, '');
+    })();
+</script>
+
+<!-- contactForm -->
+<section class="pinsa-contact" id="contact" aria-labelledby="prc-contact-title">
+    <div class="pinsa-contact-inner">
+        <div class="pinsa-contact-copy">
+            <h2 id="prc-contact-title">Let’s grow your business</h2>
+            <p>Whether you’re expanding your menu, launching a private label or developing a custom product, our team can help bring your vision to life.</p>
+            <p>Tell us about your business, product requirements and expected volume. We’ll help you explore the right pinsa solution for your market.</p>
+        </div>
+        <form class="pinsa-contact-form" method="post" action="#contact" aria-labelledby="prc-contact-title">
+            <p class="pinsa-contact-status" id="prc-preview-status" role="status" hidden></p>
+            <label>Name
+                <input type="text" name="prc_name" autocomplete="name" maxlength="120" required>
+            </label>
+            <label>Work email
+                <input type="email" name="prc_email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label>Company
+                <input type="text" name="prc_company" autocomplete="organization" maxlength="160" required>
+            </label>
+            <label>Project details
+                <textarea name="prc_details" rows="4" maxlength="4000" required></textarea>
+            </label>
+            <div hidden><label>Leave blank<input type="text" name="prc_extra" tabindex="-1" autocomplete="off"></label></div>
+            <button type="submit">Send Inquiry</button>
+        </form>
+    </div>
+</section>
+<script>
+    (() => {
+        const form = document.querySelector('#contact .pinsa-contact-form');
+        const status = document.querySelector('#prc-preview-status');
+        if (!form || !status) return;
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            status.textContent = 'Preview only — form submission requires WordPress/PHP.';
+            status.hidden = false;
+        });
+    })();
+</script>
+</main>
+
+<!-- customFooter -->
+<footer class="pinsa-footer" aria-label="Pinsa Romana Canada">
+    <div class="prc-footer-grid prc-footer-compact">
+        <div class="prc-footer-brand">
+            <a href="#home">
+                <img src="./assets/images/Pinsa-Logo.png"
+                    width="96" height="96" alt="Pinsa Romana Canada home" loading="lazy">
+            </a>
+            <p>Roman-style pinsa for restaurants, retailers and private labels</p>
+        </div>
+
+        <div>
+            <h2>Get in touch</h2>
+            <address>
+                125 Colonnade Rd. S.<br>
+                Ottawa, ON K2E 7L9
+            </address>
+        </div>
+
+        <div>
+            <h2>Sales enquiries</h2>
+            <a href="#contact">Contact our sales team</a>
+        </div>
+    </div>
+
+    <div class="prc-footer-bottom">
+        <small>&copy; 2026 Pinsa Romana Canada Inc.</small>
+        <a href="https://pinsaromanacanada.ca/privacy-policy/">Privacy Policy</a>
+        <a class="prc-footer-top" href="#">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+</footer>
+
+<script src="./assets/js/gsap.min.js"></script>
+<script src="./assets/js/main.js"></script>
+</body>
+
+</html>
