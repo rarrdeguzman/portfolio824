@@ -2,7 +2,7 @@
 Theme Name: Pinsa Romana Canada
 Author: Romeo De Guzman
 Description: Custom WordPress theme.
-Version: 1.2
+Version: 1.2.2
 */
 
 /* 01. Theme settings and base styles */
@@ -30,12 +30,46 @@ Version: 1.2
     font-display: swap;
 }
 
+/* Bundle the small display face with the CSS for first paint.
+   Keep the file URL as backup if the site blocks data fonts. */
 @font-face {
     font-family: "Colonnade Stamp";
-    src: url("./assets/fonts/ColonnadeStamp-Regular.woff2") format("woff2");
+    src: url("data:font/woff2;base64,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") format("woff2"),
+        url("./assets/fonts/ColonnadeStamp-Regular.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
-    font-display: swap;
+    font-display: block;
+}
+
+/* Hold the existing one-line desktop and two-line mobile geometry. */
+#home.prc-split h1 {
+    min-height: 2.08em;
+}
+
+@media (min-width: 961px) {
+    #home.prc-split h1 {
+        min-height: 1em;
+    }
+}
+
+/* Keep the temporary system text close to Yantramanav on narrow screens. */
+@font-face {
+    font-family: "PRC Copy Fallback";
+    src: local("Arial"), local("Liberation Sans"), local("Roboto"), local("Helvetica Neue");
+    size-adjust: 88%;
+    font-weight: 400 700;
+}
+
+.prc-split {
+    --prc-font: "Yantramanav", "PRC Copy Fallback", sans-serif;
+}
+
+/* Match the narrower display lettering if the web font is unavailable. */
+@font-face {
+    font-family: "PRC Hero Fallback";
+    src: local("Arial"), local("Liberation Sans"), local("Roboto"), local("Helvetica Neue");
+    size-adjust: 74%;
+    font-weight: 400;
 }
 
 :root {
@@ -251,7 +285,7 @@ body.admin-bar .navbar {
 .prc-split h1 {
     margin: 0;
     color: var(--prc-heading);
-    font: 400 min(7.8vw, 13vh)/1.04 var(--prc-display);
+    font: 400 min(7.8vw, 13vh)/1.04 "Colonnade Stamp", "PRC Hero Fallback", "Arial Narrow", sans-serif;
     letter-spacing: .028em;
     text-transform: uppercase;
 }
