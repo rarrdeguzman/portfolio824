@@ -1712,6 +1712,29 @@ body.admin-bar .navbar {
 
 #solutions.pinsa-services .prc-menu svg {
     color: var(--prc-bronze-ink);
+    overflow: visible;
+    margin-right: 12px;
+    pointer-events: none;
+}
+
+/* Start at six o'clock. The longer gap hides the round caps at rest. */
+#solutions .prc-arrow-ring {
+    stroke-dasharray: 100 110;
+    stroke-dashoffset: 103;
+}
+
+#solutions a:is(:hover, :focus-visible) .prc-arrow-ring {
+    stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #solutions .prc-arrow-ring {
+        transition: stroke-dashoffset .32s ease-out;
+    }
+
+    #solutions a:is(:hover, :focus-visible) .prc-arrow-ring {
+        transition: stroke-dashoffset .75s cubic-bezier(.3, .12, .34, 1);
+    }
 }
 
 #solutions.pinsa-services .prc-menu a:is(:hover, :focus-visible) svg {
