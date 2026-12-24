@@ -11,7 +11,7 @@
     <?php pinsa_component('services'); ?>
     <?php pinsa_component('privateLabel'); ?>
     <?php pinsa_component('productFormat'); ?>
-    <?php pinsa_component('build'); ?>
+    <?php pinsa_component('president'); ?>
     <?php pinsa_component('contactForm'); ?>
 </main>
 
