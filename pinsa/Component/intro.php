@@ -93,23 +93,4 @@
             </div>
         </div>
     </dialog>
-    <script>
-        (() => {
-            const section = document.currentScript.closest('#pinsa');
-            const trigger = section.querySelector('.pinsa-intro-button');
-            const modal = section.querySelector('dialog');
-            const copy = modal.querySelector('.pinsa-dough-copy');
-            if (typeof modal.showModal !== 'function') return;
-
-            trigger.addEventListener('click', () => {
-                modal.showModal();
-                copy.scrollTop = 0;
-            });
-            modal.addEventListener('click', event => {
-                if (event.target === modal) modal.close();
-            });
-            modal.addEventListener('close', () => trigger.focus({ preventScroll: true }));
-            trigger.hidden = false;
-        })();
-    </script>
 </section>

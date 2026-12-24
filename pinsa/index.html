@@ -66,47 +66,6 @@
         <button class="hold" type="button" hidden aria-label="Play background video" data-paused>
         </button>
     </figure>
-    <script>
-        (() => {
-            const hero = document.currentScript.closest('#home');
-            const video = hero.querySelector('video');
-            const control = hero.querySelector('.hold');
-            const motion = matchMedia('(prefers-reduced-motion: reduce)');
-            let enabled = !motion.matches;
-            let visible = true;
-
-            function label() {
-                control.toggleAttribute('data-paused', video.paused);
-                control.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
-            }
-
-            function update() {
-                if (enabled && visible && !document.hidden) video.play().catch(label);
-                else video.pause();
-            }
-            control.addEventListener('click', () => {
-                enabled = video.paused;
-                update();
-            });
-            video.addEventListener('play', label);
-            video.addEventListener('pause', label);
-            video.addEventListener('error', () => {
-                control.hidden = true;
-            });
-            motion.addEventListener('change', () => {
-                enabled = !motion.matches;
-                update();
-            });
-            document.addEventListener('visibilitychange', update);
-            control.hidden = false;
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver(([entry]) => {
-                    visible = entry.isIntersecting;
-                    update();
-                }).observe(hero);
-            } else update();
-        })();
-    </script>
 </section>
 
 <!-- about -->
@@ -130,103 +89,6 @@
 </section>
 
 <!-- solutions -->
-<style>
-#solutions .prc-menu {
-    max-width: var(--prc-content-width, 1200px);
-    margin: auto;
-    text-align: left;
-    position: relative;
-}
-#solutions .prc-menu h2 {
-    line-height: 1.06;
-    letter-spacing: .055em;
-}
-#solutions .prc-menu h2::after {
-    position: static;
-    display: block;
-    margin: 18px 0;
-}
-#solutions .prc-menu p {
-    font-size: var(--prc-type-lead, 1.125rem);
-    max-width: 44ch;
-}
-#solutions .prc-menu ul {
-    list-style: none;
-    margin: clamp(28px, 3.3vw, 52px) 0 0;
-    padding: 0;
-    border-top: 1px solid #aaa795;
-}
-#solutions .prc-menu li {
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid #aaa795;
-}
-#solutions .prc-menu a {
-    display: grid;
-    grid-template-columns: clamp(58px, 16vw, 105px) 1fr auto;
-    align-items: center;
-    gap: clamp(10px, 2vw, 22px);
-    padding: 16px 0;
-    color: var(--prc-copy, #51524f);
-    font-size: var(--prc-type-body, 1rem);
-    line-height: 1.3;
-    text-decoration: none;
-}
-#solutions .prc-menu strong {
-    display: block;
-    font: 400 clamp(1.3rem, 2vw, 1.85rem)/1.12 var(--prc-display, sans-serif);
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    color: var(--prc-heading, #00453c);
-    margin-bottom: 5px;
-}
-#solutions .prc-menu img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    pointer-events: none;
-}
-#solutions .prc-menu li:first-child img { object-position: 55% 50%; }
-#solutions .prc-menu svg {
-    width: clamp(19px, 2vw, 30px);
-    color: #a96911;
-    margin-right: 4px;
-}
-#solutions .prc-menu a:focus-visible {
-    outline: 2px solid #00453c;
-    outline-offset: 3px;
-}
-#solutions .prc-menu a:is(:hover,:focus-visible) svg { color: #00453c; }
-
-/* Keep all three thumbnails on small screens and touch-only devices. */
-@media (min-width: 850px) and (hover: hover) {
-    #solutions .prc-menu {
-        box-sizing: border-box;
-        padding: clamp(20px, 3vw, 50px) 0;
-    }
-    #solutions .prc-menu > * { width: 47%; }
-    #solutions .prc-menu h2 { font-size: clamp(2.5rem,4.4vw,3.875rem); }
-    #solutions .prc-menu a {
-        grid-template-columns: 1fr auto;
-        padding-block: clamp(18px, 1.55vw, 26px);
-    }
-    #solutions .prc-menu img {
-        position: absolute;
-        inset: 0 0 0 auto;
-        width: 46%;
-        height: 100%;
-        opacity: 0;
-    }
-    #solutions .prc-menu li:first-child img { opacity: 1; }
-    #solutions .prc-menu ul:not(:hover) a:focus-visible img { opacity: 1; }
-    #solutions .prc-menu a:hover img { opacity: 1; }
-    @media (prefers-reduced-motion: no-preference) {
-        #solutions .prc-menu img { transition: opacity .32s ease; }
-    }
-}
-</style>
-
 <section id="solutions" class="pinsa-services" aria-labelledby="pinsa-services-title">
     <div class="prc-menu">
         <h2 id="pinsa-services-title">Solutions for<br> your business</h2>
@@ -374,133 +236,9 @@
             </div>
         </div>
     </dialog>
-    <script>
-        (() => {
-            const section = document.currentScript.closest('#pinsa');
-            const trigger = section.querySelector('.pinsa-intro-button');
-            const modal = section.querySelector('dialog');
-            const copy = modal.querySelector('.pinsa-dough-copy');
-            if (typeof modal.showModal !== 'function') return;
-
-            trigger.addEventListener('click', () => {
-                modal.showModal();
-                copy.scrollTop = 0;
-            });
-            modal.addEventListener('click', event => {
-                if (event.target === modal) modal.close();
-            });
-            modal.addEventListener('close', () => trigger.focus({ preventScroll: true }));
-            trigger.hidden = false;
-        })();
-    </script>
 </section>
 
 <!-- productFeatures -->
-<style>
-#proof.prc-panorama {
-    padding: 0;
-    text-align: left;
-    background: var(--prc-paper, #fcfbf9);
-    --proof-edge: max(6%, (100% - 1200px) / 2);
-}
-#proof .prc-panorama-banner {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: flex-end;
-    box-sizing: border-box;
-    min-height: clamp(350px, 33vw, 590px);
-    padding: clamp(35px, 4.2vw, 78px) var(--proof-edge);
-    background: #312017;
-}
-#proof .prc-panorama-banner img,
-#proof .prc-panorama-banner::before {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 63%;
-    z-index: -2;
-}
-#proof .prc-panorama-banner::before {
-    content: "";
-    z-index: -1;
-    background: linear-gradient(90deg, rgba(20,12,6,.89), rgba(20,12,6,.68) 34%, transparent 73%);
-}
-#proof #pinsa-proof-title {
-    margin: 0;
-    color: #fffdf7;
-    font: 400 clamp(2.375rem, 4.2vw, 4rem)/1.08 var(--prc-display, sans-serif);
-    letter-spacing: .055em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-}
-#proof #pinsa-proof-title::after,
-#proof .prc-panorama-list li:not(:last-child)::before {
-    content: "";
-    display: block;
-    background: var(--prc-wheat, #dfa536);
-    width: 2.5rem;
-    height: 3px;
-    border-radius: 3px;
-}
-#proof #pinsa-proof-title::after { margin-top: 20px; }
-#proof .prc-panorama-list {
-    margin: 0;
-    padding: clamp(40px, 4vw, 68px) var(--proof-edge);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(32px, 3.4vw, 56px) 6%;
-    list-style: none;
-    color: var(--prc-copy, #51524f);
-    font: 400 clamp(1.125rem, 1.5vw, 1.375rem)/1.25 var(--prc-font, sans-serif);
-    text-wrap: balance;
-}
-#proof .prc-panorama-list li { margin: 0; padding: 0; }
-#proof .prc-panorama-list li:not(:last-child)::before {
-    width: 2rem;
-    margin-bottom: 12px;
-}
-#proof .prc-panorama-list li:last-child { align-self: end; }
-#proof .pinsa-proof-button {
-    margin: 0;
-    padding: 14px 26px;
-    gap: 16px;
-    font-size: 1rem;
-    background: #00453c;
-    color: #fffdf7;
-}
-#proof .pinsa-proof-button:hover { background: #126152; }
-#proof .pinsa-proof-button:focus-visible { outline: 3px solid #855317; outline-offset: 4px; }
-#proof .pinsa-proof-button svg { width: 20px; flex: none; }
-@media (min-width: 561px) {
-    #proof .prc-panorama-list li:not(:last-child) { max-width: 26ch; }
-}
-@media (min-width: 851px) {
-    #proof .prc-panorama-banner { min-height: clamp(315px, 29.7vw, 531px); }
-}
-@media (max-width: 850px) {
-    #proof .prc-panorama-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #proof .prc-panorama-banner::before {
-        background: linear-gradient(20deg, rgba(17,10,5,.96), rgba(17,10,5,.63) 44%, transparent 80%);
-    }
-}
-@media (max-width: 560px) {
-    #proof .prc-panorama-banner { min-height: 375px; }
-    #proof #pinsa-proof-title { font-size: clamp(1.625rem, 8.5vw, 2.375rem); }
-    #proof .prc-panorama-list { grid-template-columns: 1fr; gap: 22px; padding-block: 34px 42px; }
-    #proof .prc-panorama-list li:not(:last-child) {
-        display: grid;
-        grid-template-columns: 22px 1fr;
-        gap: 14px;
-        text-wrap: pretty;
-    }
-    #proof .prc-panorama-list li:not(:last-child)::before { width: 22px; margin: .53em 0 0; }
-    #proof .prc-panorama-list li:last-child { margin-top: 8px; justify-self: center; }
-}
-</style>
-
 <section id="proof" class="pinsa-proof prc-panorama" aria-labelledby="pinsa-proof-title">
     <div class="prc-panorama-banner">
         <img src="./assets/images/prc-oven-crust.webp"
@@ -536,8 +274,7 @@
         <div class="prc-food-row">
             <div class="prc-food-image" aria-hidden="true">
                 <img src="./assets/images/prc-signature-board.webp"
-                     width="1800" height="1200" alt="" loading="lazy" decoding="async"
-                     style="object-position: 50% 50%;">
+                     width="1800" height="1200" alt="" loading="lazy" decoding="async">
             </div>
             <div class="prc-food-copy">
                 <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 01</p>
@@ -549,8 +286,7 @@
         <div class="prc-food-row">
             <div class="prc-food-image" aria-hidden="true">
                 <img src="./assets/images/prc-less-prep.webp"
-                     width="1730" height="1250" alt="" loading="lazy" decoding="async"
-                     style="object-position: 50% 50%;">
+                     width="1730" height="1250" alt="" loading="lazy" decoding="async">
             </div>
             <div class="prc-food-copy">
                 <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 02</p>
@@ -562,8 +298,7 @@
         <div class="prc-food-row">
             <div class="prc-food-image" aria-hidden="true">
                 <img src="./assets/images/prc-consistent-portions.webp"
-                     width="1667" height="1250" alt="" loading="lazy" decoding="async"
-                     style="object-position: 50% 50%;">
+                     width="1667" height="1250" alt="" loading="lazy" decoding="async">
             </div>
             <div class="prc-food-copy">
                 <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 03</p>
@@ -683,8 +418,7 @@
                 </g>
                 <use href="#prc-arch-wheat" transform="translate(500 0) scale(-1 1)"/>
             </svg>
-            <div class="prc-stack-art" aria-hidden="true"
-                style="--ingredients: url('./assets/images/prc-ingredients.webp')">
+            <div class="prc-stack-art" aria-hidden="true">
                 <span class="prc-layer prc-crust"></span>
                 <span class="prc-layer prc-cheese"></span>
                 <span class="prc-layer prc-tomato"></span>
@@ -712,22 +446,6 @@
         </a>
     </div>
 </section>
-<script>
-    (() => {
-        const art = document.querySelector('#product-formats .prc-stack-art');
-        if (!art || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.intersectionRatio < 0.45) return;
-            observer.disconnect();
-            art.classList.add('prc-assemble');
-        }, {
-            threshold: 0.45
-        });
-        const image = new Image();
-        image.onload = () => observer.observe(art);
-        image.src = art.style.getPropertyValue('--ingredients').trim().replace(/^url\(["']?|["']?\)$/g, '');
-    })();
-</script>
 
 <!-- president -->
 <figure class="prc-president prc-skyline" aria-labelledby="prc-president-name">
@@ -736,107 +454,10 @@
     <img class="prc-landmark prc-ottawa" alt="" width="552" height="279" decoding="async"
         src="./assets/images/Ottawa.svg">
     <blockquote>
-        <p style="font-weight: 500; line-height: 1.52;">"The Real Pinsa" (Pinsa Romana Canada) is “REAL” because it stays true to the original Roman tradition with a unique blend of fava, rice, wheat, and sourdough flour. Our dough undergoes a 72‑hour fermentation process, creating the light, airy crust that defines authentic pinsa. When purchasing a pinsa, ask yourself: Does it use a traditional flour blend? Has it been fermented for 72 hours? If not, you may not be getting the REAL thing. At Pinsa Romana Canada (THE REAL PINSA), we maintain the highest standards that set us apart from the imitators.</p>
+        <p>"The Real Pinsa" (Pinsa Romana Canada) is “REAL” because it stays true to the original Roman tradition with a unique blend of fava, rice, wheat, and sourdough flour. Our dough undergoes a 72‑hour fermentation process, creating the light, airy crust that defines authentic pinsa. When purchasing a pinsa, ask yourself: Does it use a traditional flour blend? Has it been fermented for 72 hours? If not, you may not be getting the REAL thing. At Pinsa Romana Canada (THE REAL PINSA), we maintain the highest standards that set us apart from the imitators.</p>
     </blockquote>
     <figcaption id="prc-president-name">President - Joe Princiotta</figcaption>
 </figure>
-<script>
-    (() => {
-        const figure = document.currentScript.previousElementSibling;
-        const copy = figure.querySelector('p');
-        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-        async function init() {
-            const gsap = window.gsap;
-            if (!gsap || !window.IntersectionObserver || !window.ResizeObserver || motion.matches) return;
-            if (document.fonts) await document.fonts.ready;
-            if (motion.matches || !figure.isConnected) return;
-
-            const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                if (!motion.matches) reveal(gsap);
-            });
-            observer.observe(copy);
-        }
-
-        function reveal(gsap) {
-            // Measure real word positions without inserting wrappers during layout.
-            const original = copy.firstChild;
-            if (!original || original.nodeType !== Node.TEXT_NODE) return;
-            const range = document.createRange();
-            const lines = [];
-            let top;
-            for (const word of original.data.matchAll(/\S+/g)) {
-                range.setStart(original, word.index);
-                range.setEnd(original, word.index + word[0].length);
-                const y = range.getBoundingClientRect().top;
-                if (top === undefined || Math.abs(y - top) > 2) {
-                    lines.push([]);
-                    top = y;
-                }
-                lines[lines.length - 1].push(word[0]);
-            }
-            if (!lines.length) return;
-            const width = copy.clientWidth;
-            const height = copy.clientHeight;
-            const fragment = document.createDocumentFragment();
-            const targets = lines.map((words, index) => {
-                const mask = document.createElement('span');
-                const line = document.createElement('span');
-                mask.className = 'prc-quote-mask';
-                line.textContent = words.join(' ') + (index === lines.length - 1 ? '' : ' ');
-                mask.append(line);
-                fragment.append(mask);
-                return line;
-            });
-
-            const caption = figure.querySelector('figcaption');
-            let tween;
-            const resize = new ResizeObserver(() => {
-                if (copy.clientWidth !== width || Math.abs(copy.clientHeight - height) > 1) finish();
-            });
-
-            function finish() {
-                resize.disconnect();
-                motion.removeEventListener('change', finish);
-                window.removeEventListener('beforeprint', finish);
-                if (tween) tween.kill();
-                caption.style.removeProperty("opacity");
-                copy.replaceChildren(original);
-            }
-            copy.replaceChildren(fragment);
-            if (Math.abs(copy.clientHeight - height) > 1) return finish();
-            motion.addEventListener('change', finish);
-            window.addEventListener('beforeprint', finish);
-            resize.observe(copy);
-            // Leave a distinct beat between lines, with a shorter interval for narrow screens.
-            const beat = Math.min(0.46, 4.2 / Math.max(1, lines.length - 1));
-            tween = gsap.timeline({
-                onComplete: finish
-            });
-            tween.fromTo(targets, {
-                yPercent: 105
-            }, {
-                yPercent: 0,
-                duration: 0.86,
-                ease: 'sine.inOut',
-                stagger: beat
-            }).fromTo(caption, {
-                opacity: 0
-            }, {
-                opacity: 1,
-                duration: 0.45,
-                ease: 'sine.out'
-            }, '-=0.12');
-        }
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init, {
-                once: true
-            });
-        } else init();
-    })();
-</script>
 
 <!-- contactForm -->
 <section class="pinsa-contact" id="contact" aria-labelledby="prc-contact-title">

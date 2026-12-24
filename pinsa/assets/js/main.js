@@ -1,116 +1,308 @@
-// Navigation
-const navbar = document.querySelector('.navbar');
-const hamburger = document.querySelector('.hamburger');
-
-if (navbar && hamburger) {
-    hamburger.addEventListener('click', () => {
-        navbar.classList.toggle('active');
-        hamburger.setAttribute('aria-expanded', navbar.classList.contains('active'));
-    });
-}
-
+// Theme interactions. GSAP is supplied separately by WordPress.
 (() => {
-    function initNavBorder() {
-        const nav = document.querySelector('.navbar');
-        const hero = document.querySelector('#home.hero');
-        if (!nav || !hero) return;
+    'use strict';
 
-        function updateBorder() {
-            const pastHero = hero.getBoundingClientRect().bottom <= nav.getBoundingClientRect().bottom;
-            nav.classList.toggle('prc-past-hero', pastHero);
-        }
-
-        updateBorder();
-        window.addEventListener('scroll', updateBorder, { passive: true });
-        window.addEventListener('resize', updateBorder);
-        window.addEventListener('pageshow', updateBorder);
-        if ('ResizeObserver' in window) {
-            const observer = new ResizeObserver(updateBorder);
-            observer.observe(nav);
-            observer.observe(hero);
-        }
+    function initTheme() {
+        initNavigation();
+        initHeroVideo();
+        initDoughDialog();
+        initDoughReveal();
+        initPrivateLabel();
+        initIngredients();
+        initPresident();
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initNavBorder, { once: true });
-    } else {
+    function initNavigation() {
+        // Navigation
+        const navbar = document.querySelector('.navbar');
+        const hamburger = document.querySelector('.hamburger');
+
+        if (navbar && hamburger) {
+            hamburger.addEventListener('click', () => {
+                navbar.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', navbar.classList.contains('active'));
+            });
+        }
+
+        function initNavBorder() {
+            const nav = document.querySelector('.navbar');
+            const hero = document.querySelector('#home.hero');
+            if (!nav || !hero) return;
+
+            function updateBorder() {
+                const pastHero = hero.getBoundingClientRect().bottom <= nav.getBoundingClientRect().bottom;
+                nav.classList.toggle('prc-past-hero', pastHero);
+            }
+
+            updateBorder();
+            window.addEventListener('scroll', updateBorder, { passive: true });
+            window.addEventListener('resize', updateBorder);
+            window.addEventListener('pageshow', updateBorder);
+            if ('ResizeObserver' in window) {
+                const observer = new ResizeObserver(updateBorder);
+                observer.observe(nav);
+                observer.observe(hero);
+            }
+        }
         initNavBorder();
     }
-})();
-// Fade the dough features in together, once, without moving the layout.
-(() => {
-    const row = document.querySelector('#pinsa .pinsa-features');
-    const gsap = window.gsap;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    if (!row || !gsap || !window.IntersectionObserver || motion.matches) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        fade.play();
-    });
-    const fade = gsap.from(row, {
-        paused: true,
-        immediateRender: true,
-        opacity: 0,
-        duration: 0.65,
-        ease: 'sine.inOut',
-        onComplete: finish
-    });
+    function initHeroVideo() {
+        const hero = document.querySelector('#home.hero');
+        if (!hero) return;
+        const video = hero.querySelector('video');
+        const control = hero.querySelector('.hold');
+        if (!video || !control || video.error) return;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        let enabled = !motion.matches;
+        let visible = true;
 
-    function finish() {
-        observer.disconnect();
-        fade.kill();
-        row.style.removeProperty('opacity');
-        motion.removeEventListener('change', finish);
-        window.removeEventListener('beforeprint', finish);
+        function label() {
+            control.toggleAttribute('data-paused', video.paused);
+            control.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
+        }
+
+        function update() {
+            if (enabled && visible && !document.hidden) video.play().catch(label);
+            else video.pause();
+        }
+        control.addEventListener('click', () => {
+            enabled = video.paused;
+            update();
+        });
+        video.addEventListener('play', label);
+        video.addEventListener('pause', label);
+        video.addEventListener('error', () => {
+            control.hidden = true;
+        });
+        motion.addEventListener('change', () => {
+            enabled = !motion.matches;
+            update();
+        });
+        document.addEventListener('visibilitychange', update);
+        control.hidden = false;
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                update();
+            }).observe(hero);
+        } else update();
     }
 
-    motion.addEventListener('change', finish);
-    window.addEventListener('beforeprint', finish);
-    observer.observe(row);
-})();
+    function initDoughDialog() {
+        const section = document.querySelector('#pinsa');
+        if (!section) return;
+        const trigger = section.querySelector('.pinsa-intro-button');
+        const modal = section.querySelector('dialog');
+        if (!trigger || !modal) return;
+        const copy = modal.querySelector('.pinsa-dough-copy');
+        if (!copy || typeof modal.showModal !== 'function') return;
 
-// Grow the private-label wheat once. Leave all content visible by default.
-(() => {
-    const block = document.querySelector('#private-label .pinsa-stalk');
-    const gsap = window.gsap;
-    if (!block || !gsap || !window.IntersectionObserver) return;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
+        trigger.addEventListener('click', () => {
+            modal.showModal();
+            copy.scrollTop = 0;
+        });
+        modal.addEventListener('click', event => {
+            if (event.target === modal) modal.close();
+        });
+        modal.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+        trigger.hidden = false;
+    }
 
-    const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (motion.matches) return;
+    function initDoughReveal() {
+        const row = document.querySelector('#pinsa .pinsa-features');
+        const gsap = window.gsap;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        if (!row || !gsap || !window.IntersectionObserver || motion.matches) return;
 
-        const paired = matchMedia('(min-width: 800px)').matches;
-        const timeline = gsap.timeline({ onComplete: cleanup });
-        const rows = block.querySelectorAll('li');
-        const stem = block.querySelector('.pinsa-stem');
-        const bounds = stem.getBoundingClientRect();
-        const duration = paired ? 0.85 : 1.15;
-        timeline.from(stem, { scaleY: 0, duration, ease: 'none', clearProps: 'transform' });
-        rows.forEach(row => {
-            const box = row.getBoundingClientRect();
-            const time = duration * (box.top + box.height / 2 - bounds.top) / bounds.height;
-            timeline.fromTo(row.querySelector('.pinsa-branch'), {
-                clipPath: 'inset(0% 100% 0% 0%)'
-            }, {
-                clipPath: 'inset(0% 0% 0% 0%)', duration: 0.25, clearProps: 'clipPath'
-            }, time);
-            timeline.from(row.querySelectorAll('h3, p'), {
-                opacity: 0, duration: 0.38, clearProps: 'opacity'
-            }, time + 0.08);
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            fade.play();
+        });
+        const fade = gsap.from(row, {
+            paused: true,
+            immediateRender: true,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'sine.inOut',
+            onComplete: finish
         });
 
-        function finish() { timeline.progress(1); }
-        function cleanup() {
+        function finish() {
+            observer.disconnect();
+            fade.kill();
+            row.style.removeProperty('opacity');
             motion.removeEventListener('change', finish);
             window.removeEventListener('beforeprint', finish);
         }
+
         motion.addEventListener('change', finish);
         window.addEventListener('beforeprint', finish);
-    }, { rootMargin: '0px 0px 60px 0px' });
-    observer.observe(block);
+        observer.observe(row);
+    }
+
+    function initPrivateLabel() {
+        const block = document.querySelector('#private-label .pinsa-stalk');
+        const gsap = window.gsap;
+        if (!block || !gsap || !window.IntersectionObserver) return;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        if (motion.matches) return;
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            if (motion.matches) return;
+
+            const paired = matchMedia('(min-width: 800px)').matches;
+            const timeline = gsap.timeline({ onComplete: cleanup });
+            const rows = block.querySelectorAll('li');
+            const stem = block.querySelector('.pinsa-stem');
+            const bounds = stem.getBoundingClientRect();
+            const duration = paired ? 0.85 : 1.15;
+            timeline.from(stem, { scaleY: 0, duration, ease: 'none', clearProps: 'transform' });
+            rows.forEach(row => {
+                const box = row.getBoundingClientRect();
+                const time = duration * (box.top + box.height / 2 - bounds.top) / bounds.height;
+                timeline.fromTo(row.querySelector('.pinsa-branch'), {
+                    clipPath: 'inset(0% 100% 0% 0%)'
+                }, {
+                    clipPath: 'inset(0% 0% 0% 0%)', duration: 0.25, clearProps: 'clipPath'
+                }, time);
+                timeline.from(row.querySelectorAll('h3, p'), {
+                    opacity: 0, duration: 0.38, clearProps: 'opacity'
+                }, time + 0.08);
+            });
+
+            function finish() { timeline.progress(1); }
+            function cleanup() {
+                motion.removeEventListener('change', finish);
+                window.removeEventListener('beforeprint', finish);
+            }
+            motion.addEventListener('change', finish);
+            window.addEventListener('beforeprint', finish);
+        }, { rootMargin: '0px 0px 60px 0px' });
+        observer.observe(block);
+    }
+
+    function initIngredients() {
+        if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.intersectionRatio < 0.45) continue;
+                observer.unobserve(entry.target);
+                entry.target.classList.add('prc-assemble');
+            }
+        }, { threshold: 0.45 });
+
+        // Use the resolved stylesheet URL so the animation waits for the actual sprite.
+        document.querySelectorAll('.prc-stack-art').forEach(art => {
+            const crust = art.querySelector('.prc-crust');
+            if (!crust) return;
+            const background = getComputedStyle(crust).backgroundImage;
+            if (!background.startsWith('url(')) return;
+            const image = new Image();
+            image.onload = () => observer.observe(art);
+            image.src = background.slice(4, -1).replace(/^["']|["']$/g, '');
+        });
+    }
+
+    function initPresident() {
+        const figure = document.querySelector('.prc-president');
+        if (!figure) return;
+        const copy = figure.querySelector('p');
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        async function init() {
+            const gsap = window.gsap;
+            if (!gsap || !window.IntersectionObserver || !window.ResizeObserver || motion.matches) return;
+            if (document.fonts) await document.fonts.ready;
+            if (motion.matches || !figure.isConnected) return;
+
+            const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                observer.disconnect();
+                if (!motion.matches) reveal(gsap);
+            });
+            observer.observe(copy);
+        }
+
+        function reveal(gsap) {
+            // Measure real word positions without inserting wrappers during layout.
+            const original = copy.firstChild;
+            if (!original || original.nodeType !== Node.TEXT_NODE) return;
+            const range = document.createRange();
+            const lines = [];
+            let top;
+            for (const word of original.data.matchAll(/\S+/g)) {
+                range.setStart(original, word.index);
+                range.setEnd(original, word.index + word[0].length);
+                const y = range.getBoundingClientRect().top;
+                if (top === undefined || Math.abs(y - top) > 2) {
+                    lines.push([]);
+                    top = y;
+                }
+                lines[lines.length - 1].push(word[0]);
+            }
+            if (!lines.length) return;
+            const width = copy.clientWidth;
+            const height = copy.clientHeight;
+            const fragment = document.createDocumentFragment();
+            const targets = lines.map((words, index) => {
+                const mask = document.createElement('span');
+                const line = document.createElement('span');
+                mask.className = 'prc-quote-mask';
+                line.textContent = words.join(' ') + (index === lines.length - 1 ? '' : ' ');
+                mask.append(line);
+                fragment.append(mask);
+                return line;
+            });
+
+            const caption = figure.querySelector('figcaption');
+            let tween;
+            const resize = new ResizeObserver(() => {
+                if (copy.clientWidth !== width || Math.abs(copy.clientHeight - height) > 1) finish();
+            });
+
+            function finish() {
+                resize.disconnect();
+                motion.removeEventListener('change', finish);
+                window.removeEventListener('beforeprint', finish);
+                if (tween) tween.kill();
+                caption.style.removeProperty("opacity");
+                copy.replaceChildren(original);
+            }
+            copy.replaceChildren(fragment);
+            if (Math.abs(copy.clientHeight - height) > 1) return finish();
+            motion.addEventListener('change', finish);
+            window.addEventListener('beforeprint', finish);
+            resize.observe(copy);
+            // Leave a distinct beat between lines, with a shorter interval for narrow screens.
+            const beat = Math.min(0.46, 4.2 / Math.max(1, lines.length - 1));
+            tween = gsap.timeline({
+                onComplete: finish
+            });
+            tween.fromTo(targets, {
+                yPercent: 105
+            }, {
+                yPercent: 0,
+                duration: 0.86,
+                ease: 'sine.inOut',
+                stagger: beat
+            }).fromTo(caption, {
+                opacity: 0
+            }, {
+                opacity: 1,
+                duration: 0.45,
+                ease: 'sine.out'
+            }, '-=0.12');
+        }
+        init();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTheme, { once: true });
+    } else {
+        initTheme();
+    }
 })();

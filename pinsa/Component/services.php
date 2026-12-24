@@ -9,8 +9,7 @@
         <div class="prc-food-row">
             <div class="prc-food-image" aria-hidden="true">
                 <img src="<?php echo esc_url(get_theme_file_uri('assets/images/prc-signature-board.webp')); ?>"
-                     width="1800" height="1200" alt="" loading="lazy" decoding="async"
-                     style="object-position: 50% 50%;">
+                     width="1800" height="1200" alt="" loading="lazy" decoding="async">
             </div>
             <div class="prc-food-copy">
                 <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 01</p>
@@ -22,8 +21,7 @@
         <div class="prc-food-row">
             <div class="prc-food-image" aria-hidden="true">
                 <img src="<?php echo esc_url(get_theme_file_uri('assets/images/prc-less-prep.webp')); ?>"
-                     width="1730" height="1250" alt="" loading="lazy" decoding="async"
-                     style="object-position: 50% 50%;">
+                     width="1730" height="1250" alt="" loading="lazy" decoding="async">
             </div>
             <div class="prc-food-copy">
                 <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 02</p>
@@ -35,8 +33,7 @@
         <div class="prc-food-row">
             <div class="prc-food-image" aria-hidden="true">
                 <img src="<?php echo esc_url(get_theme_file_uri('assets/images/prc-consistent-portions.webp')); ?>"
-                     width="1667" height="1250" alt="" loading="lazy" decoding="async"
-                     style="object-position: 50% 50%;">
+                     width="1667" height="1250" alt="" loading="lazy" decoding="async">
             </div>
             <div class="prc-food-copy">
                 <p class="prc-food-label">Food service <span aria-hidden="true">/</span> 03</p>

@@ -34,8 +34,7 @@
                 </g>
                 <use href="#prc-arch-wheat" transform="translate(500 0) scale(-1 1)"/>
             </svg>
-            <div class="prc-stack-art" aria-hidden="true"
-                style="--ingredients: url('<?php echo esc_url(get_theme_file_uri('assets/images/prc-ingredients.webp')); ?>')">
+            <div class="prc-stack-art" aria-hidden="true">
                 <span class="prc-layer prc-crust"></span>
                 <span class="prc-layer prc-cheese"></span>
                 <span class="prc-layer prc-tomato"></span>
@@ -63,19 +62,3 @@
         </a>
     </div>
 </section>
-<script>
-    (() => {
-        const art = document.querySelector('#product-formats .prc-stack-art');
-        if (!art || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.intersectionRatio < 0.45) return;
-            observer.disconnect();
-            art.classList.add('prc-assemble');
-        }, {
-            threshold: 0.45
-        });
-        const image = new Image();
-        image.onload = () => observer.observe(art);
-        image.src = art.style.getPropertyValue('--ingredients').trim().replace(/^url\(["']?|["']?\)$/g, '');
-    })();
-</script>

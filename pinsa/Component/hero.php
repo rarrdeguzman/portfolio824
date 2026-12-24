@@ -21,45 +21,4 @@
         <button class="hold" type="button" hidden aria-label="Play background video" data-paused>
         </button>
     </figure>
-    <script>
-        (() => {
-            const hero = document.currentScript.closest('#home');
-            const video = hero.querySelector('video');
-            const control = hero.querySelector('.hold');
-            const motion = matchMedia('(prefers-reduced-motion: reduce)');
-            let enabled = !motion.matches;
-            let visible = true;
-
-            function label() {
-                control.toggleAttribute('data-paused', video.paused);
-                control.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
-            }
-
-            function update() {
-                if (enabled && visible && !document.hidden) video.play().catch(label);
-                else video.pause();
-            }
-            control.addEventListener('click', () => {
-                enabled = video.paused;
-                update();
-            });
-            video.addEventListener('play', label);
-            video.addEventListener('pause', label);
-            video.addEventListener('error', () => {
-                control.hidden = true;
-            });
-            motion.addEventListener('change', () => {
-                enabled = !motion.matches;
-                update();
-            });
-            document.addEventListener('visibilitychange', update);
-            control.hidden = false;
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver(([entry]) => {
-                    visible = entry.isIntersecting;
-                    update();
-                }).observe(hero);
-            } else update();
-        })();
-    </script>
 </section>
