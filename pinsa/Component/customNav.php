@@ -1,4 +1,5 @@
 <!-- customNav -->
+<!-- PRC-UPDATE-2026-12-24-1451: Pinsa theme update from Drive, pushed by Lexi -->
 <nav class="navbar" aria-label="Main navigation">
     <ul class="nav-left" id="prc-nav-left">
         <li><a href="#solutions">Solutions</a></li>
