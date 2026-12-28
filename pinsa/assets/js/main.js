@@ -16,7 +16,6 @@
         const copy = document.querySelector('#home .split-copy');
         const logo = copy?.querySelector('.logo');
         if (!logo) return;
-        const name = nav.querySelector('.nav-name');
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         const smooth = t => {
             const x = Math.max(0, Math.min(1, t));
@@ -25,10 +24,10 @@
 
         // One image throughout. The anchor stays in the nav even when above it.
         nav.prepend(logo);
-        let height, width, radius, size, stickyTop, stacked, dockSize, inset;
+        let height, radius, size, stickyTop, stacked, dockSize, inset;
         function measure() {
+            if (mobile.matches) return;
             height = copy.getBoundingClientRect().height;
-            width = nav.clientWidth;
             radius = nav.offsetHeight / 2;
             size = parseFloat(getComputedStyle(logo).width);
             const styles = getComputedStyle(nav);
@@ -47,35 +46,61 @@
             const travel = reduced.matches ? Number(t === 1) : t;
             const dockY = inset + dockSize / 2 - radius;
             let diameter = size + (dockSize - size) * smooth(travel);
-            let x = 0;
             let y = -height - radius;
+            let opacity = 1;
+
             if (reduced.matches) {
                 if (travel === 1) y = dockY;
-            } else {
-                if (stacked) {
-                    // Stay inside the narrow margin until clear of the buttons.
-                    const enter = smooth(passed / (size - 38));
-                    const exit = smooth((62 - remaining) / 45);
-                    x = (width / 2 - 27) * (enter - exit);
-                    diameter = size + (48 - size) * enter + (dockSize - 48) * smooth((48 - remaining) / 48);
+            } else if (stacked) {
+                // The two positions share the same center line. Switch only
+                // while transparent, so the seal never travels across the copy.
+                const leave = smooth(passed / 34);
+                const arrive = smooth(1 - remaining / 96);
+                if (t < .5) {
+                    opacity = 1 - leave;
+                    diameter = size + (dockSize - size) * leave;
+                    y = Math.max(y, diameter / 2 - remaining - radius);
+                } else {
+                    opacity = arrive;
+                    diameter = dockSize;
+                    y = dockY;
                 }
+            } else {
                 const center = diameter / 2 + inset * smooth(t);
                 y = Math.max(y, center - Math.max(0, remaining) - radius);
             }
-            logo.style.transform = 'translate(-50%, -50%) translate3d(' + x + 'px,' +
+            logo.style.transform = 'translate(-50%, -50%) translate3d(0,' +
                 y + 'px,0) scale(' + diameter / size + ')';
-            if (name) name.style.opacity = 1 - smooth((travel - .66) / .16);
+            logo.style.opacity = opacity;
+            logo.style.visibility = opacity === 0 ? 'hidden' : 'visible';
             nav.classList.toggle('prc-past-hero', remaining <= .5);
         }
-        measure();
-        window.addEventListener('scroll', render, { passive: true });
-        window.addEventListener('resize', measure);
-        window.addEventListener('pageshow', measure);
-        reduced.addEventListener('change', render);
-        if ('ResizeObserver' in window) {
-            const observer = new ResizeObserver(measure);
-            [nav, copy, logo].forEach(el => observer.observe(el));
+        const mobile = matchMedia('(max-width: 768px)');
+        const hero = copy.closest('#home');
+        const observer = window.ResizeObserver && new ResizeObserver(measure);
+
+        function setLayout() {
+            if (mobile.matches) {
+                observer?.disconnect();
+                window.removeEventListener('scroll', render);
+                window.removeEventListener('resize', measure);
+                window.removeEventListener('pageshow', measure);
+                reduced.removeEventListener('change', render);
+                nav.classList.remove('prc-past-hero');
+                for (const key of ['transform', 'opacity', 'visibility']) logo.style.removeProperty(key);
+                hero.before(nav);
+                return;
+            }
+            if (hero.nextElementSibling !== nav) hero.after(nav);
+            measure();
+            window.addEventListener('scroll', render, { passive: true });
+            window.addEventListener('resize', measure);
+            window.addEventListener('pageshow', measure);
+            reduced.addEventListener('change', render);
+            if (observer) [nav, copy, logo].forEach(el => observer.observe(el));
         }
+        mobile.addEventListener('change', setLayout);
+        setLayout();
     }
 
     function initNavigation() {
@@ -91,12 +116,8 @@
             const panel = navbar.querySelector('.prc-menu-panel');
 
             function placeMenu() {
-                const rect = navbar.getBoundingClientRect();
-                const toolbar = document.getElementById('wpadminbar');
-                const above = rect.top - Math.max(0, toolbar?.getBoundingClientRect().bottom || 0);
-                const below = window.innerHeight - rect.bottom;
-                navbar.classList.toggle('menu-above', above > below);
-                navbar.style.setProperty('--menu-room', Math.max(above, below) + 'px');
+                const room = window.innerHeight - navbar.getBoundingClientRect().bottom;
+                navbar.style.setProperty('--menu-room', Math.max(0, room) + 'px');
             }
 
             function setOpen(open) {
