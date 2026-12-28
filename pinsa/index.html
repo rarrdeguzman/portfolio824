@@ -1,20 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Pinsa Romana Canada</title>
     <link rel="stylesheet" href="./assets/css/reset.css">
-    <link rel="stylesheet" href="./style.css">
-</head>
+    <link rel="stylesheet" href="./style.css"></head>
 
-<body>
+<body class="home">
 
+    
 
-<!-- customNav -->
-<!-- customNav -->
-<!-- PRC-UPDATE-2026-12-28-1055: Pinsa theme update from Drive, pushed by Lexi -->
 <nav class="navbar" aria-label="Main navigation">
     <button type="button" class="hamburger" aria-label="Open navigation"
         aria-controls="prc-menu-panel" aria-expanded="false">
@@ -44,11 +42,8 @@
     </a>
 </nav>
 
-
 <main id="content">
-
-<!-- hero -->
-<!-- hero -->
+    
 <section id="home" class="hero prc-split" aria-labelledby="split-title">
     <figure class="split-film">
         <video muted playsinline loop preload="none" aria-hidden="true"
@@ -74,9 +69,7 @@
         </div>
     </div>
 </section>
-
-<!-- about -->
-<section id="about" class="prc-about" aria-labelledby="prc-about-title">
+    <section id="about" class="prc-about" aria-labelledby="prc-about-title">
     <p class="prc-about-label">Who we are</p>
     <h2 id="prc-about-title">Roman roots. Canadian craftsmanship.</h2>
     <p class="prc-about-copy">Pinsa Romana Canada is an Ottawa-based producer of Roman-style pinsa, partnering with restaurants, retailers and private-label brands to bring authentic Italian-inspired products to the Canadian market</p>
@@ -94,9 +87,7 @@
         </svg>
     </div>
 </section>
-
-<!-- solutions -->
-<section id="solutions" class="pinsa-services" aria-labelledby="pinsa-services-title">
+    <section id="solutions" class="pinsa-services" aria-labelledby="pinsa-services-title">
     <div class="prc-menu">
         <h2 id="pinsa-services-title">Solutions for<br> your business</h2>
         <p>From restaurant kitchens to retail shelves, discover the right pinsa for your market</p>
@@ -146,9 +137,7 @@
         </ul>
     </div>
 </section>
-
-<!-- intro -->
-<!-- intro -->
+    
 <section id="pinsa" class="pinsa-intro" aria-labelledby="pinsa-title">
     <div class="pinsa-intro-header">
         <div>
@@ -244,9 +233,7 @@
         </div>
     </dialog>
 </section>
-
-<!-- productFeatures -->
-<section id="proof" class="pinsa-proof prc-panorama" aria-labelledby="pinsa-proof-title">
+    <section id="proof" class="pinsa-proof prc-panorama" aria-labelledby="pinsa-proof-title">
     <div class="prc-panorama-banner">
         <img src="./assets/images/prc-oven-crust.webp"
              width="1800" height="1211" alt="" loading="lazy" decoding="async">
@@ -268,9 +255,7 @@
         </li>
     </ul>
 </section>
-
-<!-- services -->
-<!-- services -->
+    
 <section id="food-service" class="prc-food" aria-labelledby="prc-food-title">
     <header class="prc-food-heading">
         <h2 id="prc-food-title">Exceptional pinsa, made easy</h2>
@@ -317,9 +302,7 @@
         <a class="prc-food-button" href="#contact">Request Foodservice Info</a>
     </div>
 </section>
-
-<!-- privateLabel -->
-<!-- privateLabel -->
+    
 <section id="private-label" class="pinsa-private" aria-labelledby="pinsa-private-title">
     <h2 id="pinsa-private-title">Pinsa under your own brand</h2>
 
@@ -387,9 +370,7 @@
 
     <a class="pinsa-private-button" href="#contact">Discuss Private Label</a>
 </section>
-
-<!-- productFormat -->
-<!-- productFormats -->
+    
 <section id="product-formats" class="pinsa-formats" aria-labelledby="pinsa-formats-title">
     <header class="pinsa-formats-heading">
         <h2 id="pinsa-formats-title">Explore the possibilities</h2>
@@ -453,9 +434,7 @@
         </a>
     </div>
 </section>
-
-<!-- president -->
-<figure class="prc-president prc-skyline" aria-labelledby="prc-president-name">
+    <figure class="prc-president prc-skyline" aria-labelledby="prc-president-name">
     <img class="prc-landmark prc-rome" alt="" width="568" height="234" decoding="async"
         src="./assets/images/Rome.svg">
     <img class="prc-landmark prc-ottawa" alt="" width="552" height="279" decoding="async"
@@ -464,9 +443,7 @@
         <p>"The Real Pinsa" (Pinsa Romana Canada) is “REAL” because it stays true to the original Roman tradition with a unique blend of fava, rice, wheat, and sourdough flour. Our dough undergoes a 72‑hour fermentation process, creating the light, airy crust that defines authentic pinsa. When purchasing a pinsa, ask yourself: Does it use a traditional flour blend? Has it been fermented for 72 hours? If not, you may not be getting the REAL thing. At Pinsa Romana Canada (THE REAL PINSA), we maintain the highest standards that set us apart from the imitators</p>
     </blockquote>
     <figcaption id="prc-president-name">President - Joe Princiotta</figcaption>
-</figure>
-
-<!-- contactForm -->
+</figure>    
 <section class="pinsa-contact" id="contact" aria-labelledby="prc-contact-title">
     <div class="pinsa-contact-inner">
         <div class="pinsa-contact-copy">
@@ -474,9 +451,9 @@
             <p>Whether you’re expanding your menu, launching a private label or developing a custom product, our team can help bring your vision to life.</p>
             <p>Tell us about your business, product requirements and expected volume. We’ll help you explore the right pinsa solution for your market.</p>
         </div>
-        <form class="pinsa-contact-form" method="post" action="#contact" aria-labelledby="prc-contact-title">
-            <p class="pinsa-contact-status" id="prc-preview-status" role="status" hidden></p>
-            <label>Name
+        <div class="pinsa-contact-form" aria-labelledby="prc-contact-title" inert>
+            <input type="hidden" name="action" value="prc_sales_enquiry">
+                                    <label>Name
                 <input type="text" name="prc_name" autocomplete="name" maxlength="120" required>
             </label>
             <label>Work email
@@ -489,30 +466,16 @@
                 <textarea name="prc_details" rows="4" maxlength="4000" required></textarea>
             </label>
             <div hidden><label>Leave blank<input type="text" name="prc_extra" tabindex="-1" autocomplete="off"></label></div>
-            <button type="submit">Send Inquiry</button>
-        </form>
+            <button type="button" disabled>Send Inquiry</button>
+        </div><p>Preview only. Inquiries are disabled.</p>
     </div>
-</section>
-<script>
-    (() => {
-        const form = document.querySelector('#contact .pinsa-contact-form');
-        const status = document.querySelector('#prc-preview-status');
-        if (!form || !status) return;
-        form.addEventListener('submit', (event) => {
-            event.preventDefault();
-            status.textContent = 'Preview only — form submission requires WordPress/PHP.';
-            status.hidden = false;
-        });
-    })();
-</script>
+</section></main>
 
-</main>
 
-<!-- customFooter -->
 <footer class="pinsa-footer" aria-label="Pinsa Romana Canada">
     <div class="prc-footer-grid prc-footer-compact">
         <div class="prc-footer-brand">
-            <a href="#home">
+            <a href="https://rarrdeguzman.com/pinsa/">
                 <img src="./assets/images/Pinsa-Logo.png"
                     width="96" height="96" alt="Pinsa Romana Canada home" loading="lazy">
             </a>
@@ -524,24 +487,23 @@
             <address>
                 125 Colonnade Rd. S.<br>
                 Ottawa, ON K2E 7L9
-            </address>
+                                            </address>
         </div>
 
         <div>
-            <h2>Sales enquiries</h2>
-            <a href="#contact">Contact our sales team</a>
-        </div>
-    </div>
+                            <h2>Sales enquiries</h2>
+                <a href="#contact">Contact our sales team</a>
+                    </div>
+
+            </div>
 
     <div class="prc-footer-bottom">
         <small>&copy; 2026 Pinsa Romana Canada Inc.</small>
         <a href="https://pinsaromanacanada.ca/privacy-policy/">Privacy Policy</a>
-        <a class="prc-footer-top" href="#">Back to top <span aria-hidden="true">↑</span></a>
+                <a class="prc-footer-top" href="#">Back to top <span aria-hidden="true">↑</span></a>
     </div>
-</footer>
-
+    </footer>
 <script src="./assets/js/gsap.min.js"></script>
-<script src="./assets/js/main.js"></script>
-</body>
+<script src="./assets/js/main.js"></script></body>
 
 </html>
