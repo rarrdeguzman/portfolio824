@@ -171,6 +171,8 @@ Version: 1.2.6
 }
 
 html {
+    /* Keep page width steady when the dough dialog locks scrolling. */
+    scrollbar-gutter: stable;
     scroll-behavior: smooth;
     scroll-padding-top: 144px;
 }
@@ -851,6 +853,24 @@ html:has(.pinsa-dough-modal[open]) {
     background: rgb(32 33 31 / 60%);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pinsa-dough-modal[open]::backdrop {
+        transition: opacity .4s ease-out;
+    }
+
+    @starting-style {
+        .pinsa-dough-modal[open]::backdrop {
+            opacity: 0;
+        }
+    }
+
+    .pinsa-dough-modal.is-closing::backdrop {
+        opacity: 0;
+        transition-duration: .3s;
+        transition-timing-function: ease-in;
+    }
 }
 
 .pinsa-dough-panel {
@@ -2969,6 +2989,104 @@ section#build.prc-stack {
 .prc-stack .prc-guide-basil { top: 13%; }
 .prc-stack .prc-guide-tomato { top: 40%; }
 .prc-stack .prc-guide-cheese { top: 62%; }
+
+/* Phone layout: shared edges for business content and actions. */
+@media (max-width: 600px) {
+    :root {
+        --prc-mobile-width: calc(100vw - 48px);
+        --prc-edge: 24px;
+        --prc-space: 48px;
+        --prc-divider-space: 16px;
+        --prc-type-lead: 1rem;
+        --prc-leading: 1.5;
+    }
+
+    .prc-split .split-copy {
+        padding: 32px 24px;
+    }
+
+    .prc-split .split-description {
+        font-size: 1rem;
+        line-height: var(--prc-leading);
+    }
+
+    .pinsa-intro-header, .prc-food-heading,
+    .pinsa-private, .pinsa-formats-heading {
+        text-align: left;
+    }
+
+    :is(.pinsa-intro-header, .prc-food-heading, .pinsa-private, .pinsa-formats-heading) h2 {
+        --prc-rule-side: 0;
+        text-wrap: pretty;
+    }
+
+    .pinsa-intro .pinsa-intro-lead, .prc-food-heading p, .pinsa-formats-heading p {
+        margin-inline: 0;
+        text-wrap: pretty;
+    }
+
+    .pinsa-intro-actions {
+        justify-items: start;
+    }
+
+    #proof.prc-panorama {
+        --proof-edge: 24px;
+    }
+
+    #proof .prc-panorama-list {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    #proof .prc-panorama-list li:not(:last-child) {
+        max-width: none;
+    }
+
+    #proof .prc-panorama-list li:last-child {
+        justify-self: start;
+        margin-top: 0;
+    }
+
+    .pinsa-private {
+        padding-inline: 24px;
+        --feature-indent: 58px;
+    }
+
+    .pinsa-private .pinsa-stalk {
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    .pinsa-private-list {
+        row-gap: 24px;
+    }
+
+    .pinsa-private-button {
+        margin: 24px 0 0 var(--feature-indent);
+        max-inline-size: calc(100% - var(--feature-indent));
+    }
+
+    .pinsa-formats-inner, .pinsa-formats-group {
+        gap: 24px;
+    }
+
+    .pinsa-formats .prc-arch {
+        justify-self: center;
+    }
+
+    .pinsa-contact {
+        scroll-margin-top: 16px;
+    }
+
+    .pinsa-contact-form button {
+        width: 100%;
+    }
+
+    #home.prc-split .split-links .split-primary, .pinsa-intro-button,
+    .pinsa-proof-button, .pinsa-private-button, .pinsa-contact-form button {
+        min-height: 48px;
+    }
+}
 
 /* Copyright 2014, Erin McLaughlin (hello@erinmclaughlin.com). Copyright 2010, Google Inc. All Rights Reserved.
 

@@ -112,14 +112,58 @@
         const copy = modal.querySelector('.pinsa-dough-copy');
         if (!copy || typeof modal.showModal !== 'function') return;
 
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        const gsap = window.gsap;
+        let tween;
+
+        function reset() {
+            tween?.kill();
+            tween = null;
+            modal.classList.remove('is-closing');
+            modal.style.removeProperty('opacity');
+            modal.style.removeProperty('transform');
+        }
+
+        function dismiss(event) {
+            event.preventDefault();
+            if (!modal.open || modal.classList.contains('is-closing')) return;
+            if (!gsap || motion.matches) {
+                modal.close();
+                return;
+            }
+            tween?.kill();
+            modal.classList.add('is-closing');
+            tween = gsap.to(modal, {
+                opacity: 0, y: 24, duration: 0.3, ease: 'power2.in',
+                onComplete: () => modal.close()
+            });
+        }
+
         trigger.addEventListener('click', () => {
+            if (modal.open) return;
+            reset();
             modal.showModal();
             copy.scrollTop = 0;
+            if (gsap && !motion.matches) {
+                tween = gsap.fromTo(modal, { opacity: 0, y: 24 }, {
+                    opacity: 1, y: 0, duration: 0.5, ease: 'power3.out',
+                    clearProps: 'opacity,transform'
+                });
+            }
         });
+        modal.addEventListener('submit', dismiss);
+        modal.addEventListener('cancel', dismiss);
         modal.addEventListener('click', event => {
-            if (event.target === modal) modal.close();
+            if (event.target === modal) dismiss(event);
         });
-        modal.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+        motion.addEventListener('change', () => {
+            if (motion.matches && modal.open) tween?.progress(1);
+        });
+        modal.addEventListener('close', () => {
+            if (modal.open) return;
+            reset();
+            trigger.focus({ preventScroll: true });
+        });
         trigger.hidden = false;
     }
 
