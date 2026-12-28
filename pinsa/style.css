@@ -174,7 +174,7 @@ html {
     /* Keep page width steady when the dough dialog locks scrolling. */
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
-    scroll-padding-top: 144px;
+    scroll-padding-top: max(144px, calc(var(--prc-nav-height) + 78px));
 }
 
 body {
@@ -241,7 +241,7 @@ body.admin-bar .navbar {
 
 .logo img {
     display: block;
-    width: 100px;
+    width: clamp(96px, 11vw, 125px);
     height: auto;
 }
 
@@ -2091,10 +2091,6 @@ html:has(.pinsa-dough-modal[open]) {
         min-height: var(--prc-nav-height);
     }
 
-    .logo img {
-        width: 85px;
-    }
-
     .hamburger {
         display: flex;
         position: absolute;
@@ -2112,7 +2108,7 @@ html:has(.pinsa-dough-modal[open]) {
         position: absolute;
         inset: 100% 0 auto;
         box-sizing: border-box;
-        padding: 52px 0 16px;
+        padding: 60px 0 16px;
         max-height: calc(100vh - var(--prc-nav-height) - var(--prc-toolbar-height));
         max-height: calc(100dvh - var(--prc-nav-height) - var(--prc-toolbar-height));
         overflow-y: auto;
