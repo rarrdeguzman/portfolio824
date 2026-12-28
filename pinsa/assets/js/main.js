@@ -12,17 +12,102 @@
         initPresident();
     }
 
+    function initScrollLogo(nav) {
+        const copy = document.querySelector('#home .split-copy');
+        const logo = copy?.querySelector('.logo');
+        if (!logo) return;
+        const name = nav.querySelector('.nav-name');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const smooth = t => {
+            const x = Math.max(0, Math.min(1, t));
+            return x * x * (3 - 2 * x);
+        };
+
+        // One image throughout. The anchor stays in the nav even when above it.
+        nav.prepend(logo);
+        let height, width, radius, size, stickyTop, stacked, dockSize, inset;
+        function measure() {
+            height = copy.getBoundingClientRect().height;
+            width = nav.clientWidth;
+            radius = nav.offsetHeight / 2;
+            size = parseFloat(getComputedStyle(logo).width);
+            const styles = getComputedStyle(nav);
+            stickyTop = parseFloat(styles.top) || 0;
+            dockSize = parseFloat(styles.getPropertyValue('--dock-size')) || 100;
+            inset = parseFloat(styles.getPropertyValue('--dock-inset')) || 8;
+            stacked = getComputedStyle(copy).display !== 'grid';
+            render();
+        }
+        function render() {
+            const remaining = copy.getBoundingClientRect().bottom - stickyTop;
+            // The video can scroll away without advancing the animation.
+            // Hold the seal against the toolbar until the cream band reaches it.
+            const passed = height - remaining;
+            const t = Math.max(0, Math.min(1, passed / height));
+            const travel = reduced.matches ? Number(t === 1) : t;
+            const dockY = inset + dockSize / 2 - radius;
+            let diameter = size + (dockSize - size) * smooth(travel);
+            let x = 0;
+            let y = -height - radius;
+            if (reduced.matches) {
+                if (travel === 1) y = dockY;
+            } else {
+                if (stacked) {
+                    // Stay inside the narrow margin until clear of the buttons.
+                    const enter = smooth(passed / (size - 38));
+                    const exit = smooth((62 - remaining) / 45);
+                    x = (width / 2 - 27) * (enter - exit);
+                    diameter = size + (48 - size) * enter + (dockSize - 48) * smooth((48 - remaining) / 48);
+                }
+                const center = diameter / 2 + inset * smooth(t);
+                y = Math.max(y, center - Math.max(0, remaining) - radius);
+            }
+            logo.style.transform = 'translate(-50%, -50%) translate3d(' + x + 'px,' +
+                y + 'px,0) scale(' + diameter / size + ')';
+            if (name) name.style.opacity = 1 - smooth((travel - .66) / .16);
+            nav.classList.toggle('prc-past-hero', remaining <= .5);
+        }
+        measure();
+        window.addEventListener('scroll', render, { passive: true });
+        window.addEventListener('resize', measure);
+        window.addEventListener('pageshow', measure);
+        reduced.addEventListener('change', render);
+        if ('ResizeObserver' in window) {
+            const observer = new ResizeObserver(measure);
+            [nav, copy, logo].forEach(el => observer.observe(el));
+        }
+    }
+
     function initNavigation() {
         // Navigation
         const navbar = document.querySelector('.navbar');
         const hamburger = document.querySelector('.hamburger');
+
+        if (navbar) initScrollLogo(navbar);
 
         if (navbar && hamburger) {
             const mobile = matchMedia('(max-width: 768px)');
 
             const panel = navbar.querySelector('.prc-menu-panel');
 
+            function placeMenu() {
+                const rect = navbar.getBoundingClientRect();
+                const toolbar = document.getElementById('wpadminbar');
+                const above = rect.top - Math.max(0, toolbar?.getBoundingClientRect().bottom || 0);
+                const below = window.innerHeight - rect.bottom;
+                navbar.classList.toggle('menu-above', above > below);
+                navbar.style.setProperty('--menu-room', Math.max(above, below) + 'px');
+            }
+
             function setOpen(open) {
+                if (open) {
+                    placeMenu();
+                    window.addEventListener('resize', placeMenu);
+                    window.addEventListener('scroll', placeMenu, { passive: true });
+                } else {
+                    window.removeEventListener('resize', placeMenu);
+                    window.removeEventListener('scroll', placeMenu);
+                }
                 if (panel) {
                     panel.inert = mobile.matches && !open;
                     if (open) panel.scrollTop = 0;
@@ -52,28 +137,6 @@
             mobile.addEventListener('change', () => setOpen(false));
             setOpen(false);
         }
-
-        function initNavBorder() {
-            const nav = document.querySelector('.navbar');
-            const hero = document.querySelector('#home.hero');
-            if (!nav || !hero) return;
-
-            function updateBorder() {
-                const pastHero = hero.getBoundingClientRect().bottom <= nav.getBoundingClientRect().bottom;
-                nav.classList.toggle('prc-past-hero', pastHero);
-            }
-
-            updateBorder();
-            window.addEventListener('scroll', updateBorder, { passive: true });
-            window.addEventListener('resize', updateBorder);
-            window.addEventListener('pageshow', updateBorder);
-            if ('ResizeObserver' in window) {
-                const observer = new ResizeObserver(updateBorder);
-                observer.observe(nav);
-                observer.observe(hero);
-            }
-        }
-        initNavBorder();
     }
 
     function initHeroVideo() {
