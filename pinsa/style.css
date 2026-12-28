@@ -2585,7 +2585,7 @@ section#build.prc-stack {
     display: flex;
     align-items: center;
     gap: clamp(12px, 1.5vw, 22px);
-    max-width: 640px;
+    max-width: var(--prc-content-width, 1200px);
     margin: clamp(28px, 3vw, 48px) auto 0;
     color: var(--prc-wheat);
 }
