@@ -11,62 +11,68 @@
 
 <body>
 
+
 <!-- customNav -->
 <!-- customNav -->
-<!-- PRC-UPDATE-2026-12-24-1451: Pinsa theme update from Drive, pushed by Lexi -->
+<!-- PRC-UPDATE-2026-12-28-0959: Pinsa theme update from Drive, pushed by Lexi -->
 <nav class="navbar" aria-label="Main navigation">
-    <ul class="nav-left" id="prc-nav-left">
-        <li><a href="#solutions">Solutions</a></li>
-        <li><a href="#pinsa">Our Dough</a></li>
-        <li><a href="#proof">Product Features</a></li>
-    </ul>
+    <button type="button" class="hamburger" aria-label="Open navigation"
+        aria-controls="prc-menu-panel" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="prc-menu-panel" id="prc-menu-panel">
+        <ul class="nav-left" id="prc-nav-left">
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#pinsa">Our Dough</a></li>
+            <li><a href="#proof">Product Features</a></li>
+        </ul>
+
+        <ul class="nav-right" id="prc-nav-right">
+            <li><a href="#food-service">Foodservice</a></li>
+            <li><a href="#private-label">Private Label</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
 
     <a href="#home" class="logo">
         <img
             src="./assets/images/Pinsa-Logo.png"
             alt="Pinsa Romana Canada home">
     </a>
-
-    <ul class="nav-right" id="prc-nav-right">
-        <li><a href="#food-service">Foodservice</a></li>
-        <li><a href="#private-label">Private Label</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-
-    <button type="button" class="hamburger" aria-label="Toggle navigation"
-        aria-controls="prc-nav-left prc-nav-right" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
 </nav>
+
 
 <main id="content">
 
 <!-- hero -->
 <!-- hero -->
 <section id="home" class="hero prc-split" aria-labelledby="split-title">
-    <div class="split-copy">
-        <p class="split-origin">Roman tradition · Canadian made</p>
-        <h1 id="split-title"><span>Your brand.</span> <span>Our pinsa.</span></h1>
-        <p class="split-description">From par-baked crusts to fully topped pinsas, made for your menu or retail line</p>
-        <div class="split-links">
-            <a class="split-primary" href="#contact">Request a Sample
-                <svg class="split-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                    <path d="M4 12h16m-7-7 7 7-7 7" />
-                </svg>
-            </a>
-            <a href="#solutions">Explore Solutions</a>
-        </div>
-    </div>
     <figure class="split-film">
         <video muted playsinline loop preload="none" aria-hidden="true"
             poster="./assets/images/hero.jpg"
             src="./assets/images/hero.mp4">
         </video>
-        <button class="hold" type="button" hidden aria-label="Play background video" data-paused>
-        </button>
     </figure>
+    <div class="split-copy">
+        <div class="split-heading">
+            <p class="split-origin">Roman tradition · Canadian made</p>
+            <h1 id="split-title"><span>Your brand.</span> <span>Our pinsa.</span></h1>
+        </div>
+        <div class="split-actions">
+            <p class="split-description">From par-baked crusts to fully topped pinsas, made for your menu or retail line</p>
+            <div class="split-links">
+                <a class="split-primary" href="#contact">Request a Sample
+                    <svg class="split-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                        <path d="M4 12h16m-7-7 7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#solutions">Explore Solutions</a>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- about -->
@@ -455,7 +461,7 @@
     <img class="prc-landmark prc-ottawa" alt="" width="552" height="279" decoding="async"
         src="./assets/images/Ottawa.svg">
     <blockquote>
-        <p>"The Real Pinsa" (Pinsa Romana Canada) is “REAL” because it stays true to the original Roman tradition with a unique blend of fava, rice, wheat, and sourdough flour. Our dough undergoes a 72‑hour fermentation process, creating the light, airy crust that defines authentic pinsa. When purchasing a pinsa, ask yourself: Does it use a traditional flour blend? Has it been fermented for 72 hours? If not, you may not be getting the REAL thing. At Pinsa Romana Canada (THE REAL PINSA), we maintain the highest standards that set us apart from the imitators.</p>
+        <p>"The Real Pinsa" (Pinsa Romana Canada) is “REAL” because it stays true to the original Roman tradition with a unique blend of fava, rice, wheat, and sourdough flour. Our dough undergoes a 72‑hour fermentation process, creating the light, airy crust that defines authentic pinsa. When purchasing a pinsa, ask yourself: Does it use a traditional flour blend? Has it been fermented for 72 hours? If not, you may not be getting the REAL thing. At Pinsa Romana Canada (THE REAL PINSA), we maintain the highest standards that set us apart from the imitators</p>
     </blockquote>
     <figcaption id="prc-president-name">President - Joe Princiotta</figcaption>
 </figure>

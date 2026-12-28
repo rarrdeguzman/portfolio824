@@ -18,10 +18,39 @@
         const hamburger = document.querySelector('.hamburger');
 
         if (navbar && hamburger) {
+            const mobile = matchMedia('(max-width: 768px)');
+
+            const panel = navbar.querySelector('.prc-menu-panel');
+
+            function setOpen(open) {
+                if (panel) {
+                    panel.inert = mobile.matches && !open;
+                    if (open) panel.scrollTop = 0;
+                }
+                navbar.classList.toggle('active', open);
+                hamburger.setAttribute('aria-expanded', String(open));
+                hamburger.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+            }
+
             hamburger.addEventListener('click', () => {
-                navbar.classList.toggle('active');
-                hamburger.setAttribute('aria-expanded', navbar.classList.contains('active'));
+                setOpen(!navbar.classList.contains('active'));
             });
+
+            document.addEventListener('click', event => {
+                if (!navbar.classList.contains('active')) return;
+                if (!navbar.contains(event.target) || event.target.closest('a[href]')) {
+                    setOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key !== 'Escape' || !navbar.classList.contains('active')) return;
+                setOpen(false);
+                hamburger.focus({ preventScroll: true });
+            });
+
+            mobile.addEventListener('change', () => setOpen(false));
+            setOpen(false);
         }
 
         function initNavBorder() {
@@ -51,41 +80,26 @@
         const hero = document.querySelector('#home.hero');
         if (!hero) return;
         const video = hero.querySelector('video');
-        const control = hero.querySelector('.hold');
-        if (!video || !control || video.error) return;
+        if (!video || video.error) return;
         const motion = matchMedia('(prefers-reduced-motion: reduce)');
-        let enabled = !motion.matches;
-        let visible = true;
-
-        function label() {
-            control.toggleAttribute('data-paused', video.paused);
-            control.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
-        }
+        let visible = !('IntersectionObserver' in window);
 
         function update() {
-            if (enabled && visible && !document.hidden) video.play().catch(label);
-            else video.pause();
+            if (motion.matches || !visible || document.hidden) {
+                video.pause();
+                return;
+            }
+            // Keep the poster when the browser blocks autoplay.
+            video.play().catch(() => {});
         }
-        control.addEventListener('click', () => {
-            enabled = video.paused;
-            update();
-        });
-        video.addEventListener('play', label);
-        video.addEventListener('pause', label);
-        video.addEventListener('error', () => {
-            control.hidden = true;
-        });
-        motion.addEventListener('change', () => {
-            enabled = !motion.matches;
-            update();
-        });
+
+        motion.addEventListener('change', update);
         document.addEventListener('visibilitychange', update);
-        control.hidden = false;
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(([entry]) => {
                 visible = entry.isIntersecting;
                 update();
-            }).observe(hero);
+            }).observe(video);
         } else update();
     }
 

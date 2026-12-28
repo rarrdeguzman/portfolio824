@@ -272,6 +272,25 @@ body.admin-bar .navbar {
     background: var(--prc-ink);
 }
 
+/* One bar height plus the gap centres both strokes on the middle bar. */
+.hamburger[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hamburger span {
+        transition: transform .25s ease, opacity .15s ease;
+    }
+}
+
 /* 03. Masthead hero */
 #home.prc-split {
     position: relative;
@@ -279,12 +298,11 @@ body.admin-bar .navbar {
     overflow: hidden;
     isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 46fr) minmax(0, 50fr);
-    align-items: stretch;
-    justify-content: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(clamp(240px, 29vw, 670px), 1fr) auto;
     min-height: max(500px, calc(100vh - var(--prc-nav-height) - var(--prc-toolbar-height)));
     min-height: max(500px, calc(100dvh - var(--prc-nav-height) - var(--prc-toolbar-height)));
-    padding: clamp(30px, 6vh, 86px) 4% clamp(30px, 6vh, 86px) 0;
+    padding: 0;
     background: var(--prc-linen);
     color: var(--prc-heading);
     text-align: left;
@@ -293,7 +311,7 @@ body.admin-bar .navbar {
 .prc-split .split-copy {
     box-sizing: border-box;
     align-self: center;
-    padding: 24px 2vw 24px 5vw;
+
 }
 
 .prc-split .split-origin {
@@ -304,7 +322,7 @@ body.admin-bar .navbar {
     font: 700 clamp(.75rem, .87vw, 1rem)/1.35 var(--prc-font);
     letter-spacing: .15em;
     text-transform: uppercase;
-    color: var(--prc-heading);
+    color: var(--prc-bronze-ink);
 }
 
 .prc-split .split-origin::before {
@@ -377,9 +395,9 @@ body.admin-bar .navbar {
     margin: 0;
     min-width: 0;
     background: var(--prc-botanical);
-    min-height: clamp(360px, calc(100vh - 200px), 500px);
+    min-height: 0;
     overflow: hidden;
-    box-shadow: 0 18px 36px -14px rgba(32, 33, 31, .32), 0 4px 12px rgba(32, 33, 31, .09);
+    border-radius: 0;
     width: 100%;
     align-self: stretch;
 }
@@ -394,69 +412,14 @@ body.admin-bar .navbar {
     object-position: 65% center;
 }
 
-.prc-split .hold {
-    position: absolute;
-    bottom: 18px;
-    right: 18px;
-    border: 1px solid var(--prc-video-border);
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    color: var(--prc-paper);
-    background: var(--prc-video-control);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    padding: 0;
-}
-
-.prc-split .hold[hidden] {
-    display: none
-}
-
-.prc-split .hold::after {
-    content: "";
-    width: 10px;
-    height: 14px;
-    border-inline: 3px solid;
-    box-sizing: border-box
-}
-
-.prc-split .hold[data-paused]::after {
-    width: 0;
-    height: 0;
-    border: 8px solid transparent;
-    border-left: 12px solid;
-    border-right: 0;
-    margin-left: 3px
-}
-
-.prc-split .hold:hover {
-    background: var(--prc-heading)
-}
-
-.prc-split :is(a, button):focus-visible {
+.prc-split a:focus-visible {
     outline: 3px solid var(--prc-bronze-ink);
     outline-offset: 4px
 }
 
-.prc-split .hold:focus-visible {
-    outline-color: var(--prc-paper)
-}
-
 @media(max-width:960px) {
-    #home.prc-split {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(215px, 1fr);
-        padding: 0 6vw max(24px, 4dvh);
-    }
-
-    .prc-split .split-film {
-        min-height: 0
-    }
-
     .prc-split .split-copy {
-        padding: clamp(54px, 7vw, 72px) 0 32px
+        padding: clamp(54px, 7vw, 72px) 6vw 32px;
     }
 
     .prc-split .split-origin {
@@ -486,13 +449,14 @@ body.admin-bar .navbar {
     }
 
 
-    .prc-split .hold {
-        bottom: 12px;
-        right: 12px
-    }
 }
 
-@media(max-width:365px) {
+@media(max-width:385px) {
+    #home.prc-split .split-links .split-primary {
+        padding-inline: .875rem;
+        min-inline-size: 0;
+    }
+
     .prc-split .split-links {
         gap: 10px
     }
@@ -506,94 +470,44 @@ body.admin-bar .navbar {
     }
 }
 
-@media(min-width:961px) and (max-height:580px) {
-    .prc-split h1 {
-        font-size: min(7.8vw, 72px)
-    }
-}
-
-/* Desktop masthead */
-@media(min-width:961px) {
-    #home.prc-split {
-        display: grid;
-        padding: clamp(48px, 6vh, 90px) 5vw clamp(26px, 5vh, 70px);
-        align-items: center;
-        gap: clamp(16px, 3vh, 46px) 3vw
-    }
-
+/* Two-column introduction below a straight, full-width film. */
+@media (min-width: 961px) {
     .prc-split .split-copy {
-        display: contents
-    }
-
-    .prc-split .split-origin,
-    .prc-split .split-description {
-        margin: 0
-    }
-
-    .prc-split .split-origin {
-        justify-content: center
-    }
-
-    .prc-split .split-origin::after {
-        content: "";
-        height: 3px;
-        width: clamp(26px, 2.6vw, 50px);
-        background: var(--prc-wheat)
-    }
-
-    .prc-split .split-film {
-        min-height: 240px;
-    }
-
-    .prc-split .split-links {
-        justify-content: center
-    }
-
-    .prc-split .split-description {
-        font-size: clamp(17px, 1.4vw, 26px)
-    }
-
-    .prc-split h1 {
-        margin: 0
-    }
-
-    #home.prc-split {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto 1fr auto;
-        grid-template-areas: "k k" "t t" "f f" "d l";
-        row-gap: clamp(16px, 2.5vh, 42px)
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) max(22rem, 30vw);
+        align-items: center;
+        gap: 3vw;
+        padding: clamp(46px, 3.8vw, 80px) 4vw clamp(32px, 3vw, 64px);
     }
 
     .prc-split .split-origin {
-        grid-area: k
+        margin-bottom: .45rem;
     }
 
     .prc-split h1 {
-        grid-area: t;
-        text-align: center;
-        font-size: 8.65vw;
-        line-height: 1
+        font-size: min(5.8vw, calc(8.5vw - 2.25rem));
+        line-height: 1;
     }
 
     .prc-split h1 span {
-        display: inline
+        display: inline;
     }
 
-    .prc-split .split-film {
-        grid-area: f
-    }
-
-    .prc-split .split-film video {
-        object-position: center 59%
+    .prc-split .split-actions {
+        text-align: right;
     }
 
     .prc-split .split-description {
-        grid-area: d
+        font-size: clamp(17px, 1.2vw, 26px);
+        margin: 0 0 clamp(16px, 1.25vw, 28px) auto;
     }
 
     .prc-split .split-links {
-        grid-area: l;
-        justify-content: flex-end
+        justify-content: flex-end;
+    }
+
+    .prc-split .split-film video {
+        object-position: center 59%;
     }
 }
 
@@ -638,7 +552,7 @@ body.admin-bar .navbar {
     min-inline-size: min(100%, 10.45em);
 }
 
-@media (min-width: 366px) {
+@media (min-width: 386px) {
     .prc-split .split-links .split-primary {
         min-inline-size: min(100%, 12.52em);
     }
@@ -720,7 +634,6 @@ body.admin-bar .navbar {
 }
 
 /* Inset panels share a radius. Full-width banners keep straight edges. */
-.prc-split .split-film,
 #solutions.pinsa-services .prc-menu img,
 .pinsa-service-image,
 .pinsa-proof-image,
@@ -1678,17 +1591,20 @@ html:has(.pinsa-dough-modal[open]) {
     padding: 0 1.45em;
     max-width: 44em;
     box-sizing: border-box;
-    font-size: clamp(1.125rem, .95rem + .55vw, 1.5rem);
+    font-size: clamp(1.0625rem, .95rem + .35vw, 1.25rem);
     font-weight: 700;
     font-style: italic;
     line-height: var(--prc-leading);
     quotes: none;
 }
 
+/* The first and last GSAP lines temporarily take over the paragraph marks. */
 .prc-president blockquote::before,
-.prc-president blockquote::after {
-    content: "";
-    position: absolute;
+.prc-president blockquote::after,
+.prc-president p::before,
+.prc-president p::after,
+.prc-quote-mask:first-child > span::before,
+.prc-quote-mask:last-child > span::after {
     width: 1.15em;
     height: 1em;
     background-color: var(--prc-wheat);
@@ -1697,20 +1613,39 @@ html:has(.pinsa-dough-modal[open]) {
     mask: var(--mark) center / contain no-repeat;
 }
 
-.prc-president blockquote::before {
-    left: 0;
-    top: .1em;
+.prc-president blockquote::after,
+.prc-president p::after,
+.prc-quote-mask:last-child > span::after {
+    transform: rotate(180deg);
 }
 
-.prc-president blockquote::after {
-    right: 0;
-    bottom: .15em;
-    transform: rotate(180deg);
+@media (min-width: 601px) {
+    /* Negative margins hang both marks outside the measured line width. */
+    .prc-president p:not(:has(.prc-quote-mask))::before,
+    .prc-quote-mask:first-child > span::before {
+        content: "";
+        display: inline-block;
+        margin: 0 .3em 0 -1.45em;
+        vertical-align: -.1em;
+    }
+
+    .prc-president p:not(:has(.prc-quote-mask))::after,
+    .prc-quote-mask:last-child > span::after {
+        content: "";
+        display: inline-block;
+        margin: 0 -1.45em 0 .3em;
+        vertical-align: -.2em;
+    }
+
+    .prc-president .prc-quote-mask {
+        margin-inline: -1.45em;
+        padding-inline: 1.45em;
+    }
 }
 
 .prc-president p {
     font-weight: 500;
-    line-height: 1.52;
+    line-height: 1.45;
     margin: 0;
     text-wrap: pretty;
 }
@@ -1817,7 +1752,18 @@ html:has(.pinsa-dough-modal[open]) {
 
     .prc-president blockquote::before,
     .prc-president blockquote::after {
-        left: calc(50% - .575em);
+        content: "";
+        position: absolute;
+    }
+
+    .prc-president blockquote::before {
+        left: 0;
+        top: .1em;
+    }
+
+    .prc-president blockquote::after {
+        right: 0;
+        bottom: .15em;
     }
 
     .prc-president figcaption {
@@ -2109,6 +2055,8 @@ html:has(.pinsa-dough-modal[open]) {
     }
 }
 
+.prc-menu-panel { display: contents; }
+
 /* Mobile layout */
 @media (max-width: 768px) {
     :root {
@@ -2142,26 +2090,47 @@ html:has(.pinsa-dough-modal[open]) {
         height: 44px;
     }
 
-    .navbar.active {
-        padding-block: 100px 16px;
-        max-height: calc(100dvh - 46px);
+    /* Reveal the menu below the sticky bar without moving page content. */
+    .navbar .prc-menu-panel {
+        display: block;
+        position: absolute;
+        inset: 100% 0 auto;
+        box-sizing: border-box;
+        padding: 40px 0 16px;
+        max-height: calc(100vh - var(--prc-nav-height) - var(--prc-toolbar-height));
+        max-height: calc(100dvh - var(--prc-nav-height) - var(--prc-toolbar-height));
         overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--prc-paper);
+        box-shadow: inset 0 -1px 0 rgb(32 33 31 / 12%);
+        clip-path: inset(0 0 100%);
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .navbar.active .prc-menu-panel {
+        clip-path: inset(0 0 0%);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .navbar .prc-menu-panel {
+            transition: clip-path .3s cubic-bezier(.4, 0, .2, 1), visibility 0s .3s;
+        }
+
+        .navbar.active .prc-menu-panel {
+            transition-delay: 0s;
+        }
     }
 
     .nav-left,
     .nav-right {
-        display: none;
         flex-direction: column;
-        flex-shrink: 0;
         align-items: center;
         gap: 0;
         margin: 0;
         width: 100%;
-    }
-
-    .navbar.active .nav-left,
-    .navbar.active .nav-right {
-        display: flex;
     }
 
     .navbar li a {
