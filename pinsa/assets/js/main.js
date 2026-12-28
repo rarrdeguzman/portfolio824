@@ -312,7 +312,19 @@
             for (const entry of entries) {
                 if (entry.intersectionRatio < 0.45) continue;
                 observer.unobserve(entry.target);
-                entry.target.classList.add('prc-assemble');
+                const art = entry.target;
+                art.classList.add('prc-assemble');
+
+                // Replay the existing stagger once per entry, never mid-drop.
+                const arch = art.closest('.prc-arch') || art;
+                arch.addEventListener('pointerenter', event => {
+                    if (event.pointerType === 'touch' || !art.getAnimations ||
+                        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                    const drops = art.getAnimations({ subtree: true })
+                        .filter(animation => animation.animationName === 'prc-stack-drop');
+                    if (drops.some(animation => animation.playState !== 'finished')) return;
+                    drops.forEach(animation => animation.play());
+                });
             }
         }, { threshold: 0.45 });
 
