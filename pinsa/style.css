@@ -233,9 +233,9 @@ body.admin-bar .navbar {
 
 .logo {
     position: absolute;
-    top: 10px;
+    top: 100%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
     z-index: 11;
 }
 
@@ -2091,10 +2091,6 @@ html:has(.pinsa-dough-modal[open]) {
         min-height: var(--prc-nav-height);
     }
 
-    .logo {
-        top: 8px;
-    }
-
     .logo img {
         width: 85px;
     }
@@ -2116,7 +2112,7 @@ html:has(.pinsa-dough-modal[open]) {
         position: absolute;
         inset: 100% 0 auto;
         box-sizing: border-box;
-        padding: 40px 0 16px;
+        padding: 52px 0 16px;
         max-height: calc(100vh - var(--prc-nav-height) - var(--prc-toolbar-height));
         max-height: calc(100dvh - var(--prc-nav-height) - var(--prc-toolbar-height));
         overflow-y: auto;
