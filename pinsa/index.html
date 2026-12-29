@@ -487,7 +487,7 @@
         </div>
         <div class="pinsa-contact-form" aria-labelledby="prc-contact-title" inert>
             <input type="hidden" name="action" value="prc_sales_enquiry">
-                                    <label>Name
+                        <label>Name
                 <input type="text" name="prc_name" autocomplete="name" maxlength="120" required>
             </label>
             <label>Work email
@@ -501,9 +501,12 @@
             </label>
             <div hidden><label>Leave blank<input type="text" name="prc_extra" tabindex="-1" autocomplete="off"></label></div>
             <button type="button" disabled>Send Inquiry</button>
+            <p class="pinsa-contact-status" role="status" aria-atomic="true"
+                style="min-height: 3em" data-messages="{&quot;sent&quot;:&quot;Thank you. Your inquiry has been sent.&quot;,&quot;invalid&quot;:&quot;Please complete all four fields and enter a valid email address.&quot;,&quot;expired&quot;:&quot;This form has expired. Refresh the page and try again.&quot;,&quot;failed&quot;:&quot;We could not send your inquiry. Please try again later.&quot;}"></p>
         </div><p>Preview only. Inquiries are disabled.</p>
     </div>
-</section></main>
+</section>
+</main>
 
 
 <footer class="pinsa-footer" aria-label="Pinsa Romana Canada">
