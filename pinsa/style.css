@@ -3816,17 +3816,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     cursor: pointer;
 }
 
-/* Fine gold playback control. Keep the text label available to screen readers. */
+/* Smoked glass playback control. Keep the text label available to screen readers. */
 .prc-split .prc-playback {
     position: absolute;
     inset: auto 16px 16px auto;
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid rgb(255 242 210 / 45%);
+    border: 0;
     border-radius: 50%;
-    background: rgb(25 18 10 / 74%);
-    color: #efbc59;
+    background: rgb(0 0 0 / 60%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
     cursor: pointer;
     font: 600 14px/1.2 var(--prc-font);
 }
@@ -3860,8 +3862,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 .prc-split .prc-playback:is(:hover, :focus-visible) {
-    background: rgb(25 18 10 / 91%);
-    border-color: currentColor;
+    background: rgb(0 0 0 / 76%);
 }
 
 @media (forced-colors: active) {
