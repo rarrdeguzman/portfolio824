@@ -1694,7 +1694,7 @@ html:has(.pinsa-dough-modal[open]) {
     overflow: hidden;
     box-sizing: border-box;
     margin: 0;
-    padding: clamp(48px, 5vw, 80px) 0 clamp(60px, 6vw, 110px);
+    padding: 38px 0 44px;
     background: var(--prc-paper);
     color: var(--prc-heading);
     font-family: var(--prc-font);
@@ -1702,7 +1702,7 @@ html:has(.pinsa-dough-modal[open]) {
 }
 
 .prc-president-inner {
-    width: min(76%, 46rem);
+    width: min(84%, 1010px);
     margin-inline: auto;
 }
 
@@ -1739,7 +1739,7 @@ html:has(.pinsa-dough-modal[open]) {
     display: block;
     width: 40px;
     height: 3px;
-    margin: 20px auto 0;
+    margin: 14px auto 0;
     border-radius: 3px;
     background: var(--prc-wheat);
 }
@@ -1747,7 +1747,7 @@ html:has(.pinsa-dough-modal[open]) {
 .prc-president blockquote {
     position: relative;
     padding: 0;
-    margin: 26px auto 0;
+    margin: 16px auto 0;
     font: 400 var(--prc-type-body)/1.52 var(--prc-font);
     quotes: none;
 }
@@ -1757,7 +1757,7 @@ html:has(.pinsa-dough-modal[open]) {
 }
 
 .prc-president blockquote p+p {
-    margin-top: .8em;
+    margin-top: .55em;
 }
 
 .prc-president blockquote strong {
@@ -1783,12 +1783,12 @@ html:has(.pinsa-dough-modal[open]) {
 
 .prc-president blockquote::before {
     top: 0;
-    right: calc(100% + .65em);
+    right: min(100% + .65em, 50% + 20.625em);
 }
 
 .prc-president blockquote::after {
     bottom: 0;
-    left: calc(100% + .65em);
+    left: min(100% + .65em, 50% + 15.875em);
     transform: rotate(180deg);
 }
 
@@ -1807,7 +1807,7 @@ html:has(.pinsa-dough-modal[open]) {
     align-items: center;
     justify-content: center;
     gap: 1em;
-    margin: 28px auto 0;
+    margin: 18px auto 0;
     width: calc(100% - 40px);
 }
 
@@ -1844,15 +1844,27 @@ html:has(.pinsa-dough-modal[open]) {
 
 .prc-president .prc-landmark {
     z-index: -1;
+    width: min(22%, 520px);
 }
 
 @media (max-width: 1150px) {
     .prc-president {
-        padding-bottom: 16vw;
+        padding-bottom: max(54px, 7vw);
     }
 }
 
 @media (max-width: 700px) {
+    .prc-president-subtitle::after { margin-top: 20px; }
+
+    .prc-president-continuation {
+        display: block;
+        margin-top: .8em;
+    }
+
+    .prc-president blockquote p+p {
+        margin-top: .8em;
+    }
+
     .prc-president {
         padding: 40px 0 calc(21vw + 20px);
     }
