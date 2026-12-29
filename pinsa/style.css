@@ -3786,3 +3786,84 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         object-position: center center;
     }
 }
+
+/* Keyboard access, video playback, reflow and form feedback */
+.prc-visually-hidden,
+.prc-skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.prc-skip:focus {
+    position: fixed;
+    top: calc(var(--wp-admin--admin-bar--height, 0px) + 12px);
+    left: 12px;
+    z-index: 100000;
+}
+
+.prc-skip:focus,
+.prc-split .prc-playback {
+    background: #00453c;
+    color: white;
+    border: 2px solid white;
+    border-radius: 24px;
+    min-height: 44px;
+    padding: .5em 1em;
+    font: 700 1rem/1.3 var(--prc-font);
+    cursor: pointer;
+}
+
+.prc-split .prc-playback {
+    position: absolute;
+    right: 14px;
+    top: 10px;
+    max-width: calc(100% - 128px);
+}
+
+html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
+    outline: 3px solid #003932 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 6px white !important;
+}
+#content section[tabindex="-1"]:focus-visible {
+    outline: 3px solid var(--prc-focus);
+    outline-offset: -4px;
+}
+#content :is(a, button, input, textarea):not(.logo) {
+    scroll-margin-block: 3.5rem 1rem;
+}
+.navbar li a {
+    display: inline-block;
+    min-height: 24px;
+}
+.pinsa-footer a { text-decoration: underline; text-underline-offset: .2em; }
+#proof .prc-panorama-banner::before {
+    background: linear-gradient(90deg, rgb(20 12 6 / 89%), rgb(20 12 6 / 52%));
+}
+.pinsa-contact-form input:not([type="hidden"]), .pinsa-contact-form textarea {
+    border-color: #71695f;
+}
+.pinsa-contact-form textarea { resize: vertical; max-height: none; }
+.pinsa-contact-form [aria-invalid="true"] { border: 2px solid #922019; }
+.prc-field-error { margin: -.5em 0 0; color: #922019; font-weight: 700; }
+#content, .pinsa-footer, .pinsa-dough-copy { overflow-wrap: anywhere; }
+#content :is(button, .split-links a, .pinsa-intro-actions a),
+.prc-president-label span span { white-space: normal; max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+    .prc-split .split-film video, .navbar .prc-menu-panel { transition: none; }
+}
+@media (forced-colors: active) {
+    html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
+        outline-color: Highlight !important;
+    }
+}
+.pinsa-footer a:not(:has(img, svg)) { display: inline-block; min-height: 24px; }
+.prc-food-label span { color: var(--prc-bronze-ink); }
+.navbar .logo:focus-visible { opacity: 1 !important; }
+@media (min-width: 769px) {
+    .navbar li a { min-inline-size: 0; overflow-wrap: anywhere; }
+}

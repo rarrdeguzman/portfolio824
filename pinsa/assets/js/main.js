@@ -138,6 +138,17 @@
                 hamburger.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
             }
 
+            // Close the disclosure when keyboard focus moves on to the page.
+            document.addEventListener('focusin', event => {
+                if (navbar.classList.contains('active') && !navbar.contains(event.target)) setOpen(false);
+            });
+            panel?.addEventListener('click', event => {
+                const link = event.target.closest('a[href^="#"]');
+                if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                const target = document.getElementById(link.hash.slice(1));
+                if (target) target.focus({ preventScroll: true });
+            });
+
             hamburger.addEventListener('click', () => {
                 setOpen(!navbar.classList.contains('active'));
             });
@@ -166,10 +177,25 @@
         const video = hero.querySelector('video');
         if (!video || video.error) return;
         const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        const control = hero.querySelector('.prc-playback');
+        if (!control) return;
         let visible = !('IntersectionObserver' in window);
+        let userPaused = motion.matches;
+        function syncLabel() {
+            control.textContent = video.paused ? 'Play video' : 'Pause video';
+        }
+        control.hidden = false;
+        control.addEventListener('click', () => {
+            userPaused = !video.paused;
+            update();
+        });
+        video.addEventListener('play', syncLabel);
+        video.addEventListener('pause', syncLabel);
+        video.addEventListener('error', () => { control.hidden = true; });
+        syncLabel();
 
         function update() {
-            if (motion.matches || !visible || document.hidden) {
+            if (userPaused || !visible || document.hidden) {
                 video.pause();
                 return;
             }
@@ -177,7 +203,10 @@
             video.play().catch(() => { });
         }
 
-        motion.addEventListener('change', update);
+        motion.addEventListener('change', () => {
+            if (motion.matches) userPaused = true;
+            update();
+        });
         document.addEventListener('visibilitychange', update);
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(([entry]) => {

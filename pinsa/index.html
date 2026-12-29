@@ -12,14 +12,17 @@
 <body class="home">
 
     
+<a class="prc-skip" href="#about">Skip to main content</a>
 <main id="content">
     
-<section id="home" class="hero prc-split" aria-labelledby="split-title">
+<section tabindex="-1" id="home" class="hero prc-split" aria-labelledby="split-title">
     <figure class="split-film">
         <video muted playsinline loop preload="none" aria-hidden="true"
             poster="./assets/images/hero.jpg"
             src="./assets/images/hero.mp4">
         </video>
+        <button class="prc-playback" type="button" hidden>Play video</button>
+        <figcaption class="prc-visually-hidden">Pinsa preparation. Flour goes into the mixer. After 72 hours, the dough is full of air pockets. A hand lifts a slice topped with greens and cured meat from a wooden board.</figcaption>
     </figure>
     <div class="split-copy">
         <a href="#home" class="logo">
@@ -69,7 +72,7 @@
     </div>
 
 </nav>
-    <section id="about" class="prc-about" aria-labelledby="prc-about-title">
+    <section tabindex="-1" id="about" class="prc-about" aria-labelledby="prc-about-title">
     <p class="prc-about-label">Who we are</p>
     <h2 id="prc-about-title">Roman roots. Canadian craftsmanship.</h2>
     <p class="prc-about-copy">Pinsa Romana Canada is an Ottawa-based producer of Roman-style pinsa, partnering with restaurants, retailers and private-label brands to bring authentic Italian-inspired products to the Canadian market</p>
@@ -87,7 +90,7 @@
         </svg>
     </div>
 </section>
-    <section id="solutions" class="pinsa-services" aria-labelledby="pinsa-services-title">
+    <section tabindex="-1" id="solutions" class="pinsa-services" aria-labelledby="pinsa-services-title">
     <div class="prc-menu">
         <h2 id="pinsa-services-title">Solutions for<br> your business</h2>
         <p>From restaurant kitchens to retail shelves, discover the right pinsa for your market</p>
@@ -138,7 +141,7 @@
     </div>
 </section>
     
-<section id="pinsa" class="pinsa-intro" aria-labelledby="pinsa-title">
+<section tabindex="-1" id="pinsa" class="pinsa-intro" aria-labelledby="pinsa-title">
     <div class="pinsa-intro-header">
         <div>
             <p class="pinsa-intro-label">Crafted for kitchens &amp; retail</p>
@@ -258,7 +261,7 @@
             </div>
         </div>
     </dialog>
-</section>    <section id="proof" class="pinsa-proof prc-panorama" aria-labelledby="pinsa-proof-title">
+</section>    <section tabindex="-1" id="proof" class="pinsa-proof prc-panorama" aria-labelledby="pinsa-proof-title">
     <div class="prc-panorama-banner">
         <img src="./assets/images/prc-oven-crust.webp"
             width="1800" height="1211" alt="" loading="lazy" decoding="async">
@@ -280,7 +283,7 @@
         </li>
     </ul>
 </section>    
-<section id="food-service" class="prc-food" aria-labelledby="prc-food-title">
+<section tabindex="-1" id="food-service" class="prc-food" aria-labelledby="prc-food-title">
     <header class="prc-food-heading">
         <h2 id="prc-food-title">Authentic Pinsa. Effortless Preparation.</h2>
         <p>Bring the taste and craftsmanship of hand-stretched Roman-style pinsa to your menu, without the time and labour of making dough from scratch</p>
@@ -326,7 +329,7 @@
         <a class="prc-food-button" href="#contact">Request Foodservice Info</a>
     </div>
 </section>    
-<section id="private-label" class="pinsa-private" aria-labelledby="pinsa-private-title">
+<section tabindex="-1" id="private-label" class="pinsa-private" aria-labelledby="pinsa-private-title">
     <h2 id="pinsa-private-title">Your Brand. Our Pinsa Expertise.</h2>
     <p class="pinsa-private-lead">Bring premium, organic, hand-stretched Roman-style pinsa to market under your own brand</p>
 
@@ -478,16 +481,17 @@
     </figcaption>
 </figure>
     
-<section class="pinsa-contact" id="contact" aria-labelledby="prc-contact-title">
+<section tabindex="-1" class="pinsa-contact" id="contact" aria-labelledby="prc-contact-title">
     <div class="pinsa-contact-inner">
         <div class="pinsa-contact-copy">
             <h2 id="prc-contact-title">Let’s grow your business</h2>
             <p>Whether you’re expanding your menu, launching a private label or developing a custom product, our team can help bring your vision to life.</p>
             <p>Tell us about your business, product requirements and expected volume. We’ll help you explore the right pinsa solution for your market.</p>
         </div>
-        <div class="pinsa-contact-form" aria-labelledby="prc-contact-title" inert>
+        <div class="pinsa-contact-form"><p>Preview only. Inquiries are disabled.</p><div inert style="display:contents">
             <input type="hidden" name="action" value="prc_sales_enquiry">
-                        <label>Name
+                        <p>All four fields are required.</p>
+            <label>Name
                 <input type="text" name="prc_name" autocomplete="name" maxlength="120" required>
             </label>
             <label>Work email
@@ -503,7 +507,7 @@
             <button type="button" disabled>Send Inquiry</button>
             <p class="pinsa-contact-status" role="status" aria-atomic="true"
                 style="min-height: 3em" data-messages="{&quot;sent&quot;:&quot;Thank you. Your inquiry has been sent.&quot;,&quot;invalid&quot;:&quot;Please complete all four fields and enter a valid email address.&quot;,&quot;expired&quot;:&quot;This form has expired. Refresh the page and try again.&quot;,&quot;failed&quot;:&quot;We could not send your inquiry. Please try again later.&quot;}"></p>
-        </div><p>Preview only. Inquiries are disabled.</p>
+        </div></div>
     </div>
 </section>
 </main>
@@ -537,7 +541,7 @@
     <div class="prc-footer-bottom">
         <small>&copy; 2026 Pinsa Romana Canada Inc.</small>
         <a href="https://pinsaromanacanada.ca/privacy-policy/">Privacy Policy</a>
-                <a class="prc-footer-top" href="#">Back to top <span aria-hidden="true">↑</span></a>
+                <a class="prc-footer-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
     </div>
     </footer>
 <script src="./assets/js/gsap.min.js"></script>
