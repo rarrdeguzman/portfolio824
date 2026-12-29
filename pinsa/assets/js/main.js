@@ -362,96 +362,86 @@
     }
 
     function initPresident() {
-        const figure = document.querySelector('.prc-president');
-        if (!figure) return;
-        const copy = figure.querySelector('blockquote p');
-        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const quote = document.querySelector('.prc-president blockquote');
+        const gsap = window.gsap;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        if (!quote || !gsap || motion.matches || !window.IntersectionObserver ||
+            !window.ResizeObserver) return;
 
-        async function init() {
-            const gsap = window.gsap;
-            if (!gsap || !window.IntersectionObserver || !window.ResizeObserver || motion.matches) return;
-            if (document.fonts) await document.fonts.ready;
-            if (motion.matches || !figure.isConnected) return;
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            if (!motion.matches && quote.isConnected) reveal();
+        });
+        Promise.resolve(document.fonts?.ready).then(() => observer.observe(quote));
 
-            const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                if (!motion.matches) reveal(gsap);
-            });
-            observer.observe(copy);
-        }
-
-        function reveal(gsap) {
-            // Measure real word positions without inserting wrappers during layout.
-            const original = copy.firstChild;
-            if (!original || original.nodeType !== Node.TEXT_NODE) return;
+        // Measure the rendered lines before modifying the DOM. Preserve inline emphasis.
+        function split(p) {
+            const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
             const range = document.createRange();
             const lines = [];
             let top;
-            for (const word of original.data.matchAll(/\S+/g)) {
-                range.setStart(original, word.index);
-                range.setEnd(original, word.index + word[0].length);
-                const y = range.getBoundingClientRect().top;
-                if (top === undefined || Math.abs(y - top) > 2) {
-                    lines.push([]);
-                    top = y;
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                for (const word of node.data.matchAll(/\S+/g)) {
+                    range.setStart(node, word.index);
+                    range.setEnd(node, word.index + word[0].length);
+                    const y = range.getBoundingClientRect().top;
+                    if (top === undefined || Math.abs(y - top) > 2) {
+                        lines.push(range.cloneRange());
+                        top = y;
+                    } else {
+                        lines[lines.length - 1].setEnd(range.endContainer, range.endOffset);
+                    }
                 }
-                lines[lines.length - 1].push(word[0]);
             }
-            if (!lines.length) return;
-            const width = copy.clientWidth;
-            const height = copy.clientHeight;
-            const fragment = document.createDocumentFragment();
-            const targets = lines.map((words, index) => {
+            return lines.map(line => {
                 const mask = document.createElement('span');
-                const line = document.createElement('span');
                 mask.className = 'prc-quote-mask';
-                line.textContent = words.join(' ') + (index === lines.length - 1 ? '' : ' ');
-                mask.append(line);
-                fragment.append(mask);
-                return line;
+                const text = document.createElement('span');
+                const parent = line.commonAncestorContainer;
+                const strong = (parent.nodeType === 1 ? parent : parent.parentElement).closest('strong');
+                const content = line.cloneContents();
+                if (strong) {
+                    const emphasis = document.createElement('strong');
+                    emphasis.append(content);
+                    text.append(emphasis);
+                } else text.append(content);
+                mask.append(text);
+                return mask;
             });
+        }
 
-            const caption = figure.querySelector('figcaption');
+        function reveal() {
+            const blocks = Array.from(quote.querySelectorAll('p'), p => ({
+                p, original: Array.from(p.childNodes), masks: split(p)
+            }));
+            const targets = blocks.flatMap(block => block.masks.map(mask => mask.firstChild));
+            if (!targets.length || blocks.some(block => !block.masks.length)) return;
+            const width = quote.clientWidth;
+            const height = quote.clientHeight;
             let tween;
             const resize = new ResizeObserver(() => {
-                if (copy.clientWidth !== width || Math.abs(copy.clientHeight - height) > 1) finish();
+                if (quote.clientWidth !== width || Math.abs(quote.clientHeight - height) > 1) finish();
             });
-
             function finish() {
                 resize.disconnect();
                 motion.removeEventListener('change', finish);
                 window.removeEventListener('beforeprint', finish);
-                if (tween) tween.kill();
-                caption.style.removeProperty("opacity");
-                copy.replaceChildren(original);
+                tween?.kill();
+                blocks.forEach(({p, original}) => p.replaceChildren(...original));
             }
-            copy.replaceChildren(fragment);
-            if (Math.abs(copy.clientHeight - height) > 1) return finish();
+            blocks.forEach(({p, masks}) => p.replaceChildren(...masks));
+            if (Math.abs(quote.clientHeight - height) > 1 ||
+                targets.some(line => line.scrollWidth > line.clientWidth + 1)) return finish();
             motion.addEventListener('change', finish);
             window.addEventListener('beforeprint', finish);
-            resize.observe(copy);
-            // Leave a distinct beat between lines, with a shorter interval for narrow screens.
-            const beat = Math.min(0.46, 4.2 / Math.max(1, lines.length - 1));
-            tween = gsap.timeline({
+            resize.observe(quote);
+            tween = gsap.fromTo(targets, { yPercent: 105 }, {
+                yPercent: 0, duration: .8, ease: 'sine.inOut',
+                stagger: Math.min(.32, 4.2 / Math.max(1, targets.length - 1)),
                 onComplete: finish
             });
-            tween.fromTo(targets, {
-                yPercent: 105
-            }, {
-                yPercent: 0,
-                duration: 0.86,
-                ease: 'sine.inOut',
-                stagger: beat
-            }).fromTo(caption, {
-                opacity: 0
-            }, {
-                opacity: 1,
-                duration: 0.45,
-                ease: 'sine.out'
-            }, '-=0.12');
         }
-        init();
     }
 
     if (document.readyState === 'loading') {

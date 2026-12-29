@@ -908,7 +908,7 @@ html:has(.pinsa-dough-modal[open]) {
 
 .pinsa-dough-bar {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     flex: none;
     padding: 10px var(--dough-inset);
@@ -988,8 +988,17 @@ html:has(.pinsa-dough-modal[open]) {
 
 .pinsa-dough-copy #pinsa-flour-title {
     --prc-rule-side: 0;
+    text-align: left;
+    margin: 0 0 1.5rem;
 }
 
+.pinsa-dough-bar form { flex: none; }
+.pinsa-dough-copy {
+    text-align: left;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: var(--prc-rule) transparent;
+}
 .pinsa-dough-copy h3 {
     margin: 24px 0 0;
     font-size: var(--prc-type-card);
@@ -1004,6 +1013,31 @@ html:has(.pinsa-dough-modal[open]) {
     font-size: var(--prc-type-body);
     line-height: 1.55;
 }
+
+.pinsa-dough-copy ul {
+    margin: 12px 0 0;
+    font-size: var(--prc-type-body);
+    line-height: 1.55;
+}
+.pinsa-dough-copy strong { font-weight: 700; }
+.pinsa-dough-copy .pinsa-grains {
+    color: var(--prc-heading);
+    text-wrap: balance;
+}
+.pinsa-dough-copy ul { list-style: disc outside; padding-left: 1.25em; }
+.pinsa-dough-copy li { display: list-item; padding-left: .2em; }
+.pinsa-dough-copy li + li { margin-top: .28em; }
+.pinsa-dough-copy li::marker { color: var(--prc-wheat); }
+.pinsa-dough-copy .pinsa-dough-signoff {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--prc-wheat);
+    color: var(--prc-heading);
+    font-size: max(1.125rem, var(--prc-type-body));
+    line-height: 1.4;
+    text-wrap: balance;
+}
+.pinsa-dough-signoff em { font-style: italic; }
 
 /* 06. Solutions */
 .pinsa-services {
@@ -1616,125 +1650,95 @@ html:has(.pinsa-dough-modal[open]) {
     outline-offset: 4px;
 }
 
-/* President's statement between Product Formats and Contact.
-   Bottom padding stays, so the President name has space above the
-   next section; the landmark SVGs are pinned to the section bottom
-   below so they sit flush on the Contact section. */
+/* President's message */
 .prc-president {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
+    box-sizing: border-box;
     margin: 0;
-    padding: clamp(44px, 4vw, 72px) var(--prc-edge);
+    padding: clamp(48px, 5vw, 80px) 0 clamp(60px, 6vw, 110px);
     background: var(--prc-paper);
-    text-align: center;
     color: var(--prc-heading);
     font-family: var(--prc-font);
+    text-align: center;
 }
-
+.prc-president-inner {
+    width: min(76%, 46rem);
+    margin-inline: auto;
+}
+.prc-president p { margin: 0; }
+.prc-president .prc-president-label {
+    color: var(--prc-bronze-ink);
+    font: 700 var(--prc-type-caption)/1.4 var(--prc-font);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+.prc-president-label span span { white-space: nowrap; }
+.prc-president .prc-president-title {
+    margin: 0 auto 10px;
+    font: 400 var(--prc-type-title)/var(--prc-title-leading) var(--prc-display);
+    letter-spacing: var(--prc-tracking);
+    text-transform: uppercase;
+}
+.prc-president .prc-president-subtitle {
+    font: 700 var(--prc-type-lead)/1.35 var(--prc-font);
+    text-wrap: balance;
+}
+.prc-president-subtitle::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    margin: 20px auto 0;
+    border-radius: 3px;
+    background: var(--prc-wheat);
+}
 .prc-president blockquote {
     position: relative;
-    margin: 0 auto;
-    padding: 0 1.45em;
-    max-width: 44em;
-    box-sizing: border-box;
-    font-size: clamp(1.0625rem, .95rem + .35vw, 1.25rem);
-    font-weight: 700;
-    font-style: italic;
-    line-height: var(--prc-leading);
+    padding: 0;
+    margin: 26px auto 0;
+    font: 400 var(--prc-type-body)/1.52 var(--prc-font);
     quotes: none;
 }
-
-/* The first and last GSAP lines temporarily take over the paragraph marks. */
+.prc-president blockquote p { text-wrap: balance; }
+.prc-president blockquote p + p { margin-top: .8em; }
+.prc-president blockquote strong { font-weight: 700; }
+.prc-president blockquote .prc-president-closing {
+    margin-top: 1.2em;
+    letter-spacing: .025em;
+}
 .prc-president blockquote::before,
-.prc-president blockquote::after,
-.prc-president p::before,
-.prc-president p::after,
-.prc-quote-mask:first-child > span::before,
-.prc-quote-mask:last-child > span::after {
-    width: 1.15em;
-    height: 1em;
-    background-color: var(--prc-wheat);
+.prc-president blockquote::after {
+    content: "";
+    position: absolute;
+    width: 1.3em;
+    height: 1.1em;
+    background: var(--prc-wheat);
     --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M16 0C6 4 0 12 0 22a8 8 0 1 0 9-8c1-5 4-8 9-11zm21 0C27 4 21 12 21 22a8 8 0 1 0 9-8c1-5 4-8 9-11z'/%3E%3C/svg%3E");
     -webkit-mask: var(--mark) center / contain no-repeat;
     mask: var(--mark) center / contain no-repeat;
 }
-
-.prc-president blockquote::after,
-.prc-president p::after,
-.prc-quote-mask:last-child > span::after {
-    transform: rotate(180deg);
-}
-
-@media (min-width: 601px) {
-    /* Negative margins hang both marks outside the measured line width. */
-    .prc-president p:not(:has(.prc-quote-mask))::before,
-    .prc-quote-mask:first-child > span::before {
-        content: "";
-        display: inline-block;
-        margin: 0 .3em 0 -1.45em;
-        vertical-align: -.1em;
-    }
-
-    .prc-president p:not(:has(.prc-quote-mask))::after,
-    .prc-quote-mask:last-child > span::after {
-        content: "";
-        display: inline-block;
-        margin: 0 -1.45em 0 .3em;
-        vertical-align: -.2em;
-    }
-
-    .prc-president .prc-quote-mask {
-        margin-inline: -1.45em;
-        padding-inline: 1.45em;
-    }
-}
-
-.prc-president p {
-    font-weight: 500;
-    line-height: 1.45;
-    margin: 0;
-    text-wrap: pretty;
-}
-
-.prc-quote-mask {
-    display: block;
-    overflow: hidden;
-    margin-inline: -.25em;
-    padding-inline: .25em;
-}
-
-.prc-quote-mask>span {
-    display: block;
-}
-
+.prc-president blockquote::before { top: 0; right: calc(100% + .65em); }
+.prc-president blockquote::after { bottom: 0; left: calc(100% + .65em); transform: rotate(180deg); }
+.prc-president .prc-quote-mask { display: block; overflow: hidden; }
+.prc-president .prc-quote-mask > span { display: block; white-space: pre; }
 .prc-president figcaption {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 1em;
-    margin: 1.25rem auto 0;
-    font-size: var(--prc-type-body);
-    font-weight: 500;
-    color: var(--prc-bronze-ink);
+    margin: 28px auto 0;
+    width: calc(100% - 40px);
 }
-
 .prc-president figcaption::before,
 .prc-president figcaption::after {
     content: "";
-    width: clamp(24px, 8vw, 112px);
+    width: clamp(24px, 7vw, 96px);
     height: 1px;
     background: var(--prc-wheat);
 }
-
-/* President skyline: Rome/Ottawa landmarks pinned to the bottom
-   corners, fading toward the quote. Moved here from president.php
-   so all styling lives in style.css. */
-.prc-president.prc-skyline {
-    box-sizing: border-box;
-    min-height: 270px;
-    padding-inline: 0;
-}
-
 .prc-skyline .prc-landmark {
     position: absolute;
     bottom: 0;
@@ -1757,64 +1761,25 @@ html:has(.pinsa-dough-modal[open]) {
     --fade: to left;
 }
 
-.prc-skyline blockquote {
-    width: 54%;
+
+.prc-president .prc-landmark { z-index: -1; }
+@media (max-width: 1150px) {
+    .prc-president { padding-bottom: 16vw; }
 }
-
-.prc-skyline figcaption {
-    position: relative;
-    z-index: 1;
-    max-width: 50%;
-}
-
-@media (max-width: 1050px) {
-
-    /* Place the entire taller skyline below the byline. */
-    .prc-president.prc-skyline {
-        padding-inline: 5%;
-        padding-bottom: calc(23% + 18px);
-    }
-
-    .prc-skyline .prc-landmark {
-        width: 45%;
-        -webkit-mask-image: none;
-        mask-image: none;
-    }
-
-    .prc-skyline blockquote {
-        width: 100%;
-    }
-
-    .prc-skyline figcaption {
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 600px) {
-    .prc-president blockquote {
-        padding-inline: 0;
-        padding-block: 1.6em;
-    }
-
-    .prc-president blockquote::before,
-    .prc-president blockquote::after {
-        content: "";
-        position: absolute;
-    }
-
-    .prc-president blockquote::before {
-        left: 0;
-        top: .1em;
-    }
-
-    .prc-president blockquote::after {
-        right: 0;
-        bottom: .15em;
-    }
-
-    .prc-president figcaption {
-        margin-top: 12px;
-    }
+@media (max-width: 700px) {
+    .prc-president { padding: 40px 0 calc(21vw + 20px); }
+    .prc-president-inner { width: calc(100% - 48px); }
+    .prc-president .prc-president-label { font-size: .75rem; letter-spacing: .09em; }
+    .prc-president-subtitle span { display: block; }
+    .prc-president blockquote { padding-block: 28px; margin-top: 22px; text-align: left; }
+    .prc-president blockquote p { text-wrap: pretty; }
+    .prc-president blockquote .prc-president-closing { text-align: center; text-wrap: balance; }
+    .prc-president blockquote::before { right: auto; left: 0; }
+    .prc-president blockquote::after { left: auto; right: 0; }
+    .prc-president figcaption { margin-top: 12px; gap: .75em; }
+    .prc-president-label span span { display: block; margin-top: .3em; font-size: 1.18em; }
+    .prc-president figcaption::before, .prc-president figcaption::after { width: clamp(12px, 5vw, 32px); }
+    .prc-president .prc-landmark { width: 42%; }
 }
 
 /* 12. Contact form */
@@ -3320,59 +3285,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     max-width: 44em;
     font-size: var(--prc-type-lead);
     text-wrap: balance;
-}
-
-.prc-president-label {
-    margin: 0;
-    font-size: var(--prc-type-body);
-    font-weight: 700;
-    letter-spacing: var(--prc-card-tracking);
-    text-transform: uppercase;
-    color: var(--prc-bronze-ink);
-}
-
-.prc-president-title {
-    margin: 8px 0 0;
-    font-family: var(--prc-display);
-    font-size: var(--prc-type-title);
-    font-weight: 400;
-    line-height: var(--prc-title-leading);
-    letter-spacing: var(--prc-tracking);
-    text-transform: uppercase;
-    text-wrap: balance;
-}
-
-.prc-president-subtitle {
-    margin: 10px auto 28px;
-    font-size: var(--prc-type-lead);
-    text-wrap: balance;
-}
-
-.prc-president blockquote p + p {
-    margin-top: 1em;
-}
-
-.prc-president blockquote p:not(:first-child)::before,
-.prc-president blockquote p:not(:last-child)::after {
-    content: none;
-}
-
-.prc-president-closing {
-    font-weight: 700;
-}
-
-/* President message fix: quote marks belong to the quote only,
-   not the label/subtitle paragraphs above it. */
-.prc-president > p::before,
-.prc-president > p::after {
-    content: none;
-}
-
-.prc-president blockquote {
-    font-style: normal;
-    font-weight: 500;
-}
-
-.prc-president blockquote strong {
-    font-weight: 800;
 }
