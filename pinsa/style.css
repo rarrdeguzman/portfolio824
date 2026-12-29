@@ -430,7 +430,7 @@ body.admin-bar .navbar {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 65% center;
+    object-position: center center;
 }
 
 .prc-split a:focus-visible {
@@ -3777,5 +3777,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     .pinsa-intro-actions p a {
         font-size: .8125rem;
+    }
+}
+
+/* Mobile hero video alignment only */
+@media (max-width: 960px) {
+    .prc-split .split-film video {
+        object-position: center center;
     }
 }
