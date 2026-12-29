@@ -3313,3 +3313,50 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media (max-width: 768px) and (max-height: 620px) {
     #home.prc-split .split-copy { padding: 16px 5vw; }
 }
+
+/* Joe narrative revisions, Dec 29, 2026 */
+.pinsa-private-lead {
+    margin: 10px auto 0;
+    max-width: 44em;
+    font-size: var(--prc-type-lead);
+    text-wrap: balance;
+}
+
+.prc-president-label {
+    margin: 0;
+    font-size: var(--prc-type-body);
+    font-weight: 700;
+    letter-spacing: var(--prc-card-tracking);
+    text-transform: uppercase;
+    color: var(--prc-bronze-ink);
+}
+
+.prc-president-title {
+    margin: 8px 0 0;
+    font-family: var(--prc-display);
+    font-size: var(--prc-type-title);
+    font-weight: 400;
+    line-height: var(--prc-title-leading);
+    letter-spacing: var(--prc-tracking);
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.prc-president-subtitle {
+    margin: 10px auto 28px;
+    font-size: var(--prc-type-lead);
+    text-wrap: balance;
+}
+
+.prc-president blockquote p + p {
+    margin-top: 1em;
+}
+
+.prc-president blockquote p:not(:first-child)::before,
+.prc-president blockquote p:not(:last-child)::after {
+    content: none;
+}
+
+.prc-president-closing {
+    font-weight: 700;
+}
