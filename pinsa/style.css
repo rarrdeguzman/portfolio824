@@ -3360,3 +3360,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .prc-president-closing {
     font-weight: 700;
 }
+
+/* President message fix: quote marks belong to the quote only,
+   not the label/subtitle paragraphs above it. */
+.prc-president > p::before,
+.prc-president > p::after {
+    content: none;
+}
+
+.prc-president blockquote {
+    font-style: normal;
+    font-weight: 500;
+}
+
+.prc-president blockquote strong {
+    font-weight: 800;
+}

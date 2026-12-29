@@ -364,7 +364,7 @@
     function initPresident() {
         const figure = document.querySelector('.prc-president');
         if (!figure) return;
-        const copy = figure.querySelector('p');
+        const copy = figure.querySelector('blockquote p');
         const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
         async function init() {
