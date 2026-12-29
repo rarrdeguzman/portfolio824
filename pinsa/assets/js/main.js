@@ -182,6 +182,7 @@
         let visible = !('IntersectionObserver' in window);
         let userPaused = motion.matches;
         function syncLabel() {
+            control.dataset.playing = String(!video.paused);
             control.textContent = video.paused ? 'Play video' : 'Pause video';
         }
         control.hidden = false;

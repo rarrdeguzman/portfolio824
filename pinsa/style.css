@@ -3805,8 +3805,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     z-index: 100000;
 }
 
-.prc-skip:focus,
-.prc-split .prc-playback {
+.prc-skip:focus {
     background: #00453c;
     color: white;
     border: 2px solid white;
@@ -3817,11 +3816,59 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     cursor: pointer;
 }
 
+/* Fine gold playback control. Keep the text label available to screen readers. */
 .prc-split .prc-playback {
     position: absolute;
-    right: 14px;
-    top: 10px;
-    max-width: calc(100% - 128px);
+    inset: auto 16px 16px auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgb(255 242 210 / 45%);
+    border-radius: 50%;
+    background: rgb(25 18 10 / 74%);
+    color: #efbc59;
+    cursor: pointer;
+    font: 600 14px/1.2 var(--prc-font);
+}
+
+.prc-split .prc-playback[data-playing] {
+    font-size: 0;
+}
+
+.prc-playback[data-playing]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: currentColor;
+}
+
+.prc-playback[data-playing="false"]::before {
+    width: 14px;
+    height: 16px;
+    margin-left: 1px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.prc-playback[data-playing="true"]::before {
+    width: 3px;
+    height: 16px;
+    margin-left: -4px;
+    border-radius: 2px;
+    box-shadow: 8px 0 currentColor;
+}
+
+.prc-split .prc-playback:is(:hover, :focus-visible) {
+    background: rgb(25 18 10 / 91%);
+    border-color: currentColor;
+}
+
+@media (forced-colors: active) {
+    .prc-playback[data-playing]::before {
+        forced-color-adjust: none;
+        color: ButtonText;
+    }
 }
 
 html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
