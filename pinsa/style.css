@@ -528,7 +528,12 @@ body.admin-bar .navbar {
     }
 
     .prc-split .split-film video {
-        object-position: center 59%;
+        object-position: center 100%;
+        transition: object-position 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .prc-split .split-film video.is-pinsa-slice {
+        object-position: center 25%;
     }
 }
 
@@ -1854,7 +1859,9 @@ html:has(.pinsa-dough-modal[open]) {
 }
 
 @media (max-width: 700px) {
-    .prc-president-subtitle::after { margin-top: 20px; }
+    .prc-president-subtitle::after {
+        margin-top: 20px;
+    }
 
     .prc-president-continuation {
         display: block;
@@ -3668,12 +3675,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     font-size: var(--prc-type-lead);
     text-wrap: balance;
 }
+
 /* A single decorative arrow for each primary action. */
-:is(.split-primary,.pinsa-intro-button,.pinsa-proof-button,.pinsa-formats-button) > svg {
+:is(.split-primary, .pinsa-intro-button, .pinsa-proof-button, .pinsa-formats-button)>svg {
     display: none;
 }
-:is(.split-primary,.pinsa-intro-button,.pinsa-proof-button,.prc-food-button,
-    .pinsa-private-button,.pinsa-formats-button,.pinsa-contact-form button)::after {
+
+:is(.split-primary, .pinsa-intro-button, .pinsa-proof-button, .prc-food-button,
+    .pinsa-private-button, .pinsa-formats-button, .pinsa-contact-form button)::after {
     content: "";
     flex: 0 0 16px;
     height: 16px;
@@ -3685,6 +3694,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 /* Mobile CTAs: keep each button and secondary link together when they fit. */
 @media (max-width: 768px) {
+
     #home.prc-split .split-links,
     .pinsa-intro-actions {
         display: flex;
@@ -3694,8 +3704,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         gap: 4px clamp(12px, 3.5vw, 20px);
         text-align: left;
     }
-    .pinsa-intro-actions p { margin: 0; }
-    .pinsa-intro-actions p span { display: none; }
+
+    .pinsa-intro-actions p {
+        margin: 0;
+    }
+
+    .pinsa-intro-actions p span {
+        display: none;
+    }
+
     .pinsa-intro-actions p a,
     #home.prc-split .split-links a[href="#solutions"] {
         display: inline-flex;
@@ -3705,21 +3722,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         font-size: .875rem;
         line-height: 1.3;
     }
-    #proof .prc-panorama-list li:last-child { grid-column: 1 / -1; }
+
+    #proof .prc-panorama-list li:last-child {
+        grid-column: 1 / -1;
+    }
+
     #proof .prc-panorama-list li:last-child,
     .pinsa-contact-form button {
         justify-self: center;
         width: fit-content;
     }
-    .pinsa-contact-form button, .pinsa-intro-actions .pinsa-intro-button,
-        #home.prc-split .split-links .split-primary, #proof.prc-panorama .pinsa-proof-button,
-        .prc-food-button, .pinsa-private-button, .pinsa-formats-button {
+
+    .pinsa-contact-form button,
+    .pinsa-intro-actions .pinsa-intro-button,
+    #home.prc-split .split-links .split-primary,
+    #proof.prc-panorama .pinsa-proof-button,
+    .prc-food-button,
+    .pinsa-private-button,
+    .pinsa-formats-button {
         min-height: 48px;
         min-inline-size: min(100%, 11.75rem);
         gap: 10px;
         font-size: .9375rem;
         padding: 12px 20px;
     }
+
     #home.prc-split .split-links .split-primary,
     .pinsa-intro-actions .pinsa-intro-button {
         min-inline-size: 0;
@@ -3728,12 +3755,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         gap: 8px;
     }
 }
+
 @media (min-width: 640px) and (max-width: 768px) and (max-height: 520px) {
-    #home.prc-split .split-actions { display: contents; }
-    #home.prc-split .split-links { grid-column: 1 / -1; }
-    #home.prc-split .split-copy { row-gap: 4px; }
+    #home.prc-split .split-actions {
+        display: contents;
+    }
+
+    #home.prc-split .split-links {
+        grid-column: 1 / -1;
+    }
+
+    #home.prc-split .split-copy {
+        row-gap: 4px;
+    }
 }
+
 @media (max-width: 399px) {
-    .pinsa-intro-actions { column-gap: 10px; }
-    .pinsa-intro-actions p a { font-size: .8125rem; }
+    .pinsa-intro-actions {
+        column-gap: 10px;
+    }
+
+    .pinsa-intro-actions p a {
+        font-size: .8125rem;
+    }
 }

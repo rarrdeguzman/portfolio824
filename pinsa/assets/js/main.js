@@ -174,7 +174,7 @@
                 return;
             }
             // Keep the poster when the browser blocks autoplay.
-            video.play().catch(() => {});
+            video.play().catch(() => { });
         }
 
         motion.addEventListener('change', update);
@@ -428,9 +428,9 @@
                 motion.removeEventListener('change', finish);
                 window.removeEventListener('beforeprint', finish);
                 tween?.kill();
-                blocks.forEach(({p, original}) => p.replaceChildren(...original));
+                blocks.forEach(({ p, original }) => p.replaceChildren(...original));
             }
-            blocks.forEach(({p, masks}) => p.replaceChildren(...masks));
+            blocks.forEach(({ p, masks }) => p.replaceChildren(...masks));
             if (Math.abs(quote.clientHeight - height) > 1 ||
                 targets.some(line => line.scrollWidth > line.clientWidth + 1)) return finish();
             motion.addEventListener('change', finish);
@@ -449,4 +449,23 @@
     } else {
         initTheme();
     }
+})();
+
+(() => {
+    const video = document.querySelector('.prc-split .split-film video');
+
+    if (!video) return;
+
+    function updateVideoPosition() {
+        video.classList.toggle(
+            'is-pinsa-slice',
+            video.currentTime >= 114.5
+        );
+    }
+
+    video.addEventListener('timeupdate', updateVideoPosition);
+    video.addEventListener('seeked', updateVideoPosition);
+    video.addEventListener('loadedmetadata', updateVideoPosition);
+
+    updateVideoPosition();
 })();
