@@ -3979,4 +3979,23 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
         .pinsa-contact-form button)::after {
         width: 16px;
     }
+
+    #content :is(.split-primary,
+        .pinsa-intro-button,
+        .pinsa-proof-button,
+        .prc-food-button,
+        .pinsa-private-button,
+        .pinsa-formats-button,
+        .pinsa-contact-form button):not([hidden]) {
+        display: inline-grid;
+        grid-template-columns: minmax(0, max-content) 16px;
+        width: max-content;
+        max-width: 100%;
+        flex: none;
+        text-wrap: wrap;
+    }
+
+    #content .pinsa-private-button:not([hidden]) {
+        display: grid;
+    }
 }
