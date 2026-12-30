@@ -3995,7 +3995,8 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
         text-wrap: wrap;
     }
 
-    #content .pinsa-private-button:not([hidden]) {
+    #content #private-label .pinsa-private-button:not([hidden]) {
         display: grid;
+        margin-inline: auto;
     }
 }
