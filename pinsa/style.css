@@ -1892,7 +1892,7 @@ html:has(.pinsa-dough-modal[open]) {
     .prc-president blockquote {
         padding-block: 28px;
         margin-top: 22px;
-        text-align: left;
+        text-align: center;
     }
 
     .prc-president blockquote p {
