@@ -3839,6 +3839,33 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     bottom: 0;
     height: 0;
     z-index: 8;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.prc-contact-dock.is-visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .prc-contact-dock {
+        transition: opacity 180ms ease-in, visibility 0s 180ms;
+    }
+
+    .prc-contact-dock.is-visible {
+        transition: opacity 320ms ease-out, visibility 0s;
+    }
+
+    .prc-contact-dock button {
+        transform: translateY(10px);
+        transition: transform 180ms ease-in;
+    }
+
+    .prc-contact-dock.is-visible button {
+        transform: translateY(0);
+        transition: transform 360ms cubic-bezier(.22, 1, .36, 1);
+    }
 }
 
 .prc-contact-dock button {

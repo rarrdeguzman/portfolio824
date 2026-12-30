@@ -14,14 +14,14 @@
         const title = form.getAttribute('aria-labelledby');
         const solutions = document.getElementById('pinsa-services-title');
         const nav = document.querySelector('.navbar');
+        dock.hidden = false;
         function updateDock() {
             const reached = !solutions || solutions.getBoundingClientRect().top < window.innerHeight;
-            dock.hidden = !reached;
-            if (reached) {
-                // The button scrolls away above the form. Hide it before it meets the sticky bar.
-                const covered = trigger.getBoundingClientRect().top < (nav?.getBoundingClientRect().bottom ?? 0);
-                dock.style.visibility = covered ? 'hidden' : '';
-            }
+            // Measure the resting position so the animation cannot retrigger itself.
+            const top = dock.getBoundingClientRect().top + trigger.offsetTop;
+            const visible = reached && top >= (nav?.getBoundingClientRect().bottom ?? 0);
+            dock.classList.toggle('is-visible', visible);
+            dock.inert = !visible;
         }
         window.addEventListener('scroll', updateDock, { passive: true });
         window.addEventListener('resize', updateDock);
