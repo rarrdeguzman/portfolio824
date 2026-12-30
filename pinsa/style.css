@@ -151,12 +151,6 @@ Version: 1.2.6
     --prc-button-hover: var(--prc-botanical-hover);
     --prc-button-text: var(--prc-paper);
     --prc-focus: var(--prc-bronze-ink);
-    --prc-green: var(--prc-botanical);
-    --prc-tint: var(--prc-linen);
-    --prc-mist: var(--prc-paper);
-    --prc-lime: var(--prc-wheat);
-    --prc-video-control: rgb(32 33 31 / 82%);
-    --prc-video-border: rgb(252 251 249 / 72%);
 
     /* Shared measurements */
     --prc-action-padding: .8125rem 1.5rem;
@@ -405,12 +399,6 @@ body.admin-bar .navbar {
     text-decoration-thickness: 2px
 }
 
-.pinsa-intro-button svg,
-.prc-split .split-arrow {
-    width: 1.2em;
-    height: 1.2em
-}
-
 .prc-split .split-film {
     position: relative;
     margin: 0;
@@ -469,7 +457,6 @@ body.admin-bar .navbar {
         gap: 7px
     }
 
-
 }
 
 @media(max-width:385px) {
@@ -480,10 +467,6 @@ body.admin-bar .navbar {
 
     .prc-split .split-links {
         gap: 10px
-    }
-
-    .prc-split .split-arrow {
-        display: none
     }
 
     .prc-split .split-links a {
@@ -536,7 +519,6 @@ body.admin-bar .navbar {
         object-position: center 25%;
     }
 }
-
 
 /* Reserve label space while the browser decodes the embedded faces.
    Longer labels can still expand. */
@@ -614,8 +596,7 @@ body.admin-bar .navbar {
 .pinsa-intro h2,
 .pinsa-services h2,
 .pinsa-formats-heading h2,
-.prc-food-heading h2,
-.pinsa-proof-content h2 {
+.prc-food-heading h2 {
     color: var(--prc-heading);
     margin: 0;
     font-family: var(--prc-display);
@@ -630,37 +611,28 @@ body.admin-bar .navbar {
 .pinsa-intro p,
 .pinsa-services p,
 .pinsa-formats-heading p,
-.prc-food-heading p,
-.pinsa-proof-content ul {
+.prc-food-heading p {
     margin: 0;
     color: var(--prc-copy);
     line-height: var(--prc-leading);
 }
 
-.pinsa-features,
-.pinsa-service-list {
+.pinsa-features {
     display: flex;
     gap: var(--prc-gap);
-    margin: clamp(32px, 3.5vw, 56px) auto 0;
+    margin: clamp(48px, 5.5vw, 80px) auto 0;
     padding: 0;
     list-style: none;
-    max-width: var(--prc-content-width);
+    max-width: 960px;
     text-align: center;
 }
 
-.pinsa-features {
-    max-width: 960px;
-    margin-top: clamp(48px, 5.5vw, 80px);
-}
-
-.pinsa-features li,
-.pinsa-service-list li {
+.pinsa-features li {
     flex: 1 1 0;
     min-width: 0;
 }
 
-.pinsa-features h3,
-.pinsa-service-list h3 {
+.pinsa-features h3 {
     color: var(--prc-sage);
     margin: 16px 0 6px;
     font-size: var(--prc-type-card);
@@ -669,8 +641,7 @@ body.admin-bar .navbar {
     letter-spacing: var(--prc-card-tracking);
 }
 
-.pinsa-features p,
-.pinsa-service-list p {
+.pinsa-features p {
     max-width: 14em;
     margin-inline: auto;
     text-wrap: balance;
@@ -679,29 +650,9 @@ body.admin-bar .navbar {
 
 /* Inset panels share a radius. Full-width banners keep straight edges. */
 #solutions.pinsa-services .prc-menu img,
-.pinsa-service-image,
-.pinsa-proof-image,
 .prc-food-image,
 .pinsa-contact-form {
     border-radius: var(--prc-panel-radius);
-}
-
-.pinsa-service-image,
-.pinsa-proof-image {
-    background: var(--prc-placeholder);
-    overflow: hidden;
-}
-
-.pinsa-service-image img,
-.pinsa-proof-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.pinsa-service-list {
-    width: 100%;
 }
 
 /* 05. Overview */
@@ -875,7 +826,7 @@ html:has(.pinsa-dough-modal[open]) {
 .pinsa-dough-modal {
     --dough-inset: clamp(20px, 4vw, 44px);
     box-sizing: border-box;
-    width: min(56rem, 92vw);
+    width: min(92vw, max(56rem, 85vw));
     max-width: none;
     max-height: none;
     margin: auto;
@@ -1087,7 +1038,6 @@ html:has(.pinsa-dough-modal[open]) {
     text-align: center;
 }
 
-.pinsa-services .pinsa-services-lead,
 .pinsa-formats-heading p,
 .prc-food-heading p {
     margin-top: 10px;
@@ -1096,50 +1046,12 @@ html:has(.pinsa-dough-modal[open]) {
     text-wrap: balance;
 }
 
-.pinsa-service-image {
-    margin-inline: auto;
-    aspect-ratio: 4 / 5;
-}
-
-/* 07. Benefits */
-.pinsa-proof-inner {
-    width: 100%;
-    max-width: var(--prc-content-width);
-    margin-inline: auto;
-    display: flex;
-    align-items: center;
-    gap: clamp(28px, 5vw, 80px);
-}
-
-.pinsa-proof-image {
-    flex: 0 0 48%;
-    aspect-ratio: 5 / 6;
-}
-
-.pinsa-proof-content {
-    flex: 1;
-    min-width: 0;
-    text-align: left;
-}
-
-.pinsa-proof-content ul {
-    margin-top: clamp(16px, 1.6vw, 24px);
-    padding-left: 1.1em;
-    list-style: disc outside;
-    font-size: var(--prc-type-body);
-}
-
-.pinsa-proof-content li+li {
-    margin-top: 4px;
-}
-
 /* Common button dimensions and states. The light CTA sits on a dark banner. */
 #proof.prc-panorama .pinsa-proof-button,
 .pinsa-formats-button,
 .pinsa-intro-button,
 #home.prc-split .split-links .split-primary,
 .pinsa-proof-button,
-.pinsa-build-button,
 .prc-food-button,
 .pinsa-private-button,
 .pinsa-contact-form button {
@@ -1168,110 +1080,6 @@ html:has(.pinsa-dough-modal[open]) {
 
 .pinsa-proof-button:hover {
     background: var(--prc-button-hover);
-}
-
-/* 08. Build a pinsa */
-.pinsa-build {
-    padding: clamp(32px, 3.5vw, 52px) max(24px, 5%);
-    --prc-heading: var(--prc-paper);
-    --prc-copy: var(--prc-paper);
-    --prc-ink: var(--prc-paper);
-    --build-overlay: linear-gradient(90deg, rgba(0, 69, 60, .16), rgba(0, 69, 60, .60) 34% 66%, rgba(0, 69, 60, .16));
-    background-color: var(--prc-botanical);
-    --build-photo: url("./assets/images/pinsa-basil-closeup.jpg");
-    background-image: var(--build-overlay), var(--build-photo);
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    color: var(--prc-ink);
-    text-align: center;
-}
-
-@media (max-width: 800px) {
-    .pinsa-build {
-        --build-overlay: linear-gradient(90deg, rgba(0, 69, 60, .55), rgba(0, 69, 60, .55));
-    }
-}
-
-/* Move only the photo. Keep the overlay and content aligned. */
-@keyframes prc-basil-scroll {
-    from {
-        transform: translateY(calc(-1 * var(--basil-shift)));
-    }
-
-    to {
-        transform: translateY(var(--basil-shift));
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) and (view-timeline-name: --prc-build) {
-        .pinsa-build {
-            --basil-shift: clamp(36px, 7vw, 100px);
-            position: relative;
-            isolation: isolate;
-            overflow: clip;
-            view-timeline-name: --prc-build;
-            background-image: none;
-        }
-
-        .pinsa-build::before,
-        .pinsa-build::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .pinsa-build::before {
-            z-index: -2;
-            inset-block: calc(-1 * var(--basil-shift) - 1px);
-            background: var(--build-photo) center / cover no-repeat;
-            animation: prc-basil-scroll linear both;
-            animation-duration: auto;
-            animation-timeline: --prc-build;
-        }
-
-        .pinsa-build::after {
-            z-index: -1;
-            background: var(--build-overlay);
-        }
-    }
-}
-
-.pinsa-build h2 {
-    margin: 0;
-    color: var(--prc-heading);
-    font-family: var(--prc-display);
-    font-size: var(--prc-type-title);
-    font-weight: 400;
-    text-transform: uppercase;
-    line-height: var(--prc-title-leading);
-    letter-spacing: var(--prc-tracking);
-}
-
-.pinsa-build p {
-    margin: clamp(6px, .5vw, 8px) auto 0;
-    color: var(--prc-copy);
-    font-size: var(--prc-type-lead);
-    font-weight: 400;
-    line-height: var(--prc-leading);
-    text-wrap: balance;
-}
-
-.pinsa-build-button {
-    box-shadow: 0 2px 4px rgba(32, 33, 31, .24), 0 6px 16px rgba(32, 33, 31, .32);
-    margin-top: clamp(14px, 1.3vw, 18px);
-}
-
-.pinsa-build-button:hover {
-    box-shadow: 0 2px 5px rgba(32, 33, 31, .28), 0 8px 20px rgba(32, 33, 31, .38);
-    background: var(--prc-button-hover);
-}
-
-.pinsa-build-button:focus-visible {
-    outline: 3px solid var(--prc-paper);
-    outline-offset: 4px;
 }
 
 /* 09. Foodservice */
@@ -1846,7 +1654,6 @@ html:has(.pinsa-dough-modal[open]) {
     --fade: to left;
 }
 
-
 .prc-president .prc-landmark {
     z-index: -1;
     width: min(22%, 520px);
@@ -2364,48 +2171,14 @@ html:has(.pinsa-dough-modal[open]) {
         padding-inline: max(24px, (100% - var(--prc-mobile-width)) / 2);
     }
 
-    .pinsa-features,
-    .pinsa-service-list,
-    .pinsa-proof-inner {
+    .pinsa-features {
         flex-direction: column;
         gap: 36px;
     }
 
-    .pinsa-features li,
-    .pinsa-service-list li,
-    .pinsa-proof-image,
-    .pinsa-proof-content {
+    .pinsa-features li {
         flex: none;
         width: 100%;
-    }
-
-    /* Product features on smaller screens */
-    .pinsa-proof-inner {
-        gap: 24px;
-    }
-
-    .pinsa-proof-image {
-        aspect-ratio: 3 / 2;
-    }
-
-    .pinsa-proof-content {
-        text-align: center;
-    }
-
-    .pinsa-proof-content ul {
-        box-sizing: border-box;
-        width: fit-content;
-        max-width: 100%;
-        margin: 20px auto 0;
-        text-align: left;
-    }
-
-    .pinsa-proof-content li {
-        text-wrap: balance;
-    }
-
-    .pinsa-proof-content li+li {
-        margin-top: 10px;
     }
 
     .pinsa-proof-button {
@@ -2530,7 +2303,7 @@ html:has(.pinsa-dough-modal[open]) {
    Include template IDs to override the embedded banner styles. */
 :is(.pinsa-intro h2, .pinsa-services h2, .prc-food-heading h2,
     .pinsa-formats-heading h2, .pinsa-private h2, .pinsa-contact-copy h2,
-    #proof.prc-panorama #pinsa-proof-title, #build.prc-stack #pinsa-build-title)::after {
+    #proof.prc-panorama #pinsa-proof-title)::after {
     content: "";
     display: block;
     position: static;
@@ -2545,21 +2318,13 @@ html:has(.pinsa-dough-modal[open]) {
     --prc-rule-side: auto;
 }
 
-@media (max-width: 720px) {
-    #build.prc-stack #pinsa-build-title {
-        --prc-rule-side: auto;
-    }
-}
-
 /* Keep the same space on either side of the rule. */
 .pinsa-intro .pinsa-intro-lead,
 #solutions.pinsa-services .prc-menu h2+p,
-.pinsa-services .pinsa-services-lead,
 .prc-food-heading h2+p,
 .pinsa-formats-heading h2+p,
 .pinsa-private .pinsa-stalk,
-.pinsa-contact-copy h2+p,
-#build.prc-stack .prc-stack-inner h2+p {
+.pinsa-contact-copy h2+p {
     margin-top: var(--prc-divider-space);
 }
 
@@ -2627,15 +2392,13 @@ html:has(.pinsa-dough-modal[open]) {
     line-height: var(--prc-title-leading);
 }
 
-#proof.prc-panorama #pinsa-proof-title,
-#build.prc-stack #pinsa-build-title {
+#proof.prc-panorama #pinsa-proof-title {
     font-size: var(--prc-type-banner);
     line-height: var(--prc-title-leading);
     letter-spacing: var(--prc-tracking);
 }
 
-#proof.prc-panorama .prc-panorama-list,
-#build.prc-stack .prc-stack-inner p {
+#proof.prc-panorama .prc-panorama-list {
     font-size: var(--prc-type-lead);
     line-height: var(--prc-leading);
 }
@@ -2656,29 +2419,8 @@ html:has(.pinsa-dough-modal[open]) {
     background-color: var(--prc-ink);
 }
 
-section#build.prc-stack {
-    color: var(--prc-linen);
-    background: radial-gradient(ellipse at 28% 60%, rgb(252 251 249 / 7%), transparent 54%),
-        var(--prc-botanical);
-}
-
-#build.prc-stack .prc-guide {
-    background-image: radial-gradient(circle, var(--prc-wheat) 1px, transparent 1.5px);
-}
-
 #proof.prc-panorama .pinsa-proof-button:hover {
     background: var(--prc-button-hover);
-}
-
-#build.prc-stack .prc-stack-link,
-.pinsa-build .pinsa-build-button {
-    color: var(--prc-botanical);
-    background: var(--prc-linen);
-}
-
-#build.prc-stack .prc-stack-link:hover,
-.pinsa-build .pinsa-build-button:hover {
-    background: var(--prc-wheat);
 }
 
 #proof.prc-panorama .pinsa-proof-button:focus-visible,
@@ -2687,16 +2429,11 @@ section#build.prc-stack {
     outline-offset: 4px;
 }
 
-#build.prc-stack .prc-stack-link:focus-visible {
-    outline-color: var(--prc-wheat);
-}
-
 @media (prefers-reduced-motion: no-preference) {
 
     .pinsa-intro-button,
     .split-links .split-primary,
     .pinsa-formats-button,
-    .pinsa-build-button,
     .prc-food-button,
     .pinsa-private-button,
     .pinsa-contact-form button {
@@ -2704,9 +2441,7 @@ section#build.prc-stack {
     }
 }
 
-
-/* Match the photo panel to the ingredient banner in the side-by-side layout.
-   Keep the mobile photo compact when the ingredients stack above the copy. */
+/* Product features photo height */
 #proof.prc-panorama .prc-panorama-banner {
     min-height: 265px;
     padding-block: clamp(24px, 2.8vw, 48px);
@@ -2715,28 +2450,11 @@ section#build.prc-stack {
 @media (min-width: 721px) {
     :root {
         --prc-banner-height: clamp(300px, 23.4vw, 346px);
-        --prc-build-pad: clamp(18px, 1.5vw, 26px);
     }
 
-    #proof.prc-panorama .prc-panorama-banner,
-    section#build.prc-stack {
+    #proof.prc-panorama .prc-panorama-banner {
         box-sizing: border-box;
         min-height: var(--prc-banner-height);
-    }
-
-    section#build.prc-stack {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: center;
-        padding-block: var(--prc-build-pad);
-    }
-
-    #build.prc-stack .prc-stack-inner {
-        width: 100%;
-    }
-
-    #build.prc-stack .prc-stack-art {
-        width: min(100%, (var(--prc-banner-height) - 2 * var(--prc-build-pad)) * 1.26);
     }
 }
 
@@ -2801,8 +2519,6 @@ section#build.prc-stack {
     width: clamp(44px, 4vw, 64px);
     height: auto;
 }
-
-
 
 /* 18. Solutions menu and hover previews */
 #solutions .prc-menu {
@@ -3039,11 +2755,6 @@ section#build.prc-stack {
     outline-offset: 4px;
 }
 
-#proof .pinsa-proof-button svg {
-    width: 20px;
-    flex: none;
-}
-
 @media (min-width: 561px) {
     #proof .prc-panorama-list li:not(:last-child) {
         max-width: 26ch;
@@ -3102,193 +2813,6 @@ section#build.prc-stack {
 /* 20. Shared ingredient artwork */
 .prc-stack-art {
     --ingredients: url("./assets/images/prc-ingredients.webp");
-}
-
-/* 21. Optional standalone banner (not loaded by index.php).
-   Uses the product formats keyframes defined in section 11. */
-#build.prc-stack {
-    background: radial-gradient(ellipse at 28% 60%, #07564a, transparent 54%), #003e35;
-    color: #fff6e5;
-    padding: clamp(28px, 3vw, 54px) 6%;
-    text-align: left;
-    font-family: var(--prc-font, sans-serif);
-}
-
-#build:where(.prc-stack) .prc-stack-inner {
-    max-width: 1160px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 46% 48%;
-    align-items: center;
-    justify-content: space-between;
-}
-
-#build:where(.prc-stack) .prc-stack-art {
-    position: relative;
-    width: min(100%, 490px);
-    aspect-ratio: 1.26;
-    justify-self: center;
-}
-
-#build:where(.prc-stack) .prc-stack-art::after {
-    content: "";
-    position: absolute;
-    inset: 93% 6% -4%;
-    background: radial-gradient(ellipse, #001813ad, transparent 70%);
-}
-
-#build:where(.prc-stack) .prc-layer {
-    position: absolute;
-    left: 50%;
-    aspect-ratio: 1;
-    transform: translateX(-50%);
-    background: var(--ingredients) center/contain no-repeat;
-    pointer-events: none;
-}
-
-#build:where(.prc-stack) .prc-crust {
-    width: 96%;
-    bottom: -2%;
-    clip-path: inset(71% 0 0);
-    z-index: 1;
-}
-
-#build:where(.prc-stack) .prc-cheese {
-    width: 69%;
-    bottom: 8%;
-    clip-path: inset(51% 0 29%);
-    z-index: 2;
-    --drop: 22%;
-}
-
-#build:where(.prc-stack) .prc-tomato {
-    width: 69%;
-    bottom: 6%;
-    clip-path: inset(28.5% 0 49%);
-    z-index: 3;
-    --drop: 40%;
-}
-
-#build:where(.prc-stack) .prc-basil {
-    width: 62%;
-    top: 0;
-    clip-path: inset(0 0 71.5%);
-    z-index: 4;
-    --drop: 68%;
-}
-
-#build:where(.prc-stack) .prc-guide {
-    position: absolute;
-    left: 4%;
-    width: 10%;
-    height: 3px;
-    background: radial-gradient(circle, #e5ac48 1px, transparent 1.5px) center/8px 3px;
-}
-
-#build:where(.prc-stack) .prc-guide::after {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: inherit;
-    transform: translateX(820%);
-}
-
-#build:where(.prc-stack) #pinsa-build-title {
-    margin: 0;
-    color: inherit;
-    font: 400 clamp(2.6rem, 5.3vw, 4.65rem)/1.08 var(--prc-display, sans-serif);
-    text-transform: uppercase;
-    letter-spacing: .055em;
-}
-
-#build:where(.prc-stack) .prc-stack-inner p {
-    margin: 14px 0 0;
-    color: inherit;
-    max-width: 36ch;
-    text-wrap: balance;
-    font-size: clamp(1.125rem, 1.6vw, 1.45rem);
-    line-height: 1.32;
-}
-
-#build:where(.prc-stack) .prc-stack-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-    text-decoration: none;
-    font-size: 1.0625rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: #003e35;
-    background: #fff3df;
-    border-radius: 100px;
-    padding: 15px 28px;
-    margin-top: clamp(22px, 2.4vw, 36px);
-}
-
-#build:where(.prc-stack) .prc-stack-link:hover {
-    background: #f2c571;
-}
-
-#build:where(.prc-stack) .prc-stack-link:focus-visible {
-    outline: 3px solid #f2c571;
-    outline-offset: 5px;
-}
-
-@media (min-width: 851px) {
-    #build.prc-stack {
-        padding-block: clamp(23px, 2.3vw, 42px);
-    }
-
-    #build:where(.prc-stack) .prc-stack-art {
-        width: min(93%, 455px);
-    }
-}
-
-@media (max-width: 720px) {
-    #build:where(.prc-stack) .prc-stack-inner {
-        grid-template-columns: 1fr;
-        gap: 26px;
-        text-align: center;
-    }
-
-    #build:where(.prc-stack) .prc-stack-art {
-        width: min(95%, 345px);
-    }
-
-    #build:where(.prc-stack) .prc-stack-inner p {
-        margin-inline: auto;
-    }
-
-    #build.prc-stack {
-        padding-block: 30px 40px;
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    #build:where(.prc-stack) .prc-assemble .prc-layer:not(.prc-crust) {
-        animation: prc-stack-drop 1.75s ease-in-out both;
-    }
-
-    #build:where(.prc-stack) .prc-assemble .prc-tomato {
-        animation-delay: .08s;
-    }
-
-    #build:where(.prc-stack) .prc-assemble .prc-basil {
-        animation-delay: .16s;
-    }
-}
-
-.prc-stack .prc-guide-basil {
-    top: 13%;
-}
-
-.prc-stack .prc-guide-tomato {
-    top: 40%;
-}
-
-.prc-stack .prc-guide-cheese {
-    top: 62%;
 }
 
 /* Phone layout: shared edges for business content and actions. */
@@ -3486,7 +3010,6 @@ This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
 
-
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
@@ -3589,10 +3112,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #home.prc-split .split-links .split-primary {
         padding-inline: 12px;
     }
-
-    #home.prc-split .split-links .split-arrow {
-        display: none;
-    }
 }
 
 /* Keep stacked copy below the full-size seal at the scroll threshold. */
@@ -3677,9 +3196,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 /* A single decorative arrow for each primary action. */
-:is(.split-primary, .pinsa-intro-button, .pinsa-proof-button, .pinsa-formats-button)>svg {
-    display: none;
-}
 
 :is(.split-primary, .pinsa-intro-button, .pinsa-proof-button, .prc-food-button,
     .pinsa-private-button, .pinsa-formats-button, .pinsa-contact-form button)::after {
