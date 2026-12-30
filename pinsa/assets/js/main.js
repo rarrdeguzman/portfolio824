@@ -8,6 +8,7 @@
         initDoughDialog();
         initDoughReveal();
         initPrivateLabel();
+        initProductSpecs();
         initIngredients();
         initPresident();
     }
@@ -355,6 +356,98 @@
             window.addEventListener('beforeprint', finish);
         }, { rootMargin: '0px 0px 60px 0px' });
         observer.observe(block);
+    }
+
+    function initProductSpecs() {
+        const section = document.querySelector('#product-specs');
+        if (!section) return;
+
+        const controls = section.querySelector('.spec-controls');
+        const panels = section.querySelectorAll('article');
+        const status = section.querySelector('[role="status"]');
+        function selectCrust() {
+            const [shape, size] = controls.querySelectorAll(':checked');
+            panels.forEach(panel => {
+                panel.hidden = panel.dataset.shape !== shape.value || panel.dataset.size !== size.value;
+                if (!panel.hidden) {
+                    status.textContent = panel.querySelector('h4').textContent + ', ' +
+                        Array.from(panel.querySelectorAll('.spec-cards dd'), item => item.textContent).join(', ');
+                }
+            });
+        }
+
+        controls.hidden = false;
+        selectCrust();
+        controls.addEventListener('change', selectCrust);
+        window.addEventListener('pageshow', selectCrust);
+
+        // Keep the heading shared while the ingredients slide over the specs.
+        if (!window.ResizeObserver) return;
+        const formats = section.closest('.pinsa-formats');
+        const heading = formats.querySelector('.pinsa-formats-heading');
+        const inner = section.querySelector('.spec-inner');
+        const examples = formats.querySelector('.pinsa-formats-examples');
+        const desktop = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference) and (pointer: fine)');
+        let lastWheel = 0;
+        let stoppedAt = 0;
+        let stoppedDirection = 0;
+
+        // Only shorten a wheel gesture that would cross a panel boundary.
+        // Let a new gesture or a change of direction leave immediately.
+        function stopAtPanel(event) {
+            if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.shiftKey ||
+                Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+                event.target.closest('dialog, textarea, select, [role="dialog"]')) return;
+
+            const direction = Math.sign(event.deltaY);
+            const elapsed = event.timeStamp - lastWheel;
+            lastWheel = event.timeStamp;
+            if (direction === stoppedDirection && elapsed < 110 && event.timeStamp - stoppedAt < 450) {
+                event.preventDefault();
+                return;
+            }
+            stoppedDirection = 0;
+
+            const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+            const distance = Math.abs(event.deltaY * unit);
+            const top = parseFloat(getComputedStyle(heading).top);
+            const first = formats.getBoundingClientRect().top - top;
+            const second = examples.getBoundingClientRect().top - top - heading.offsetHeight;
+            const stops = direction > 0 ? [first, second] : [second, first];
+            const offset = stops.find(value => value * direction > 1 && Math.abs(value) <= distance);
+            if (offset === undefined) return;
+
+            event.preventDefault();
+            window.scrollBy({ top: offset, behavior: 'instant' });
+            stoppedDirection = direction;
+            stoppedAt = event.timeStamp;
+        }
+
+        function checkFit() {
+            const top = parseFloat(getComputedStyle(heading).top);
+            formats.style.setProperty('--heading-height', heading.offsetHeight + 'px');
+            const fits = heading.offsetHeight + inner.offsetHeight + top <= window.innerHeight;
+            formats.classList.toggle('can-pin', fits);
+            if (fits && desktop.matches) {
+                window.addEventListener('wheel', stopAtPanel, { passive: false });
+            } else {
+                window.removeEventListener('wheel', stopAtPanel);
+                stoppedDirection = 0;
+            }
+        }
+        desktop.addEventListener('change', checkFit);
+        const observer = new ResizeObserver(checkFit);
+        observer.observe(inner);
+        observer.observe(heading);
+        window.addEventListener('resize', checkFit);
+        checkFit();
+
+        // Restore the controls if focus moves back from Start Building.
+        controls.addEventListener('focusin', () => {
+            if (section.nextElementSibling.getBoundingClientRect().top < controls.getBoundingClientRect().bottom) {
+                formats.scrollIntoView({ behavior: 'instant' });
+            }
+        });
     }
 
     function initIngredients() {

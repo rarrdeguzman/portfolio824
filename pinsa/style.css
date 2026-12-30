@@ -3516,3 +3516,305 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
         margin-inline: auto;
     }
 }
+
+/* One shared heading for the specifications and ingredient illustration. */
+#product-formats {
+    --spec-top: calc(var(--prc-nav-height) + var(--prc-toolbar-height));
+    isolation: isolate;
+    padding-block: 0;
+}
+
+#product-formats .pinsa-formats-heading {
+    top: var(--spec-top);
+    max-width: none;
+    padding-block: 52px 28px;
+    margin-bottom: 0;
+    background: var(--prc-linen);
+}
+
+.prc-specs {
+    color: var(--prc-copy);
+    font: 1.0625rem/1.4 var(--prc-font);
+}
+
+.pinsa-formats-examples {
+    padding-block: var(--prc-gap) var(--prc-space);
+    position: relative;
+    z-index: 1;
+    background: var(--prc-linen);
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .can-pin .pinsa-formats-heading {
+        position: sticky;
+        z-index: 2;
+    }
+
+    .can-pin .prc-specs {
+        position: sticky;
+        top: calc(var(--spec-top) + var(--heading-height));
+        min-height: calc(100vh - var(--spec-top) - var(--heading-height));
+    }
+
+    .can-pin .pinsa-formats-examples {
+        margin-top: 35vh;
+        scroll-margin-top: var(--heading-height);
+        min-height: calc(100vh - var(--spec-top) - var(--heading-height));
+    }
+}
+
+/* Large touch displays use native snap stops. Wheel input is handled separately
+   so individual mouse notches can leave either panel without snapping back. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+    html:has(#product-formats.can-pin) {
+        scroll-snap-type: y proximity;
+    }
+
+    #product-formats.can-pin {
+        position: relative;
+    }
+
+    #product-formats.can-pin::before,
+    .can-pin .pinsa-formats-examples {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    /* The sticky heading moves, so anchor the first stop to the section itself. */
+    #product-formats.can-pin::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        pointer-events: none;
+    }
+}
+
+.spec-inner {
+    width: min(100%, var(--prc-content-width));
+    margin-inline: auto;
+    padding: clamp(16px, 2vw, 30px);
+    border-radius: var(--prc-panel-radius);
+    background: var(--prc-paper);
+}
+
+.spec-controls:not([hidden]),
+.spec-controls fieldset {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.spec-controls:not([hidden]) {
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--prc-rule);
+}
+
+.spec-controls fieldset {
+    padding: 0;
+    border: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.spec-controls fieldset:first-child {
+    background: var(--prc-linen);
+    padding: 5px;
+    border-radius: var(--prc-panel-radius);
+    gap: 4px;
+}
+
+.spec-controls span {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--prc-botanical);
+    /* Balance the Yantramanav baseline inside the 44px controls. */
+    padding: 9.5px 22px 6.5px;
+    min-height: 44px;
+    border: 1px solid var(--prc-border);
+    border-radius: 99px;
+}
+
+.spec-controls fieldset:first-child span {
+    border-color: transparent;
+    border-radius: 10px;
+}
+
+.spec-controls label:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.spec-controls input:checked + span {
+    background: var(--prc-botanical);
+    border-color: var(--prc-botanical);
+    color: var(--prc-paper);
+}
+
+.spec-controls input:focus-visible + span {
+    outline: 3px solid var(--prc-focus);
+    outline-offset: 2px;
+}
+
+.prc-specs article:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--prc-gap);
+    padding-top: var(--prc-gap);
+}
+
+.prc-specs figure {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    padding: 24px 4%;
+    gap: 10px;
+    text-align: center;
+}
+
+.prc-specs figure span {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 95%;
+    color: var(--prc-bronze-ink);
+    font-weight: 700;
+}
+
+.prc-specs figure span::before,
+.prc-specs figure span::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed var(--prc-wheat);
+}
+
+.prc-specs img {
+    aspect-ratio: 880 / 528;
+    object-fit: contain;
+    width: min(80%, 360px);
+    height: auto;
+}
+
+.prc-specs [data-size="Piccolo"] img { width: min(62%, 280px); }
+.prc-specs [data-size="Classica"] img { width: min(72%, 320px); }
+
+.prc-specs h4 {
+    font: 400 clamp(2.4rem, 3vw, 3rem)/1.15 var(--prc-display);
+    color: var(--prc-botanical);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: .055em;
+}
+
+.prc-specs figcaption,
+.prc-specs h4 span,
+.spec-shipping dt {
+    display: block;
+    font: 700 .875rem/1.4 var(--prc-font);
+    color: var(--prc-bronze-ink);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.prc-specs h4 span { margin-bottom: 8px; }
+
+.spec-cards,
+.spec-shipping {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.spec-cards { margin-top: 20px; }
+
+.spec-cards > div {
+    border: 1px solid var(--prc-rule);
+    border-radius: var(--prc-panel-radius);
+    padding: 16px 20px;
+}
+
+.spec-cards dt {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.prc-specs svg { color: var(--prc-bronze-ink); flex: none; }
+
+.spec-cards dd {
+    font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+    margin-top: 4px;
+}
+
+.prc-specs dd {
+    color: var(--prc-botanical);
+    font-weight: 700;
+}
+
+.spec-shipping {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 22px 3%;
+}
+
+.spec-shipping > div {
+    position: relative;
+    padding-left: 52px;
+}
+
+.spec-shipping svg {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+}
+
+/* Scale within the Grande frame so a shared height cap cannot flatten the size steps. */
+@media (max-width: 540px), (min-width: 901px) and (max-height: 960px) {
+    .prc-specs [data-size] img { width: min(80%, 360px); }
+    .prc-specs [data-size="Piccolo"] img { transform: scale(.75); }
+    .prc-specs [data-size="Classica"] img { transform: scale(.875); }
+}
+
+@media (min-width: 901px) and (max-height: 960px) {
+    #product-formats .pinsa-formats-heading { padding-bottom: 18px; }
+    .spec-cards { margin-top: 12px; gap: 10px; }
+    .spec-inner { padding: 20px; }
+    .spec-controls:not([hidden]) { padding-bottom: 14px; }
+    .prc-specs article:not([hidden]) { padding-top: 20px; row-gap: 20px; }
+    .spec-shipping { padding-block: 14px; }
+    .spec-cards > div { padding-block: 10px; }
+    .prc-specs figure { padding-block: 12px; }
+    .prc-specs img { max-height: 190px; object-fit: contain; }
+}
+
+@media (max-width: 900px) {
+    .prc-specs article:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .spec-inner { max-width: 620px; padding: 16px 10px; }
+    .spec-controls:not([hidden]) { justify-content: center; }
+    .spec-shipping { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .spec-controls fieldset { justify-content: center; gap: 5px; }
+    .spec-controls span { padding-inline: clamp(9px, 3vw, 20px); }
+    .spec-cards { gap: 10px; }
+    .spec-cards > div { padding: 12px 8px; }
+    .spec-cards dt { font-size: 1rem; gap: 5px; }
+}
+
+@media (max-width: 540px) {
+    .spec-shipping > div { padding: 0; }
+    .spec-shipping svg { position: static; transform: none; margin-bottom: 8px; }
+    .spec-shipping { font-size: 1rem; }
+    .prc-specs img { max-width: 240px; height: 144px; object-fit: contain; }
+    .prc-specs figcaption { font-size: .75rem; }
+}
+
+@media (forced-colors: active) {
+    .spec-controls input:checked + span { outline: 2px solid Highlight; outline-offset: -5px; }
+}
