@@ -593,6 +593,7 @@ body.admin-bar .navbar {
     padding: var(--prc-space) 5%;
 }
 
+#prc-dialog-title,
 .pinsa-intro h2,
 .pinsa-services h2,
 .pinsa-formats-heading h2,
@@ -2301,7 +2302,7 @@ html:has(.pinsa-dough-modal[open]) {
 
 /* Main heading accents. The hero and About use their own ornaments.
    Include template IDs to override the embedded banner styles. */
-:is(.pinsa-intro h2, .pinsa-services h2, .prc-food-heading h2,
+:is(#prc-dialog-title, .pinsa-intro h2, .pinsa-services h2, .prc-food-heading h2,
     .pinsa-formats-heading h2, .pinsa-private h2, .pinsa-contact-copy h2,
     #proof.prc-panorama #pinsa-proof-title)::after {
     content: "";
@@ -3661,8 +3662,10 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     text-underline-offset: .4em;
 }
 
+.spec-controls fieldset:last-child label:hover span,
 .spec-controls fieldset:last-child input:checked + span {
-    text-decoration: underline 3px var(--prc-botanical);
+    text-decoration: underline 2px var(--prc-bronze);
+    text-underline-offset: .32em;
 }
 
 .spec-controls input:focus-visible + span {
@@ -3876,32 +3879,15 @@ html:has(#prc-contact-dialog[open]) { overflow: hidden; }
     backdrop-filter: blur(6px);
 }
 
-#prc-contact-dialog header {
+#prc-contact-dialog .pinsa-dough-bar {
+    --dough-inset: 24px;
     position: sticky;
     top: 0;
     z-index: 1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 16px 10px 24px;
-    color: var(--prc-botanical);
-    background: var(--prc-linen);
 }
 
-#prc-contact-dialog h2 {
-    font: 400 2rem/1.1 var(--prc-display);
-    text-transform: uppercase;
-    letter-spacing: .055em;
-}
-
-#prc-contact-dialog header button {
-    width: 44px;
-    height: 44px;
-    font: 2rem/1 var(--prc-font);
-    color: inherit;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
+#prc-dialog-title {
+    padding: 24px 24px 0;
 }
 
 .prc-contact-links {

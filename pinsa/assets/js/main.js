@@ -12,7 +12,22 @@
         const trigger = dock.querySelector('button');
         const slot = document.createElement('div');
         const title = form.getAttribute('aria-labelledby');
-        dock.hidden = false;
+        const solutions = document.getElementById('pinsa-services-title');
+        const nav = document.querySelector('.navbar');
+        function updateDock() {
+            const reached = !solutions || solutions.getBoundingClientRect().top < window.innerHeight;
+            dock.hidden = !reached;
+            if (reached) {
+                // The button scrolls away above the form. Hide it before it meets the sticky bar.
+                const covered = trigger.getBoundingClientRect().top < (nav?.getBoundingClientRect().bottom ?? 0);
+                dock.style.visibility = covered ? 'hidden' : '';
+            }
+        }
+        window.addEventListener('scroll', updateDock, { passive: true });
+        window.addEventListener('resize', updateDock);
+        window.addEventListener('pageshow', updateDock);
+        if (window.ResizeObserver) new ResizeObserver(updateDock).observe(document.body);
+        updateDock();
         trigger.addEventListener('click', () => {
             slot.style.height = form.offsetHeight + 'px';
             form.replaceWith(slot);
