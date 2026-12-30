@@ -3877,41 +3877,106 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     outline-offset: 2px !important;
     box-shadow: 0 0 0 6px white !important;
 }
+
 #content section[tabindex="-1"]:focus-visible {
     outline: 3px solid var(--prc-focus);
     outline-offset: -4px;
 }
+
 #content :is(a, button, input, textarea):not(.logo) {
     scroll-margin-block: 3.5rem 1rem;
 }
+
 .navbar li a {
     display: inline-block;
     min-height: 24px;
 }
-.pinsa-footer a { text-decoration: underline; text-underline-offset: .2em; }
+
+.pinsa-footer a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
 #proof .prc-panorama-banner::before {
     background: linear-gradient(90deg, rgb(20 12 6 / 89%), rgb(20 12 6 / 52%));
 }
-.pinsa-contact-form input:not([type="hidden"]), .pinsa-contact-form textarea {
+
+.pinsa-contact-form input:not([type="hidden"]),
+.pinsa-contact-form textarea {
     border-color: #71695f;
 }
-.pinsa-contact-form textarea { resize: vertical; max-height: none; }
-.pinsa-contact-form [aria-invalid="true"] { border: 2px solid #922019; }
-.prc-field-error { margin: -.5em 0 0; color: #922019; font-weight: 700; }
-#content, .pinsa-footer, .pinsa-dough-copy { overflow-wrap: anywhere; }
-#content :is(button, .split-links a, .pinsa-intro-actions a),
-.prc-president-label span span { white-space: normal; max-width: 100%; }
-@media (prefers-reduced-motion: reduce) {
-    .prc-split .split-film video, .navbar .prc-menu-panel { transition: none; }
+
+.pinsa-contact-form textarea {
+    resize: vertical;
+    max-height: none;
 }
+
+.pinsa-contact-form [aria-invalid="true"] {
+    border: 2px solid #922019;
+}
+
+.prc-field-error {
+    margin: -.5em 0 0;
+    color: #922019;
+    font-weight: 700;
+}
+
+#content,
+.pinsa-footer,
+.pinsa-dough-copy {
+    overflow-wrap: anywhere;
+}
+
+#content :is(button, .split-links a, .pinsa-intro-actions a),
+.prc-president-label span span {
+    white-space: normal;
+    max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .prc-split .split-film video,
+    .navbar .prc-menu-panel {
+        transition: none;
+    }
+}
+
 @media (forced-colors: active) {
     html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
         outline-color: Highlight !important;
     }
 }
-.pinsa-footer a:not(:has(img, svg)) { display: inline-block; min-height: 24px; }
-.prc-food-label span { color: var(--prc-bronze-ink); }
-.navbar .logo:focus-visible { opacity: 1 !important; }
+
+.pinsa-footer a:not(:has(img, svg)) {
+    display: inline-block;
+    min-height: 24px;
+}
+
+.prc-food-label span {
+    color: var(--prc-bronze-ink);
+}
+
+.navbar .logo:focus-visible {
+    opacity: 1 !important;
+}
+
 @media (min-width: 769px) {
-    .navbar li a { min-inline-size: 0; overflow-wrap: anywhere; }
+    .navbar li a {
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Fix mobile CTA wrapping in Safari */
+@media (max-width: 768px) {
+
+    :is(.split-primary,
+        .pinsa-intro-button,
+        .pinsa-proof-button,
+        .prc-food-button,
+        .pinsa-private-button,
+        .pinsa-formats-button,
+        .pinsa-contact-form button)::after {
+        width: 16px;
+    }
 }
