@@ -2,10 +2,39 @@
 (() => {
     'use strict';
 
+    function initContactDialog() {
+        const dock = document.querySelector('.prc-contact-dock');
+        const modal = document.getElementById('prc-contact-dialog');
+        const form = document.querySelector('#contact .pinsa-contact-form');
+        if (!dock || !modal?.showModal || !form) return;
+
+        // Move the original form so validation, pending requests and drafts survive closing.
+        const trigger = dock.querySelector('button');
+        const slot = document.createElement('div');
+        const title = form.getAttribute('aria-labelledby');
+        dock.hidden = false;
+        trigger.addEventListener('click', () => {
+            slot.style.height = form.offsetHeight + 'px';
+            form.replaceWith(slot);
+            modal.append(form);
+            form.setAttribute('aria-labelledby', 'prc-dialog-title');
+            modal.showModal();
+            modal.scrollTop = 0;
+        });
+        modal.querySelector('button').addEventListener('click', () => modal.close());
+        modal.addEventListener('close', () => {
+            slot.replaceWith(form);
+            if (title) form.setAttribute('aria-labelledby', title);
+            else form.removeAttribute('aria-labelledby');
+            trigger.focus({ preventScroll: true });
+        });
+    }
+
     function initTheme() {
         initNavigation();
         initHeroVideo();
         initDoughDialog();
+        initContactDialog();
         initDoughReveal();
         initPrivateLabel();
         initProductSpecs();

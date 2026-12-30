@@ -3649,10 +3649,20 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     text-underline-offset: 4px;
 }
 
-.spec-controls input:checked + span {
+.spec-controls fieldset:first-child input:checked + span {
     background: var(--prc-botanical);
     border-color: var(--prc-botanical);
     color: var(--prc-paper);
+}
+
+.spec-controls fieldset:last-child span {
+    border: 0;
+    border-radius: 0;
+    text-underline-offset: .4em;
+}
+
+.spec-controls fieldset:last-child input:checked + span {
+    text-decoration: underline 3px var(--prc-botanical);
 }
 
 .spec-controls input:focus-visible + span {
@@ -3817,4 +3827,132 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 
 @media (forced-colors: active) {
     .spec-controls input:checked + span { outline: 2px solid Highlight; outline-offset: -5px; }
+}
+
+/* The dock's normal position is immediately above the contact section. */
+.prc-contact-dock {
+    --inset: clamp(14px, 2vw, 32px);
+    position: sticky;
+    bottom: 0;
+    height: 0;
+    z-index: 8;
+}
+
+.prc-contact-dock button {
+    position: absolute;
+    right: max(var(--inset), env(safe-area-inset-right));
+    bottom: calc(var(--inset) + env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 2px solid var(--prc-paper);
+    border-radius: 50%;
+    background: var(--prc-botanical);
+    color: var(--prc-paper);
+    box-shadow: 0 4px 14px rgb(0 45 38 / 22%);
+    cursor: pointer;
+}
+
+html:has(#prc-contact-dialog[open]) { overflow: hidden; }
+
+#prc-contact-dialog {
+    width: min(92vw, 32rem);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0;
+    border: 0;
+    border-radius: var(--prc-panel-radius);
+    background: var(--prc-paper);
+    color: var(--prc-ink);
+    font: 1rem/1.4 var(--prc-font);
+}
+
+#prc-contact-dialog::backdrop {
+    background: rgb(32 33 31 / 60%);
+    backdrop-filter: blur(6px);
+}
+
+#prc-contact-dialog header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px 10px 24px;
+    color: var(--prc-botanical);
+    background: var(--prc-linen);
+}
+
+#prc-contact-dialog h2 {
+    font: 400 2rem/1.1 var(--prc-display);
+    text-transform: uppercase;
+    letter-spacing: .055em;
+}
+
+#prc-contact-dialog header button {
+    width: 44px;
+    height: 44px;
+    font: 2rem/1 var(--prc-font);
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.prc-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 24px 0;
+}
+
+.prc-contact-links :is(a, span) {
+    flex: 1 0 6rem;
+    min-height: 44px;
+    padding: 10px;
+    text-align: center;
+    border-radius: 99px;
+    font-weight: 700;
+    background: var(--prc-botanical);
+    color: var(--prc-paper);
+}
+
+.prc-contact-links span {
+    background: var(--prc-linen);
+    color: var(--prc-botanical);
+    border-radius: var(--prc-panel-radius);
+}
+
+.prc-contact-links small {
+    display: block;
+    color: var(--prc-copy);
+    font-weight: 400;
+}
+
+.prc-contact-links a:hover,
+.prc-contact-dock button:hover { background: var(--prc-button-hover); }
+
+.prc-contact-dock button:focus-visible,
+#prc-contact-dialog :is(a, button):focus-visible {
+    outline: 3px solid var(--prc-focus);
+    outline-offset: 3px;
+}
+
+#prc-contact-dialog .pinsa-contact-form {
+    padding: 16px 24px;
+    gap: 12px;
+    box-shadow: none;
+}
+
+#prc-contact-dialog :is(input, textarea, a, button) { scroll-margin-top: 76px; }
+#prc-contact-dialog textarea { height: 6rem; }
+#prc-contact-dialog .pinsa-contact-status:empty { display: none; }
+
+@media print {
+    .prc-contact-dock { display: none; }
 }
