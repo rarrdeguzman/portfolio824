@@ -37,7 +37,6 @@
     function initTeam(modal) {
         const track = modal.querySelector('.story-people');
         const cards = [...track.querySelectorAll('.team-card')];
-        const dots = modal.querySelectorAll('.team-dot');
         const [prev, next] = modal.querySelectorAll('.team-arrow');
         const status = modal.querySelector('.team-status');
         const count = cards.length;
@@ -57,7 +56,6 @@
                 card.style.setProperty('--direction', Math.sign(offset));
                 card.setAttribute('aria-pressed', String(i === active));
                 card.tabIndex = i === active ? 0 : -1;
-                dots[i].setAttribute('aria-current', String(i === active));
             });
             const card = cards[active];
             status.textContent = card.querySelector('strong').textContent + ', ' + card.querySelector('small').textContent;
@@ -69,7 +67,6 @@
                 else if (!matchMedia('(hover: hover)').matches) card.classList.toggle('show-bio');
             });
             card.addEventListener('blur', () => card.classList.remove('show-bio'));
-            dots[i].addEventListener('click', () => show(i));
         });
         prev.addEventListener('click', () => show(active - 1));
         next.addEventListener('click', () => show(active + 1));
