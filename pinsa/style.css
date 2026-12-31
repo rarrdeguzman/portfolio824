@@ -3536,6 +3536,10 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     background: var(--prc-linen);
 }
 
+@media (max-width: 768px) {
+    .pinsa-formats-examples { padding-top: 56px; }
+}
+
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
     /* The heading stops sticking where the examples begin. The specs
        stay pinned underneath while the examples slide over them. */
