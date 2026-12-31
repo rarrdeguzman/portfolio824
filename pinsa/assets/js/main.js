@@ -20,7 +20,7 @@
         }
 
         const views = modal.querySelectorAll('.story-switch button');
-        modal.querySelectorAll('button[aria-controls]').forEach(button => {
+        modal.querySelectorAll('.story-switch button, .story-tabs button').forEach(button => {
             button.addEventListener('click', () => {
                 select(button);
                 if (button.closest('.story-switch')) scroll.scrollTop = 0;
@@ -42,6 +42,64 @@
         const count = cards.length;
         let active = 0;
 
+        const team = track.closest('#story-team');
+        const detail = team.querySelector('.team-detail');
+        const heading = detail.querySelector('#bio-name');
+        const texts = detail.querySelectorAll('.bio-text');
+        const previousBio = detail.querySelector('.bio-prev');
+        const nextBio = detail.querySelector('.bio-next');
+        const names = cards.map(card => card.querySelector('strong').textContent);
+        const format = n => String(n).padStart(2, '0');
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+        function updateBio() {
+            heading.textContent = names[active];
+            detail.querySelector('.bio-role').textContent = cards[active].querySelector('small').textContent;
+            texts.forEach((text, i) => { text.hidden = i !== active; });
+            previousBio.querySelector('strong').textContent = names[(active + count - 1) % count];
+            nextBio.querySelector('strong').textContent = names[(active + 1) % count];
+            detail.querySelector('.bio-count').textContent = format(active + 1) + ' / ' + format(count);
+        }
+
+        function revealBio() {
+            detail.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+        }
+
+        function readBio(opening = false) {
+            heading.focus({ preventScroll: true });
+            if (!opening || reduceMotion.matches) revealBio();
+        }
+
+        // The scroll range grows while the inline panel unfolds.
+        detail.addEventListener('transitionend', event => {
+            if (event.target === detail && event.propertyName === 'grid-template-rows'
+                && !detail.inert && document.activeElement === heading) revealBio();
+        });
+
+        function setExpanded(open, moveFocus = true) {
+            team.classList.toggle('bio-open', open);
+            detail.inert = !open;
+            show(active);
+            if (!moveFocus) return;
+            if (open) {
+                readBio(true);
+            } else {
+                cards[active].focus({ preventScroll: true });
+                track.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+            }
+        }
+
+        detail.querySelector('.bio-close').addEventListener('click', () => setExpanded(false));
+        previousBio.addEventListener('click', () => { show(active - 1); readBio(); });
+        nextBio.addEventListener('click', () => { show(active + 1); readBio(); });
+        modal.addEventListener('close', () => setExpanded(false, false));
+        modal.addEventListener('cancel', event => {
+            if (detail.inert || team.hidden) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            setExpanded(false);
+        }, true);
+
         function show(index) {
             active = (index + count) % count;
             cards.forEach((card, i) => {
@@ -56,15 +114,29 @@
                 card.style.setProperty('--direction', Math.sign(offset));
                 card.setAttribute('aria-pressed', String(i === active));
                 card.tabIndex = i === active ? 0 : -1;
+                if (i === active) {
+                    card.setAttribute('aria-controls', detail.id);
+                    card.setAttribute('aria-expanded', String(!detail.inert));
+                    card.setAttribute('aria-label', names[i] + (detail.inert ? ', Read full bio' : ', Close bio'));
+                } else {
+                    card.removeAttribute('aria-controls');
+                    card.removeAttribute('aria-expanded');
+                    card.setAttribute('aria-label', names[i]);
+                }
             });
+            if (!detail.inert) updateBio();
             const card = cards[active];
             status.textContent = card.querySelector('strong').textContent + ', ' + card.querySelector('small').textContent;
         }
 
         cards.forEach((card, i) => {
-            card.addEventListener('click', () => {
-                if (i !== active) show(i);
-                else if (!matchMedia('(hover: hover)').matches) card.classList.toggle('show-bio');
+            card.addEventListener('click', event => {
+                if (i !== active) return show(i);
+                if (detail.inert && event.pointerType === 'touch' && !card.classList.contains('show-bio')) {
+                    card.classList.add('show-bio');
+                    return;
+                }
+                setExpanded(detail.inert);
             });
             card.addEventListener('blur', () => card.classList.remove('show-bio'));
         });
