@@ -4013,6 +4013,8 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     padding: clamp(24px, 3.5vh, 56px) 0;
 }
 .team-kicker {
+    padding-inline: 16px;
+    text-wrap: balance;
     margin: 0 0 12px;
     color: var(--prc-bronze-ink);
     font-weight: 700;
@@ -4270,6 +4272,13 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     text-transform: uppercase;
     margin: 0;
     outline: none;
+}
+.bio-tagline {
+    margin: 0 0 6px;
+    color: var(--prc-bronze-ink);
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .12em;
 }
 .bio-role { margin: 4px 0 0; color: var(--prc-bronze-ink); font-weight: 700; }
 .bio-close { white-space: nowrap; min-height: 44px; font-size: 1rem; }

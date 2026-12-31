@@ -46,6 +46,11 @@
         const detail = team.querySelector('.team-detail');
         const heading = detail.querySelector('#bio-name');
         const texts = detail.querySelectorAll('.bio-text');
+        // The carousel can include people whose full profiles are still pending.
+        const published = cards.map((_, i) => i).filter(i => texts[i].childElementCount);
+        function adjacentBio(step) {
+            return published[(published.indexOf(active) + step + published.length) % published.length];
+        }
         const previousBio = detail.querySelector('.bio-prev');
         const nextBio = detail.querySelector('.bio-next');
         const names = cards.map(card => card.querySelector('strong').textContent);
@@ -53,12 +58,13 @@
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
         function updateBio() {
+            detail.querySelector('.bio-tagline').textContent = texts[active].dataset.tagline;
             heading.textContent = names[active];
             detail.querySelector('.bio-role').textContent = cards[active].querySelector('small').textContent;
             texts.forEach((text, i) => { text.hidden = i !== active; });
-            previousBio.querySelector('strong').textContent = names[(active + count - 1) % count];
-            nextBio.querySelector('strong').textContent = names[(active + 1) % count];
-            detail.querySelector('.bio-count').textContent = format(active + 1) + ' / ' + format(count);
+            previousBio.querySelector('strong').textContent = names[adjacentBio(-1)];
+            nextBio.querySelector('strong').textContent = names[adjacentBio(1)];
+            detail.querySelector('.bio-count').textContent = format(published.indexOf(active) + 1) + ' / ' + format(published.length);
         }
 
         function revealBio() {
@@ -90,8 +96,8 @@
         }
 
         detail.querySelector('.bio-close').addEventListener('click', () => setExpanded(false));
-        previousBio.addEventListener('click', () => { show(active - 1); readBio(); });
-        nextBio.addEventListener('click', () => { show(active + 1); readBio(); });
+        previousBio.addEventListener('click', () => { show(adjacentBio(-1)); readBio(); });
+        nextBio.addEventListener('click', () => { show(adjacentBio(1)); readBio(); });
         modal.addEventListener('close', () => setExpanded(false, false));
         modal.addEventListener('cancel', event => {
             if (detail.inert || team.hidden) return;
@@ -102,6 +108,7 @@
 
         function show(index) {
             active = (index + count) % count;
+            if (!detail.inert && !published.includes(active)) return setExpanded(false);
             cards.forEach((card, i) => {
                 let offset = (i - active + count) % count;
                 if (offset > count / 2) offset -= count;
@@ -114,7 +121,7 @@
                 card.style.setProperty('--direction', Math.sign(offset));
                 card.setAttribute('aria-pressed', String(i === active));
                 card.tabIndex = i === active ? 0 : -1;
-                if (i === active) {
+                if (i === active && published.includes(i)) {
                     card.setAttribute('aria-controls', detail.id);
                     card.setAttribute('aria-expanded', String(!detail.inert));
                     card.setAttribute('aria-label', names[i] + (detail.inert ? ', Read full bio' : ', Close bio'));
@@ -132,6 +139,7 @@
         cards.forEach((card, i) => {
             card.addEventListener('click', event => {
                 if (i !== active) return show(i);
+                if (!published.includes(i)) return;
                 if (detail.inert && event.pointerType === 'touch' && !card.classList.contains('show-bio')) {
                     card.classList.add('show-bio');
                     return;
