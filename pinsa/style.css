@@ -253,7 +253,7 @@ body.admin-bar .navbar {
     height: auto;
 }
 
-.navbar a {
+.navbar :is(a, #story-open) {
     font-family: "Yantramanav", "PRC Copy Fallback", sans-serif;
     text-decoration: none;
     color: var(--prc-ink);
@@ -262,7 +262,7 @@ body.admin-bar .navbar {
     transition: color 0.3s ease;
 }
 
-.navbar a:hover {
+.navbar :is(a, #story-open):hover {
     color: var(--prc-accent);
 }
 
@@ -520,7 +520,7 @@ body.admin-bar .navbar {
 /* Reserve label space while the browser decodes the embedded faces.
    Longer labels can still expand. */
 @media (min-width: 769px) {
-    .navbar li a {
+    .navbar li :is(a, #story-open) {
         display: block;
     }
 
@@ -590,7 +590,7 @@ body.admin-bar .navbar {
     padding: var(--prc-space) 5%;
 }
 
-#prc-dialog-title,
+#prc-story h2,
 .pinsa-intro h2,
 .pinsa-services h2,
 .pinsa-formats-heading h2,
@@ -847,17 +847,17 @@ html:has(.pinsa-dough-modal[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    :is(.pinsa-dough-modal, #prc-contact-dialog)[open]::backdrop {
+    .pinsa-dough-modal[open]::backdrop {
         transition: opacity .4s ease-out;
     }
 
     @starting-style {
-        :is(.pinsa-dough-modal, #prc-contact-dialog)[open]::backdrop {
+        .pinsa-dough-modal[open]::backdrop {
             opacity: 0;
         }
     }
 
-    :is(.pinsa-dough-modal, #prc-contact-dialog).is-closing::backdrop {
+    .pinsa-dough-modal.is-closing::backdrop {
         opacity: 0;
         transition-duration: .3s;
         transition-timing-function: ease-in;
@@ -2155,7 +2155,7 @@ html:has(.pinsa-dough-modal[open]) {
         width: 100%;
     }
 
-    .navbar li a {
+    .navbar li :is(a, #story-open) {
         font-size: 1rem;
         display: block;
         padding: 12px 24px;
@@ -2298,7 +2298,7 @@ html:has(.pinsa-dough-modal[open]) {
 
 /* Main heading accents. The hero and About use their own ornaments.
    Include template IDs to override the embedded banner styles. */
-:is(#prc-dialog-title, .pinsa-intro h2, .pinsa-services h2, .prc-food-heading h2,
+:is(#prc-story h2, .pinsa-intro h2, .pinsa-services h2, .prc-food-heading h2,
     .pinsa-formats-heading h2, .pinsa-private h2, .pinsa-contact-copy h2,
     #proof.prc-panorama #pinsa-proof-title)::after {
     content: "";
@@ -2325,7 +2325,7 @@ html:has(.pinsa-dough-modal[open]) {
     margin-top: var(--prc-divider-space);
 }
 
-.navbar li a:is(:hover, :focus-visible) {
+.navbar li :is(a, #story-open):is(:hover, :focus-visible) {
     text-decoration: underline;
     text-decoration-color: var(--prc-bronze);
     text-decoration-thickness: 2px;
@@ -3400,7 +3400,7 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     scroll-margin-block: 3.5rem 1rem;
 }
 
-.navbar li a {
+.navbar li :is(a, #story-open) {
     display: inline-block;
     min-height: 24px;
 }
@@ -3469,7 +3469,7 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 }
 
 @media (min-width: 769px) {
-    .navbar li a {
+    .navbar li :is(a, #story-open) {
         min-inline-size: 0;
         overflow-wrap: anywhere;
     }
@@ -3857,146 +3857,177 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     .spec-controls input:checked + span { outline: 2px solid Highlight; outline-offset: -5px; }
 }
 
-.prc-contact-dock {
-    --inset: clamp(14px, 2vw, 32px);
-    position: sticky;
-    --diameter: 52px;
-    --clearance: 76px;
-    bottom: calc(var(--diameter) + var(--clearance) + var(--inset) + env(safe-area-inset-bottom));
-    height: 0;
-    z-index: 8;
-    visibility: hidden;
-    opacity: 0;
-}
-
-/* Keep the button in the space above the title on narrow screens. */
-@media (max-width: 700px) {
-    .prc-contact-dock { --clearance: 18px; }
-}
-
-.prc-contact-dock.is-visible {
-    visibility: visible;
-    opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .prc-contact-dock {
-        transition: opacity 180ms ease-in, visibility 0s 180ms;
-    }
-
-    .prc-contact-dock.is-visible {
-        transition: opacity 320ms ease-out, visibility 0s;
-    }
-
-    .prc-contact-dock button {
-        transform: translateY(10px);
-        transition: transform 180ms ease-in;
-    }
-
-    .prc-contact-dock.is-visible button {
-        transform: translateY(0);
-        transition: transform 360ms cubic-bezier(.22, 1, .36, 1);
-    }
-}
-
-.prc-contact-dock button {
-    position: absolute;
-    right: max(var(--inset), env(safe-area-inset-right));
-    top: var(--clearance);
-    display: grid;
-    place-items: center;
-    width: var(--diameter);
-    height: var(--diameter);
-    padding: 0;
-    border: 2px solid var(--prc-paper);
-    border-radius: 50%;
-    background: var(--prc-botanical);
-    color: var(--prc-paper);
-    box-shadow: 0 4px 14px rgb(0 45 38 / 22%);
+/* Our Story shares the dough dialog's frame, backdrop and close control. */
+#story-open {
     cursor: pointer;
+    border: 0;
+    background: transparent;
 }
-
-html:has(#prc-contact-dialog[open]) { overflow: hidden; }
-
-#prc-contact-dialog {
-    width: min(92vw, 32rem);
-    max-height: 90vh;
-    max-height: 90dvh;
+#story-open[hidden], #prc-story [hidden] { display: none; }
+@media (min-width: 769px) {
+    #story-open { padding: 0; }
+}
+@media (min-width: 769px) and (max-width: 1040px) {
+    #content .navbar { padding-inline: 2vw; }
+    .navbar li :is(a, #story-open) {
+        min-inline-size: 0;
+        font-size: clamp(.75rem, 1.45vw, .875rem);
+        text-align: center;
+        overflow-wrap: normal;
+    }
+}
+#prc-story {
+    width: min(94vw, 1200px);
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: var(--prc-copy);
+}
+#prc-story button {
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    color: var(--prc-botanical);
+    padding: 0;
+    font-weight: 700;
+}
+#prc-story .pinsa-dough-bar {
+    gap: clamp(16px, 3vw, 44px);
+    padding-inline: clamp(12px, 2.6vw, 32px);
+    border-bottom: 0;
+}
+#prc-story .story-switch button:focus-visible { outline: 2px solid var(--prc-botanical); outline-offset: 2px; }
+.story-switch, .story-tabs {
+    display: flex;
+    gap: clamp(14px, 3vw, 36px);
+}
+#prc-story :is(.story-switch, .story-tabs) button {
+    width: auto;
+    min-height: 44px;
+    font-size: .9375rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+#prc-story .story-switch button:is([aria-pressed="true"], :hover),
+#prc-story .story-next {
+    text-decoration: underline 2px var(--prc-wheat);
+    text-underline-offset: .42em;
+    color: var(--prc-bronze-ink);
+}
+.story-scroll {
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0;
-    border: 0;
+    background: var(--prc-linen);
+    padding: clamp(12px, 1.6vw, 22px);
+}
+.story-tabs { gap: 5px; padding-left: 2%; }
+#prc-story .story-tabs button {
+    display: block;
+    padding: 12px clamp(16px, 3vw, 42px);
+    border-radius: 16px 16px 0 0;
+    background: #eee2cb;
+    color: var(--prc-copy);
+}
+#prc-story .story-tabs button[aria-pressed="true"] {
+    background: var(--prc-paper);
+    color: var(--prc-botanical);
+}
+#prc-story .story-tabs button:hover { color: var(--prc-bronze-ink); }
+.story-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    padding: 24px 6%;
+    gap: 6%;
+    overflow: hidden;
     border-radius: var(--prc-panel-radius);
     background: var(--prc-paper);
-    color: var(--prc-ink);
-    font: 1rem/1.4 var(--prc-font);
 }
-
-#prc-contact-dialog::backdrop {
-    background: rgb(32 33 31 / 60%);
-    backdrop-filter: blur(6px);
+.story-copy { padding: 24px 0 clamp(90px, 11vw, 154px); }
+.story-copy p { margin: var(--prc-divider-space) 0 16px; }
+#prc-story .story-next { font-size: inherit; min-height: 44px; color: var(--prc-botanical); }
+.story-city {
+    position: absolute;
+    width: 48%;
+    height: 30%;
+    object-fit: contain;
+    object-position: bottom left;
+    left: 1%;
+    bottom: 0;
+    pointer-events: none;
 }
-
-#prc-contact-dialog .pinsa-dough-bar {
-    --dough-inset: 24px;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-}
-
-#prc-dialog-title {
-    padding: 24px 24px 0;
-}
-
-.prc-contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 20px 24px 0;
-}
-
-.prc-contact-links :is(a, span) {
-    flex: 1 0 6rem;
-    min-height: 44px;
-    padding: 10px;
-    text-align: center;
-    border-radius: 99px;
-    font-weight: 700;
-    background: var(--prc-botanical);
-    color: var(--prc-paper);
-}
-
-.prc-contact-links span {
-    background: var(--prc-linen);
-    color: var(--prc-botanical);
-    border-radius: var(--prc-panel-radius);
-}
-
-.prc-contact-links small {
+.story-photo, .story-face {
     display: block;
-    color: var(--prc-copy);
-    font-weight: 400;
+    width: 100%;
+    aspect-ratio: 1 / 1.08;
+    object-fit: cover;
+    border-radius: 50% 50% 4px 4px / 46% 46% 4px 4px;
 }
-
-.prc-contact-links a:hover,
-.prc-contact-dock button:hover { background: var(--prc-button-hover); }
-
-.prc-contact-dock button:focus-visible,
-#prc-contact-dialog :is(a, button):focus-visible {
-    outline: 3px solid var(--prc-focus);
-    outline-offset: 3px;
+.story-photo { height: auto; }
+.story-photo, .story-people button[aria-pressed="true"] .story-face {
+    outline: 1px solid var(--prc-wheat);
+    outline-offset: 7px;
 }
-
-#prc-contact-dialog .pinsa-contact-form {
-    padding: 16px 24px;
-    gap: 12px;
-    box-shadow: none;
+#story-team {
+    --prc-rule-side: auto;
+    text-align: center;
+    background: var(--prc-paper);
+    border-radius: var(--prc-panel-radius);
+    padding: 24px 5%;
 }
-
-#prc-contact-dialog :is(input, textarea, a, button) { scroll-margin-top: 76px; }
-#prc-contact-dialog textarea { height: 6rem; }
-#prc-contact-dialog .pinsa-contact-status:empty { display: none; }
-
-@media print {
-    .prc-contact-dock { display: none; }
+.story-people {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7%;
+    margin: 36px auto 20px;
+    max-width: 960px;
+}
+.story-face {
+    background: url("assets/images/prc-team-placeholder.webp") 0 25% / 300% auto no-repeat;
+    margin-bottom: 15px;
+}
+.story-people button:nth-child(2) .story-face { background-position-x: 50%; }
+.story-people button:nth-child(3) .story-face { background-position-x: 100%; }
+.story-people strong { display: block; font-size: clamp(1.125rem, 2vw, 1.5rem); }
+.story-people small {
+    color: var(--prc-bronze-ink);
+    font-size: .8125rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+.story-bio {
+    border-top: 1px solid var(--prc-rule);
+    padding-top: 18px;
+    max-width: 56ch;
+    margin: auto;
+}
+.story-bio p { margin: 0; }
+#story-team > small { font-size: .8125rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .story-page, #story-team, .story-bio p { animation: story-enter .32s ease-out; }
+    .story-face { transition: transform .3s ease; }
+    .story-people button:hover .story-face { transform: translateY(-4px); }
+    @keyframes story-enter { from { opacity: 0; transform: translateY(5px); } }
+}
+@media (max-width: 700px) {
+    #prc-story { font-size: 1rem; }
+    #prc-story .pinsa-dough-panel { max-height: 92dvh; }
+    #prc-story .pinsa-dough-bar { padding-block: 4px; }
+    #prc-story :is(.story-switch, .story-tabs) button { font-size: .8125rem; letter-spacing: .04em; }
+    .story-tabs { padding: 0; gap: 3px; }
+    #prc-story .story-tabs button { padding: 10px 4px; flex: 1; }
+    .story-page { grid-template-columns: 1fr; gap: 16px; padding: 24px 20px 30px; }
+    .story-copy { padding: 0; }
+    .story-photo { width: min(80%, 285px); justify-self: center; }
+    .story-city { display: none; }
+    .story-people { gap: 10px; align-items: start; margin-top: 24px; }
+    .story-people strong { font-size: 1rem; line-height: 1.2; }
+    .story-people small { display: block; font-size: .6875rem; letter-spacing: 0; margin-top: 5px; }
+    .story-people button[aria-pressed="true"] .story-face { outline-offset: 3px; }
+}
+@media (max-width: 380px) {
+    .story-tabs span { display: none; }
+    .story-people strong { min-height: 2.4em; text-wrap: balance; }
 }

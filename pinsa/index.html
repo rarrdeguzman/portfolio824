@@ -57,6 +57,7 @@
 
     <div class="prc-menu-panel" id="prc-menu-panel">
         <ul class="nav-left" id="prc-nav-left">
+            <li><button type="button" id="story-open" aria-haspopup="dialog" aria-controls="prc-story" hidden>Our Story</button></li>
             <li><a href="#solutions">Solutions</a></li>
             <li><a href="#pinsa">Our Dough</a></li>
             <li><a href="#proof">Product Features</a></li>
@@ -66,6 +67,7 @@
             <li><a href="#food-service">Foodservice</a></li>
             <li><a href="#private-label">Private Label</a></li>
             <li><a href="#product-formats">Crust</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
     </div>
 
@@ -1014,28 +1016,6 @@
     </figcaption>
 </figure>
     
-<div class="prc-contact-dock" hidden>
-    <button type="button" aria-label="Contact Pinsa Romana Canada" aria-haspopup="dialog" aria-controls="prc-contact-dialog">
-        <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1.5 1.5 0 0 1 1.6-.34c1.25.45 2.56.7 3.9.74a1.1 1.1 0 0 1 1.1 1.1v4.1a1.2 1.2 0 0 1-1.2 1.2A18.8 18.8 0 0 1 2 3.2 1.2 1.2 0 0 1 3.2 2h4.1a1.1 1.1 0 0 1 1.1 1.1c.04 1.34.29 2.65.74 3.9a1.5 1.5 0 0 1-.34 1.6Z"/>
-        </svg>
-    </button>
-</div>
-<dialog id="prc-contact-dialog" aria-labelledby="prc-dialog-title">
-    <header class="pinsa-dough-bar">
-        <button type="button" aria-label="Close contact dialog" autofocus>
-            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-linecap="round" aria-hidden="true" focusable="false">
-                <path class="pinsa-close-ring" pathLength="1" d="M22 41 C11 41 2.5 34 3 22 C3.5 11 13 3 23 3.5 C34 4 41.5 11.5 41 22 C40.5 33 32 41 22 41 Q17 41 13 38" />
-                <path d="M14 14L30 30M30 14L14 30" stroke="currentColor" stroke-width="2.2" />
-            </svg>
-        </button>
-    </header>
-    <h2 id="prc-dialog-title">Contact us</h2>
-    <div class="prc-contact-links">
-                    <span>Call us <small>Coming soon</small></span>
-                            <span>Email us <small>Coming soon</small></span>
-            </div>
-</dialog>
 <section tabindex="-1" class="pinsa-contact" id="contact" aria-labelledby="prc-contact-title">
     <div class="pinsa-contact-inner">
         <div class="pinsa-contact-copy">
@@ -1066,6 +1046,88 @@
     </div>
 </section>
 </main>
+
+<dialog id="prc-story" class="pinsa-dough-modal" aria-label="About Pinsa Romana Canada">
+    <div class="pinsa-dough-panel">
+        <header class="pinsa-dough-bar">
+            <div class="story-switch" role="group" aria-label="About us">
+                <button type="button" aria-controls="story-history" aria-pressed="true">Our Story</button>
+                <button type="button" aria-controls="story-team" aria-pressed="false">Our Team</button>
+            </div>
+            <button type="button" class="story-close" aria-label="Close Our Story" autofocus>
+                <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path class="pinsa-close-ring" pathLength="1" d="M22 41 C11 41 2.5 34 3 22 C3.5 11 13 3 23 3.5 C34 4 41.5 11.5 41 22 C40.5 33 32 41 22 41 Q17 41 13 38" />
+                    <path d="M14 14L30 30M30 14L14 30" stroke="currentColor" stroke-width="2.2" />
+                </svg>
+            </button>
+        </header>
+        <div class="story-scroll">
+            <div id="story-history">
+                <div class="story-tabs" role="group" aria-label="Story chapters">
+                                            <button type="button" aria-pressed="true" aria-controls="chapter-0">
+                            <span>01 · </span>Rome                        </button>
+                                            <button type="button" aria-pressed="false" aria-controls="chapter-1">
+                            <span>02 · </span>Canada                        </button>
+                                            <button type="button" aria-pressed="false" aria-controls="chapter-2">
+                            <span>03 · </span>Today                        </button>
+                                    </div>
+                                    <section class="story-page" id="chapter-0" >
+                        <div class="story-copy">
+                            <h2>Roman roots</h2>
+                            <p>Our story starts with Roman pinsa. Its crisp edges and airy centre inspired the crust we make today in Canada.</p>
+                            <button type="button" class="story-next">Meet the team <span aria-hidden="true">→</span></button>
+                        </div>
+                        <img class="story-city" loading="lazy" src="./assets/images/Rome.svg" alt="">
+                        <img class="story-photo" loading="lazy" src="./assets/images/prc-oven-crust.webp" alt="Pinsa baking in a stone oven">
+                    </section>
+                                    <section class="story-page" id="chapter-1" hidden>
+                        <div class="story-copy">
+                            <h2>Made in Canada</h2>
+                            <p>In Ottawa, we bring five organic flours together in a high-hydration dough. We give it 48 to 72 hours to ferment before stretching each pinsa by hand.</p>
+                            <button type="button" class="story-next">Meet the team <span aria-hidden="true">→</span></button>
+                        </div>
+                        <img class="story-city" loading="lazy" src="./assets/images/Ottawa.svg" alt="">
+                        <img class="story-photo" loading="lazy" src="./assets/images/prc-hand-stretched-dough.jpeg" alt="Pinsa dough stretched by hand">
+                    </section>
+                                    <section class="story-page" id="chapter-2" hidden>
+                        <div class="story-copy">
+                            <h2>From our oven to yours</h2>
+                            <p>Today, we make par-baked crusts and fully topped pinsas for foodservice and retail partners. Choose a shape and size, then make it your own.</p>
+                            <button type="button" class="story-next">Meet the team <span aria-hidden="true">→</span></button>
+                        </div>
+                        <img class="story-city" loading="lazy" src="./assets/images/Ottawa.svg" alt="">
+                        <img class="story-photo" loading="lazy" src="./assets/images/prc-custom-topped-pinsas.webp" alt="A selection of topped pinsas">
+                    </section>
+                            </div>
+            <section id="story-team" hidden>
+                <h2>Meet the team</h2>
+                <div class="story-people" role="group" aria-label="Select a team member">
+                                            <button type="button" aria-controls="bio-0" aria-pressed="true">
+                            <span class="story-face" aria-hidden="true"></span>
+                            <strong>Marco Rossi</strong>
+                            <small>President</small>
+                        </button>
+                                            <button type="button" aria-controls="bio-1" aria-pressed="false">
+                            <span class="story-face" aria-hidden="true"></span>
+                            <strong>Mia Chen</strong>
+                            <small>Head Baker</small>
+                        </button>
+                                            <button type="button" aria-controls="bio-2" aria-pressed="false">
+                            <span class="story-face" aria-hidden="true"></span>
+                            <strong>Daniel Brooks</strong>
+                            <small>Operations Lead</small>
+                        </button>
+                                    </div>
+                <div class="story-bio" aria-live="polite">
+                                            <p id="bio-0" >Marco works with foodservice partners to bring Roman-style pinsa to Canadian menus.</p>
+                                            <p id="bio-1" hidden>Mia leads dough development, from the first flour blend to the final bake.</p>
+                                            <p id="bio-2" hidden>Daniel coordinates production and delivery with our bakery team.</p>
+                                    </div>
+                <small>Sample profiles and portraits</small>
+            </section>
+        </div>
+    </div>
+</dialog>
 
 
 <footer class="pinsa-footer" aria-label="Pinsa Romana Canada">

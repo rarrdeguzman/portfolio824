@@ -2,52 +2,44 @@
 (() => {
     'use strict';
 
-    function initContactDialog() {
-        const dock = document.querySelector('.prc-contact-dock');
-        const modal = document.getElementById('prc-contact-dialog');
-        const form = document.querySelector('#contact .pinsa-contact-form');
-        if (!dock || !modal?.showModal || !form) return;
+    function initStory() {
+        const trigger = document.getElementById('story-open');
+        const modal = document.getElementById('prc-story');
+        if (!trigger || !modal?.showModal) return;
 
-        // Move the original form so validation, pending requests and drafts survive closing.
-        const trigger = dock.querySelector('button');
-        const slot = document.createElement('div');
-        const title = form.getAttribute('aria-labelledby');
-        const solutions = document.getElementById('pinsa-services-title');
-        const nav = document.querySelector('.navbar');
-        // Let the sticky button come to rest beside The Real Pinsa, above the skyline.
-        document.querySelector('.prc-president')?.before(dock);
-        dock.hidden = false;
-        function updateDock() {
-            const reached = !solutions || solutions.getBoundingClientRect().top < window.innerHeight;
-            // Measure the resting position so the animation cannot retrigger itself.
-            const top = dock.getBoundingClientRect().top + trigger.offsetTop;
-            const visible = reached && top >= (nav?.getBoundingClientRect().bottom ?? 0);
-            dock.classList.toggle('is-visible', visible);
-            dock.inert = !visible;
+        const scroll = modal.querySelector('.story-scroll');
+        const dismiss = bindDialog(trigger, modal, scroll);
+        modal.querySelector('.story-close').addEventListener('click', dismiss);
+        trigger.hidden = false;
+
+        function select(button) {
+            for (const option of button.parentElement.querySelectorAll('button')) {
+                option.setAttribute('aria-pressed', String(option === button));
+                document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
+            }
         }
-        window.addEventListener('scroll', updateDock, { passive: true });
-        window.addEventListener('resize', updateDock);
-        window.addEventListener('pageshow', updateDock);
-        if (window.ResizeObserver) new ResizeObserver(updateDock).observe(document.body);
-        updateDock();
-        const dismiss = bindDialog(trigger, modal, modal, () => {
-            slot.style.height = form.offsetHeight + 'px';
-            form.replaceWith(slot);
-            modal.append(form);
-            form.setAttribute('aria-labelledby', 'prc-dialog-title');
-        }, () => {
-            slot.replaceWith(form);
-            if (title) form.setAttribute('aria-labelledby', title);
-            else form.removeAttribute('aria-labelledby');
+
+        const views = modal.querySelectorAll('.story-switch button');
+        modal.querySelectorAll('button[aria-controls]').forEach(button => {
+            button.addEventListener('click', () => {
+                select(button);
+                if (button.closest('.story-switch')) scroll.scrollTop = 0;
+            });
         });
-        modal.querySelector('.pinsa-dough-bar button').addEventListener('click', dismiss);
+        modal.querySelectorAll('.story-next').forEach(button => {
+            button.addEventListener('click', () => {
+                views[1].click();
+                views[1].focus({ preventScroll: true });
+            });
+        });
+        trigger.addEventListener('click', () => select(views[0]));
     }
 
     function initTheme() {
         initNavigation();
         initHeroVideo();
         initDoughDialog();
-        initContactDialog();
+        initStory();
         initDoughReveal();
         initPrivateLabel();
         initProductSpecs();
@@ -272,7 +264,7 @@
         trigger.hidden = false;
     }
 
-    function bindDialog(trigger, modal, scroller, beforeOpen, afterClose) {
+    function bindDialog(trigger, modal, scroller) {
         const motion = matchMedia('(prefers-reduced-motion: reduce)');
         const gsap = window.gsap;
         let tween;
@@ -303,7 +295,6 @@
         trigger.addEventListener('click', () => {
             if (modal.open) return;
             reset();
-            beforeOpen?.();
             modal.showModal();
             scroller.scrollTop = 0;
             if (gsap && !motion.matches) {
@@ -326,8 +317,8 @@
         modal.addEventListener('close', () => {
             if (modal.open) return;
             reset();
-            afterClose?.();
-            trigger.focus({ preventScroll: true });
+            const back = trigger.closest('[inert]') ? document.querySelector('.hamburger') : trigger;
+            back?.focus({ preventScroll: true });
         });
         return dismiss;
     }
