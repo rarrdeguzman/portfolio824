@@ -4007,7 +4007,7 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     padding: clamp(32px, 5vh, 64px) 0;
 }
 .team-intro {
-    width: min(86%, 760px);
+    width: min(90%, 1120px);
     margin: 26px auto clamp(36px, 5vh, 56px);
     font-size: clamp(1rem, 1.2vw, 1.125rem);
     line-height: 1.75;
@@ -4016,27 +4016,50 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 .team-intro p { margin: 0; }
 .team-intro p + p { margin-top: 1.2em; }
 .team-carousel {
-    --portrait: clamp(204px, min(27vw, 31vh), 360px);
-    --side: calc(var(--portrait) * .63);
-    --step: calc((var(--portrait) + var(--side)) / 2 + clamp(16px, 2vw, 30px));
-    overflow: hidden;
-    width: 90%;
-    max-width: calc(var(--step) * 2 + var(--side) * 3);
+    width: 94%;
+    container-type: inline-size;
+    overflow: clip;
+    max-width: 1440px;
     margin: auto;
 }
 .story-people {
+    --portrait: clamp(204px, min(24cqw, 31vh), 360px);
+    --side: calc(var(--portrait) * .63);
+    --gap: clamp(12px, 1.6cqw, 30px);
+    --step: calc(var(--side) + var(--gap));
     display: grid;
     place-items: center;
     padding: 5px 0;
     touch-action: pan-y pinch-zoom;
-    min-height: calc(var(--portrait) * 1.25 + 4.5rem);
+    height: calc(var(--portrait) * 1.25 + 6.8rem);
 }
-.story-people > button, .team-preview-edges::before, .team-preview-edges::after {
+.story-people > button {
     grid-area: 1 / 1;
     width: var(--side);
-    transform: translateX(calc(var(--slot) * var(--step)));
+    height: calc(var(--portrait) * 1.25 + 6rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(calc(var(--slot) * var(--step) + var(--direction) * (var(--portrait) - var(--side)) / 2));
 }
-.story-face, .team-preview-edges::before, .team-preview-edges::after {
+.story-face {
+    flex: none;
+    width: 100%;
+    margin-top: calc((var(--portrait) - var(--side)) * .625);
+}
+.team-card[aria-pressed="true"] .story-face { margin-top: 0; }
+.team-card[data-slot="2"], .team-card[data-slot="-2"] { opacity: .55; }
+.team-card[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+.team-initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 400 calc(var(--portrait) * .19)/1 var(--prc-display);
+    letter-spacing: .05em;
+    color: var(--prc-botanical);
+}
+.story-face {
     display: block;
     position: relative;
     aspect-ratio: 4 / 5;
@@ -4045,14 +4068,6 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     border-radius: var(--prc-panel-radius);
     overflow: hidden;
 }
-.team-preview-edges::before, .team-preview-edges::after {
-    content: "";
-    margin-bottom: 56px;
-    opacity: .45;
-    transform: translateX(calc(var(--slot) * (var(--step) * 2 - (var(--portrait) - var(--side)) / 2)));
-}
-.team-preview-edges::before { --slot: -1; }
-.team-preview-edges::after { --slot: 1; }
 .team-card[aria-pressed="true"] { width: var(--portrait); z-index: 1; }
 .story-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .team-card strong { display: block; margin-top: 12px; font-size: 1.2rem; line-height: 1.2; }
@@ -4061,7 +4076,8 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     position: absolute;
     inset: 0;
     display: grid;
-    align-content: center;
+    align-content: safe center;
+    overflow: auto;
     padding: 8%;
     background: rgb(0 69 60 / 94%);
     color: var(--prc-paper);
@@ -4072,7 +4088,7 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 @media (hover: hover) {
     .team-card[aria-pressed="true"]:hover .team-bio { opacity: 1; }
 }
-.team-controls { display: flex; align-items: center; justify-content: center; margin-top: 24px; }
+.team-controls { display: flex; align-items: center; justify-content: center; margin-top: 8px; }
 #prc-story .team-arrow {
     width: 48px;
     height: 48px;
@@ -4091,16 +4107,22 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 .team-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #story-team button:focus-visible { outline: 2px solid var(--prc-botanical); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
-    .team-card:not(.wrap) { transition: transform .45s ease, width .45s ease; }
-    .team-card.wrap { animation: team-wrap .4s ease-out; }
-    @keyframes team-wrap { from { opacity: 0; } }
+    .team-card:not(.wrap) { transition: transform .48s ease, width .48s ease, opacity .36s ease; }
     .team-bio { transition: opacity .25s ease; }
 }
 @media (max-width: 700px) {
-    .team-carousel { width: 100%; --portrait: min(60vw, 280px); }
-    .team-intro { width: calc(100% - 44px); line-height: 1.7; }
+    .team-carousel { width: 100%; }
+    .team-carousel .story-people { --portrait: min(60vw, 280px); }
+    #prc-story .team-arrow { width: 42px; height: 42px; flex: none; margin-inline: 4px; }
+    .team-dot { width: min(6.5vw, 26px); }
+    .team-intro { width: calc(100% - 36px); line-height: 1.7; }
     .team-card:not([aria-pressed="true"]) :is(strong, small) { opacity: 0; }
 }
+@container (max-width: 840px) {
+    .team-card[data-slot="2"], .team-card[data-slot="-2"] { opacity: 0; pointer-events: none; }
+}
+.team-card:not([aria-pressed="true"]) strong { font-size: 1.0625rem; }
+.team-card strong, .team-card small { text-wrap: balance; flex: none; }
 
 /* Short screens (e.g. MacBook 14"): compact chapter layout so the
    full text fits without scrolling. Tall screens keep the larger

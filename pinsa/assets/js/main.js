@@ -48,11 +48,13 @@
             cards.forEach((card, i) => {
                 let offset = (i - active + count) % count;
                 if (offset > count / 2) offset -= count;
-                card.hidden = Math.abs(offset) > 2;
+                // Keep the next pair mounted so they slide in from beyond the frame.
+                card.setAttribute('aria-hidden', String(Math.abs(offset) > 2));
                 card.classList.remove('show-bio');
-                card.classList.toggle('wrap', Math.abs(offset - Number(card.dataset.slot)) > 1);
+                card.classList.toggle('wrap', Math.abs(offset - Number(card.dataset.slot)) > count / 2);
                 card.dataset.slot = offset;
                 card.style.setProperty('--slot', offset);
+                card.style.setProperty('--direction', Math.sign(offset));
                 card.setAttribute('aria-pressed', String(i === active));
                 card.tabIndex = i === active ? 0 : -1;
                 dots[i].setAttribute('aria-current', String(i === active));
@@ -61,7 +63,6 @@
             status.textContent = card.querySelector('strong').textContent + ', ' + card.querySelector('small').textContent;
         }
 
-        track.classList.toggle('team-preview-edges', count === 3);
         cards.forEach((card, i) => {
             card.addEventListener('click', () => {
                 if (i !== active) show(i);
