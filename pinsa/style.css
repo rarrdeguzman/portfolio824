@@ -2,7 +2,7 @@
 Theme Name: Pinsa Romana Canada
 Author: Romeo De Guzman
 Description: Custom WordPress theme.
-Version: 1.3.0
+Version: 1.3.1
 */
 
 /* 01. Theme settings and base styles */
@@ -2487,8 +2487,8 @@ html:has(.pinsa-dough-modal[open]) {
 }
 
 .prc-about .prc-about-copy {
-    max-width: 66ch;
-    margin: 18px auto 0;
+    max-width: 94ch;
+    margin: 12px auto 0;
     font-size: var(--prc-type-lead);
     font-weight: 400;
     line-height: var(--prc-leading);
