@@ -26,11 +26,15 @@
                 if (button.closest('.story-switch')) scroll.scrollTop = 0;
             });
         });
-        modal.querySelectorAll('.story-next').forEach(button => {
-            button.addEventListener('click', () => {
-                views[1].click();
-                views[1].focus({ preventScroll: true });
+        modal.querySelectorAll('.story-people button').forEach(button => {
+            button.addEventListener('pointerenter', event => {
+                if (event.pointerType !== 'touch') select(button);
             });
+            button.addEventListener('focus', () => select(button));
+        });
+        modal.querySelector('.story-next').addEventListener('click', () => {
+            views[1].click();
+            views[1].focus({ preventScroll: true });
         });
         trigger.addEventListener('click', () => select(views[0]));
     }

@@ -3688,7 +3688,8 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 }
 
 .spec-controls fieldset:last-child label:hover span,
-.spec-controls fieldset:last-child input:checked + span {
+.spec-controls fieldset:last-child input:checked + span,
+#prc-story .story-switch button:is([aria-pressed="true"], :hover) {
     text-decoration: underline 2px var(--prc-bronze);
     text-underline-offset: .32em;
 }
@@ -3877,7 +3878,6 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     }
 }
 #prc-story {
-    width: min(94vw, 1200px);
     font-size: 1.125rem;
     line-height: 1.45;
     color: var(--prc-copy);
@@ -3909,13 +3909,19 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     text-transform: uppercase;
     white-space: nowrap;
 }
-#prc-story .story-switch button:is([aria-pressed="true"], :hover),
+#prc-story .story-switch button {
+    font: 700 1.0625rem/1.4 var(--prc-font);
+    letter-spacing: normal;
+    text-transform: none;
+    padding: 9.5px 0 6.5px;
+}
 #prc-story .story-next {
     text-decoration: underline 2px var(--prc-wheat);
     text-underline-offset: .42em;
-    color: var(--prc-bronze-ink);
 }
+#prc-story .pinsa-dough-panel { height: 88vh; height: 88dvh; }
 .story-scroll {
+    flex: 1;
     overflow: auto;
     overscroll-behavior: contain;
     background: var(--prc-linen);
@@ -3934,7 +3940,13 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     color: var(--prc-botanical);
 }
 #prc-story .story-tabs button:hover { color: var(--prc-bronze-ink); }
+#story-history {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
 .story-page {
+    flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -3945,18 +3957,39 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     border-radius: var(--prc-panel-radius);
     background: var(--prc-paper);
 }
-.story-copy { padding: 24px 0 clamp(90px, 11vw, 154px); }
+.story-copy { padding: 24px 0 clamp(105px, 12vw, 200px); }
 .story-copy p { margin: var(--prc-divider-space) 0 16px; }
 #prc-story .story-next { font-size: inherit; min-height: 44px; color: var(--prc-botanical); }
 .story-city {
     position: absolute;
-    width: 48%;
-    height: 30%;
-    object-fit: contain;
-    object-position: bottom left;
+    display: flex;
+    align-items: flex-end;
     left: 1%;
     bottom: 0;
+    width: 48%;
+    height: min(30%, 12vw, 200px);
     pointer-events: none;
+}
+.story-city img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom left;
+}
+.story-city-both img { width: 50%; }
+.story-city-both img:last-child { object-position: bottom right; }
+/* Extend Parliament with just the trees at the right edge of the Rome artwork. */
+.story-city-canada {
+    width: min(48%, 35vw, 580px);
+    height: auto;
+}
+.story-city-canada img { width: 70%; height: auto; }
+.story-city-canada::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 69%;
+    background: url("assets/images/Rome.svg") right bottom / 225% auto no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 4%);
 }
 .story-photo, .story-face {
     display: block;
@@ -3965,12 +3998,16 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     object-fit: cover;
     border-radius: 50% 50% 4px 4px / 46% 46% 4px 4px;
 }
-.story-photo { height: auto; }
+.story-photo { height: auto; max-width: min(55vh, 620px); justify-self: center; }
 .story-photo, .story-people button[aria-pressed="true"] .story-face {
     outline: 1px solid var(--prc-wheat);
     outline-offset: 7px;
 }
 #story-team {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
     --prc-rule-side: auto;
     text-align: center;
     background: var(--prc-paper);
@@ -3982,16 +4019,21 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 7%;
     margin: 36px auto 20px;
-    max-width: 960px;
+    width: 100%;
+    max-width: min(105vh, 1060px);
 }
 .story-face {
-    background: url("assets/images/prc-team-placeholder.webp") 0 25% / 300% auto no-repeat;
-    margin-bottom: 15px;
+    background: var(--prc-linen);
+    border: 1px solid var(--prc-rule);
+    overflow: hidden;
+    margin-bottom: 12px;
 }
-.story-people button:nth-child(2) .story-face { background-position-x: 50%; }
-.story-people button:nth-child(3) .story-face { background-position-x: 100%; }
-.story-people strong { display: block; font-size: clamp(1.125rem, 2vw, 1.5rem); }
+.story-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.story-people strong { display: block; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.1; }
 .story-people small {
+    display: block;
+    margin-top: 3px;
+    line-height: 1.2;
     color: var(--prc-bronze-ink);
     font-size: .8125rem;
     text-transform: uppercase;
@@ -4000,11 +4042,11 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 .story-bio {
     border-top: 1px solid var(--prc-rule);
     padding-top: 18px;
-    max-width: 56ch;
-    margin: auto;
+    width: min(100%, 56ch);
+    min-height: calc(3em + 18px);
+    margin-inline: auto;
 }
 .story-bio p { margin: 0; }
-#story-team > small { font-size: .8125rem; }
 @media (prefers-reduced-motion: no-preference) {
     .story-page, #story-team, .story-bio p { animation: story-enter .32s ease-out; }
     .story-face { transition: transform .3s ease; }
@@ -4015,16 +4057,17 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     #prc-story { font-size: 1rem; }
     #prc-story .pinsa-dough-panel { max-height: 92dvh; }
     #prc-story .pinsa-dough-bar { padding-block: 4px; }
-    #prc-story :is(.story-switch, .story-tabs) button { font-size: .8125rem; letter-spacing: .04em; }
+    #prc-story .story-tabs button { font-size: .8125rem; letter-spacing: .04em; }
     .story-tabs { padding: 0; gap: 3px; }
     #prc-story .story-tabs button { padding: 10px 4px; flex: 1; }
     .story-page { grid-template-columns: 1fr; gap: 16px; padding: 24px 20px 30px; }
     .story-copy { padding: 0; }
     .story-photo { width: min(80%, 285px); justify-self: center; }
-    .story-city { display: none; }
-    .story-people { gap: 10px; align-items: start; margin-top: 24px; }
+    .story-city { position: relative; width: 100%; height: 80px; left: auto; grid-row: 3; }
+    .story-city-canada { width: min(100%, 230px); height: auto; }
+    .story-people { max-width: none; gap: 10px; align-items: start; margin-top: 24px; }
     .story-people strong { font-size: 1rem; line-height: 1.2; }
-    .story-people small { display: block; font-size: .6875rem; letter-spacing: 0; margin-top: 5px; }
+    .story-people small { display: block; font-size: .6875rem; letter-spacing: 0; margin-top: 2px; }
     .story-people button[aria-pressed="true"] .story-face { outline-offset: 3px; }
 }
 @media (max-width: 380px) {
