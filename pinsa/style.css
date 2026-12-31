@@ -2,7 +2,7 @@
 Theme Name: Pinsa Romana Canada
 Author: Romeo De Guzman
 Description: Custom WordPress theme.
-Version: 1.3.2
+Version: 1.3.3
 */
 
 /* 01. Theme settings and base styles */
@@ -3970,11 +3970,11 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     position: absolute;
     display: flex;
     align-items: flex-end;
-    left: 2.5%;
+    left: 4%;
     bottom: 0;
-    width: 45%;
+    width: 42%;
     height: min(24%, 10vw, 170px);
-    opacity: .55;
+    opacity: .8;
     pointer-events: none;
 }
 .story-city img {
@@ -3982,26 +3982,14 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     height: 100%;
     object-fit: contain;
     object-position: bottom left;
-    /* Fade both edges so the skyline artwork never looks cut off. */
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 86%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 86%, transparent 100%);
 }
 .story-city-both img { width: 50%; }
 .story-city-both img:last-child { object-position: bottom right; }
-/* Extend Parliament with just the trees at the right edge of the Rome artwork. */
 .story-city-canada {
-    width: min(48%, 35vw, 580px);
+    width: min(42%, 32vw, 520px);
     height: auto;
 }
-.story-city-canada img { width: 70%; height: auto; }
-.story-city-canada::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 0 69%;
-    background: url("assets/images/Rome.svg") right bottom / 225% auto no-repeat;
-    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 78%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 6%, black 78%, transparent);
-}
+.story-city-canada img { width: 100%; height: auto; }
 .story-photo, .story-face {
     display: block;
     width: 100%;
