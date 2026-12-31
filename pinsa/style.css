@@ -3672,11 +3672,6 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     border-color: transparent;
 }
 
-.spec-controls label:hover span {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
 .spec-controls fieldset:first-child input:checked + span {
     color: var(--prc-paper);
 }
