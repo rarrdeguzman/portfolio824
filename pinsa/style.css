@@ -2,7 +2,7 @@
 Theme Name: Pinsa Romana Canada
 Author: Romeo De Guzman
 Description: Custom WordPress theme.
-Version: 1.3.1
+Version: 1.3.2
 */
 
 /* 01. Theme settings and base styles */
@@ -3970,9 +3970,9 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     position: absolute;
     display: flex;
     align-items: flex-end;
-    left: 1%;
+    left: 2.5%;
     bottom: 0;
-    width: 48%;
+    width: 45%;
     height: min(24%, 10vw, 170px);
     opacity: .55;
     pointer-events: none;
@@ -3982,6 +3982,9 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     height: 100%;
     object-fit: contain;
     object-position: bottom left;
+    /* Fade both edges so the skyline artwork never looks cut off. */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 86%, transparent 100%);
 }
 .story-city-both img { width: 50%; }
 .story-city-both img:last-child { object-position: bottom right; }
@@ -3996,7 +3999,8 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     position: absolute;
     inset: 0 0 0 69%;
     background: url("assets/images/Rome.svg") right bottom / 225% auto no-repeat;
-    mask-image: linear-gradient(to right, transparent, black 4%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 78%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 78%, transparent);
 }
 .story-photo, .story-face {
     display: block;
