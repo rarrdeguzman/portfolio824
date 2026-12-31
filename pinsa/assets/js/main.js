@@ -14,6 +14,8 @@
         const title = form.getAttribute('aria-labelledby');
         const solutions = document.getElementById('pinsa-services-title');
         const nav = document.querySelector('.navbar');
+        // Let the sticky button come to rest beside The Real Pinsa, above the skyline.
+        document.querySelector('.prc-president')?.before(dock);
         dock.hidden = false;
         function updateDock() {
             const reached = !solutions || solutions.getBoundingClientRect().top < window.innerHeight;

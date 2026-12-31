@@ -1505,7 +1505,7 @@ html:has(.pinsa-dough-modal[open]) {
     overflow: hidden;
     box-sizing: border-box;
     margin: 0;
-    padding: 38px 0 44px;
+    padding: 76px 0;
     background: var(--prc-paper);
     color: var(--prc-heading);
     font-family: var(--prc-font);
@@ -1659,7 +1659,7 @@ html:has(.pinsa-dough-modal[open]) {
 
 @media (max-width: 1150px) {
     .prc-president {
-        padding-bottom: max(54px, 7vw);
+        padding-bottom: max(76px, 7vw);
     }
 }
 
@@ -1678,7 +1678,7 @@ html:has(.pinsa-dough-modal[open]) {
     }
 
     .prc-president {
-        padding: 40px 0 calc(21vw + 20px);
+        padding: 94px 0 calc(21vw + 44px);
     }
 
     .prc-president-inner {
@@ -3419,11 +3419,6 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     border-color: #71695f;
 }
 
-.pinsa-contact-form textarea {
-    resize: vertical;
-    max-height: none;
-}
-
 .pinsa-contact-form [aria-invalid="true"] {
     border: 2px solid #922019;
 }
@@ -3862,21 +3857,21 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     .spec-controls input:checked + span { outline: 2px solid Highlight; outline-offset: -5px; }
 }
 
-/* Park just below the skyline divider, within the contact section's top padding. */
-.prc-contact-dock:not([hidden]) ~ #contact {
-    padding-top: max(var(--prc-space), 72px);
-}
-
 .prc-contact-dock {
     --inset: clamp(14px, 2vw, 32px);
     position: sticky;
     --diameter: 52px;
-    --clearance: 10px;
+    --clearance: 76px;
     bottom: calc(var(--diameter) + var(--clearance) + var(--inset) + env(safe-area-inset-bottom));
     height: 0;
     z-index: 8;
     visibility: hidden;
     opacity: 0;
+}
+
+/* Keep the button in the space above the title on narrow screens. */
+@media (max-width: 700px) {
+    .prc-contact-dock { --clearance: 18px; }
 }
 
 .prc-contact-dock.is-visible {
