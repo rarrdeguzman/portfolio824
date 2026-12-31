@@ -1121,32 +1121,46 @@
                         <img class="story-photo" loading="lazy" src="./assets/images/prc-round-crust.webp" alt="Round pinsa crust">
                     </section>
                             </div>
-            <section id="story-team" hidden>
-                <h2>Meet the team</h2>
-                <div class="story-people" role="group" aria-label="Select a team member">
-                                            <button type="button" aria-controls="bio-0" aria-pressed="true">
-                            <span class="story-face" aria-hidden="true">
-                                                                    <img loading="lazy" src="./assets/images/joe-princiotta.svg" alt="">
-                                                            </span>
-                                                            <strong>Joe Princiotta</strong>
-                                                        <small>President</small>
-                        </button>
-                                            <button type="button" aria-controls="bio-1" aria-pressed="false">
-                            <span class="story-face" aria-hidden="true">
-                                                            </span>
-                                                        <small>Head Baker</small>
-                        </button>
-                                            <button type="button" aria-controls="bio-2" aria-pressed="false">
-                            <span class="story-face" aria-hidden="true">
-                                                            </span>
-                                                        <small>Operations Lead</small>
-                        </button>
-                                    </div>
-                <div class="story-bio" aria-live="polite">
-                                            <p id="bio-0" >Founder of Pinsa Romana Canada. Joe discovered pinsa in Rome, trained with the Di Marco family, and brought authentic Roman pinsa to Canada.</p>
-                                            <p id="bio-1" hidden>Leads dough development, from the first flour blend to the final bake</p>
-                                            <p id="bio-2" hidden>Coordinates production and delivery with our bakery team</p>
-                                    </div>
+            <section id="story-team" hidden aria-labelledby="team-title">
+                <h2 id="team-title">Meet Our Team</h2>
+                <div class="team-intro">
+                    <p>At Pinsa Romana Canada, our strength comes from the people behind our products. Our team brings together entrepreneurial vision, manufacturing expertise, product innovation, quality assurance, and commercial experience.</p>
+                    <p>Together, we share a commitment to producing exceptional Roman-style Pinsa while building lasting relationships with customers and partners across North America.</p>
+                </div>
+                <div class="team-carousel" role="group" aria-label="Team members" aria-roledescription="carousel">
+                    <div class="story-people">
+                                                    <button type="button" class="team-card" aria-pressed="true">
+                                <span class="story-face">
+                                                                            <img loading="lazy" src="./assets/images/joe-princiotta.svg" alt="">
+                                                                        <span class="team-bio">Founder of Pinsa Romana Canada. Joe discovered pinsa in Rome, trained with the Di Marco family, and brought authentic Roman pinsa to Canada.</span>
+                                </span>
+                                <strong>Joe Princiotta</strong>
+                                <small>President</small>
+                            </button>
+                                                    <button type="button" class="team-card" aria-pressed="false">
+                                <span class="story-face">
+                                                                        <span class="team-bio">Leads dough development, from the first flour blend to the final bake</span>
+                                </span>
+                                <strong>Name</strong>
+                                <small>Head Baker</small>
+                            </button>
+                                                    <button type="button" class="team-card" aria-pressed="false">
+                                <span class="story-face">
+                                                                        <span class="team-bio">Coordinates production and delivery with our bakery team</span>
+                                </span>
+                                <strong>Name</strong>
+                                <small>Operations Lead</small>
+                            </button>
+                                            </div>
+                    <div class="team-controls">
+                        <button type="button" class="team-arrow" aria-label="Previous team member">←</button>
+                                                    <button type="button" class="team-dot" aria-label="Joe Princiotta"></button>
+                                                    <button type="button" class="team-dot" aria-label="Head Baker"></button>
+                                                    <button type="button" class="team-dot" aria-label="Operations Lead"></button>
+                                                <button type="button" class="team-arrow" aria-label="Next team member">→</button>
+                    </div>
+                    <span class="team-status" aria-live="polite" aria-atomic="true"></span>
+                </div>
             </section>
         </div>
     </div>

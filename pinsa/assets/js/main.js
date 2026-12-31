@@ -26,17 +26,68 @@
                 if (button.closest('.story-switch')) scroll.scrollTop = 0;
             });
         });
-        modal.querySelectorAll('.story-people button').forEach(button => {
-            button.addEventListener('pointerenter', event => {
-                if (event.pointerType !== 'touch') select(button);
-            });
-            button.addEventListener('focus', () => select(button));
-        });
+        initTeam(modal);
         modal.querySelector('.story-next').addEventListener('click', () => {
             views[1].click();
             views[1].focus({ preventScroll: true });
         });
         trigger.addEventListener('click', () => select(views[0]));
+    }
+
+    function initTeam(modal) {
+        const track = modal.querySelector('.story-people');
+        const cards = [...track.querySelectorAll('.team-card')];
+        const dots = modal.querySelectorAll('.team-dot');
+        const [prev, next] = modal.querySelectorAll('.team-arrow');
+        const status = modal.querySelector('.team-status');
+        const count = cards.length;
+        let active = 0;
+
+        function show(index) {
+            active = (index + count) % count;
+            cards.forEach((card, i) => {
+                let offset = (i - active + count) % count;
+                if (offset > count / 2) offset -= count;
+                card.hidden = Math.abs(offset) > 2;
+                card.classList.remove('show-bio');
+                card.classList.toggle('wrap', Math.abs(offset - Number(card.dataset.slot)) > 1);
+                card.dataset.slot = offset;
+                card.style.setProperty('--slot', offset);
+                card.setAttribute('aria-pressed', String(i === active));
+                card.tabIndex = i === active ? 0 : -1;
+                dots[i].setAttribute('aria-current', String(i === active));
+            });
+            const card = cards[active];
+            status.textContent = card.querySelector('strong').textContent + ', ' + card.querySelector('small').textContent;
+        }
+
+        track.classList.toggle('team-preview-edges', count === 3);
+        cards.forEach((card, i) => {
+            card.addEventListener('click', () => {
+                if (i !== active) show(i);
+                else if (!matchMedia('(hover: hover)').matches) card.classList.toggle('show-bio');
+            });
+            card.addEventListener('blur', () => card.classList.remove('show-bio'));
+            dots[i].addEventListener('click', () => show(i));
+        });
+        prev.addEventListener('click', () => show(active - 1));
+        next.addEventListener('click', () => show(active + 1));
+        track.parentElement.addEventListener('keydown', event => {
+            if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+            event.preventDefault();
+            show(active + (event.key === 'ArrowLeft' ? -1 : 1));
+            if (track.contains(event.target)) cards[active].focus({ preventScroll: true });
+        });
+        let start;
+        track.addEventListener('touchstart', e => { start = e.touches[0]; }, { passive: true });
+        track.addEventListener('touchend', e => {
+            const end = e.changedTouches[0];
+            const dx = end.clientX - start.clientX;
+            if (Math.abs(dx) > Math.max(40, Math.abs(end.clientY - start.clientY))) {
+                show(active + (dx < 0 ? 1 : -1));
+            }
+        }, { passive: true });
+        show(0);
     }
 
     function initTheme() {
