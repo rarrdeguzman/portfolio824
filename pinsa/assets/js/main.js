@@ -28,21 +28,17 @@
         window.addEventListener('pageshow', updateDock);
         if (window.ResizeObserver) new ResizeObserver(updateDock).observe(document.body);
         updateDock();
-        trigger.addEventListener('click', () => {
+        const dismiss = bindDialog(trigger, modal, modal, () => {
             slot.style.height = form.offsetHeight + 'px';
             form.replaceWith(slot);
             modal.append(form);
             form.setAttribute('aria-labelledby', 'prc-dialog-title');
-            modal.showModal();
-            modal.scrollTop = 0;
-        });
-        modal.querySelector('button').addEventListener('click', () => modal.close());
-        modal.addEventListener('close', () => {
+        }, () => {
             slot.replaceWith(form);
             if (title) form.setAttribute('aria-labelledby', title);
             else form.removeAttribute('aria-labelledby');
-            trigger.focus({ preventScroll: true });
         });
+        modal.querySelector('.pinsa-dough-bar button').addEventListener('click', dismiss);
     }
 
     function initTheme() {
@@ -118,7 +114,6 @@
                 y + 'px,0) scale(' + diameter / size + ')';
             logo.style.opacity = opacity;
             logo.style.visibility = opacity === 0 ? 'hidden' : 'visible';
-            nav.classList.toggle('prc-past-hero', remaining <= .5);
         }
         const mobile = matchMedia('(max-width: 768px)');
         const hero = copy.closest('#home');
@@ -131,7 +126,6 @@
                 window.removeEventListener('resize', measure);
                 window.removeEventListener('pageshow', measure);
                 reduced.removeEventListener('change', render);
-                nav.classList.remove('prc-past-hero');
                 for (const key of ['transform', 'opacity', 'visibility']) logo.style.removeProperty(key);
                 hero.before(nav);
                 return;
@@ -271,6 +265,12 @@
         const copy = modal.querySelector('.pinsa-dough-copy');
         if (!copy || typeof modal.showModal !== 'function') return;
 
+        const dismiss = bindDialog(trigger, modal, copy);
+        modal.addEventListener('submit', dismiss);
+        trigger.hidden = false;
+    }
+
+    function bindDialog(trigger, modal, scroller, beforeOpen, afterClose) {
         const motion = matchMedia('(prefers-reduced-motion: reduce)');
         const gsap = window.gsap;
         let tween;
@@ -301,8 +301,9 @@
         trigger.addEventListener('click', () => {
             if (modal.open) return;
             reset();
+            beforeOpen?.();
             modal.showModal();
-            copy.scrollTop = 0;
+            scroller.scrollTop = 0;
             if (gsap && !motion.matches) {
                 tween = gsap.fromTo(modal, { opacity: 0, y: 24 }, {
                     opacity: 1, y: 0, duration: 0.5, ease: 'power3.out',
@@ -310,10 +311,12 @@
                 });
             }
         });
-        modal.addEventListener('submit', dismiss);
         modal.addEventListener('cancel', dismiss);
         modal.addEventListener('click', event => {
-            if (event.target === modal) dismiss(event);
+            if (event.target !== modal) return;
+            const rect = modal.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX > rect.right ||
+                event.clientY < rect.top || event.clientY > rect.bottom) dismiss(event);
         });
         motion.addEventListener('change', () => {
             if (motion.matches && modal.open) tween?.progress(1);
@@ -321,9 +324,10 @@
         modal.addEventListener('close', () => {
             if (modal.open) return;
             reset();
+            afterClose?.();
             trigger.focus({ preventScroll: true });
         });
-        trigger.hidden = false;
+        return dismiss;
     }
 
     function initDoughReveal() {

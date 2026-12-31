@@ -222,10 +222,7 @@ body.admin-bar .navbar {
     padding: 0 var(--prc-edge);
     background: var(--prc-paper);
     z-index: 10;
-}
-
-/* Inset divider keeps the sticky bar height unchanged. */
-.navbar.prc-past-hero {
+    /* Keep the divider visible before the bar sticks. */
     box-shadow: inset 0 -1px 0 rgba(32, 33, 31, 0.12);
 }
 
@@ -850,17 +847,17 @@ html:has(.pinsa-dough-modal[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .pinsa-dough-modal[open]::backdrop {
+    :is(.pinsa-dough-modal, #prc-contact-dialog)[open]::backdrop {
         transition: opacity .4s ease-out;
     }
 
     @starting-style {
-        .pinsa-dough-modal[open]::backdrop {
+        :is(.pinsa-dough-modal, #prc-contact-dialog)[open]::backdrop {
             opacity: 0;
         }
     }
 
-    .pinsa-dough-modal.is-closing::backdrop {
+    :is(.pinsa-dough-modal, #prc-contact-dialog).is-closing::backdrop {
         opacity: 0;
         transition-duration: .3s;
         transition-timing-function: ease-in;
@@ -2086,7 +2083,6 @@ html:has(.pinsa-dough-modal[open]) {
         align-items: center;
         justify-content: space-between;
         padding-inline: 20px 12px;
-        box-shadow: inset 0 -1px 0 rgba(32, 33, 31, .12);
     }
 
     #home .split-copy>.logo {
@@ -3546,7 +3542,16 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 }
 
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    /* The heading stops sticking where the examples begin. The specs
+       stay pinned underneath while the examples slide over them. */
+    .can-pin .pinsa-formats-track {
+        height: calc(135vh - var(--spec-top));
+        margin-bottom: calc(var(--heading-height) + var(--spec-top) - 135vh);
+        pointer-events: none;
+    }
+
     .can-pin .pinsa-formats-heading {
+        pointer-events: auto;
         position: sticky;
         z-index: 2;
     }
@@ -3621,10 +3626,37 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 }
 
 .spec-controls fieldset:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: relative;
     background: var(--prc-linen);
     padding: 5px;
-    border-radius: var(--prc-panel-radius);
-    gap: 4px;
+    border-radius: 99px;
+    gap: 0;
+}
+
+.spec-controls fieldset:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 5px auto 5px 5px;
+    width: calc(50% - 5px);
+    background: var(--prc-botanical);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.spec-controls fieldset:first-child:has(label:last-child input:checked)::before {
+    transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .spec-controls fieldset:first-child::before {
+        transition: transform 380ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .spec-controls fieldset:first-child span {
+        transition: color 200ms ease;
+    }
 }
 
 .spec-controls span {
@@ -3641,8 +3673,8 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 }
 
 .spec-controls fieldset:first-child span {
+    position: relative;
     border-color: transparent;
-    border-radius: 10px;
 }
 
 .spec-controls label:hover span {
@@ -3651,8 +3683,6 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 }
 
 .spec-controls fieldset:first-child input:checked + span {
-    background: var(--prc-botanical);
-    border-color: var(--prc-botanical);
     color: var(--prc-paper);
 }
 
@@ -3832,11 +3862,17 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
     .spec-controls input:checked + span { outline: 2px solid Highlight; outline-offset: -5px; }
 }
 
-/* The dock's normal position is immediately above the contact section. */
+/* Park just below the skyline divider, within the contact section's top padding. */
+.prc-contact-dock:not([hidden]) ~ #contact {
+    padding-top: max(var(--prc-space), 72px);
+}
+
 .prc-contact-dock {
     --inset: clamp(14px, 2vw, 32px);
     position: sticky;
-    bottom: 0;
+    --diameter: 52px;
+    --clearance: 10px;
+    bottom: calc(var(--diameter) + var(--clearance) + var(--inset) + env(safe-area-inset-bottom));
     height: 0;
     z-index: 8;
     visibility: hidden;
@@ -3871,11 +3907,11 @@ html body :is(a, button, input, textarea, .pinsa-dough-copy):focus-visible {
 .prc-contact-dock button {
     position: absolute;
     right: max(var(--inset), env(safe-area-inset-right));
-    bottom: calc(var(--inset) + env(safe-area-inset-bottom));
+    top: var(--clearance);
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: var(--diameter);
+    height: var(--diameter);
     padding: 0;
     border: 2px solid var(--prc-paper);
     border-radius: 50%;
